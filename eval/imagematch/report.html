@@ -1,0 +1,582 @@
+<title>Qwen Image Match Evaluation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: a single-column lab report, summary first, evidence after, full case log at the end. */
+:root {
+  --bg: #f7f8f9; --surface: #ffffff; --ink: #14171a; --ink-2: #4c5359; --ink-3: #737a80;
+  --rule: #dfe3e6; --rule-2: #eceff1;
+  --accent: #2a78d6; --accent-soft: #e3eefb;
+  --right: #2a78d6; --wrong: #eb6834; --wrong-soft: #fdebe3; --ok-soft: #e3eefb;
+  --track: #eceff1;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121416; --surface: #1a1d20; --ink: #eef0f2; --ink-2: #b9c0c6; --ink-3: #8c949a;
+  --rule: #2d3236; --rule-2: #24282b; --accent: #3987e5; --accent-soft: #1b2b40;
+  --right: #3987e5; --wrong: #d95926; --wrong-soft: #3a2418; --ok-soft: #1b2b40; --track: #262a2e;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121416; --surface: #1a1d20; --ink: #eef0f2; --ink-2: #b9c0c6; --ink-3: #8c949a;
+  --rule: #2d3236; --rule-2: #24282b; --accent: #3987e5; --accent-soft: #1b2b40;
+  --right: #3987e5; --wrong: #d95926; --wrong-soft: #3a2418; --ok-soft: #1b2b40; --track: #262a2e;
+  color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 80px; }
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 44px); letter-spacing: -0.01em; }
+h2 { font-size: 24px; }
+h3 { font-size: 17px; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 500 12px/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.muted { color: var(--ink-3); }
+.num, .tile-value, .cat-val, td.num { font-variant-numeric: tabular-nums; }
+section { display: grid; gap: 20px; min-width: 0; }
+.section-head { display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 20px; }
+.lede { font-size: 17px; color: var(--ink-2); }
+code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+
+/* header */
+header { display: grid; gap: 16px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font: 13px/1.4 var(--f-mono); color: var(--ink-2); }
+.meta b { color: var(--ink); font-weight: 500; }
+.verdict { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 20px 24px; display: grid; gap: 10px; }
+.verdict p { font-size: 16px; }
+
+/* tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; display: grid; gap: 4px; align-content: start; }
+.tile-label { font-size: 13px; color: var(--ink-2); }
+.tile-value { font: 600 32px/1.1 var(--f-display); }
+.tile-note { font-size: 12.5px; color: var(--ink-3); line-height: 1.4; }
+
+/* confusion matrix */
+.two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.cm { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px; font-size: 13px; }
+.cm .h { color: var(--ink-2); font-weight: 500; display: flex; align-items: end; justify-content: center; text-align: center; padding: 4px; }
+.cm .rh { color: var(--ink-2); font-weight: 500; display: flex; align-items: center; padding-right: 8px; text-align: right; justify-content: end; }
+.cm .c { border-radius: 6px; padding: 14px; display: grid; gap: 2px; background: var(--surface); border: 1px solid var(--rule); }
+.cm .c.good { background: var(--ok-soft); border-color: transparent; }
+.cm .c.bad { background: var(--wrong-soft); border-color: transparent; }
+.cm .k { font: 500 12px/1 var(--f-mono); letter-spacing: 0.06em; color: var(--ink-2); }
+.cm .v { font: 600 30px/1.1 var(--f-display); }
+.cm .d { color: var(--ink-2); font-size: 12.5px; line-height: 1.35; }
+.coverage { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; }
+.coverage div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--rule-2); font-size: 14px; }
+.coverage div:first-child { border-top: 0; }
+.coverage b { font-variant-numeric: tabular-nums; }
+
+/* category bars */
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.sw-right { background: var(--right); } .sw-wrong { background: var(--wrong); }
+.cats { display: grid; gap: 14px; }
+.cat-row { display: grid; grid-template-columns: minmax(170px, 230px) minmax(0, 1fr) 84px; gap: 16px; align-items: center; }
+.cat-name { display: grid; font-weight: 500; font-size: 14px; line-height: 1.3; }
+.cat-exp { font: 12px/1.3 var(--f-mono); color: var(--ink-3); font-weight: 400; }
+.cat-track { display: flex; gap: 2px; height: 22px; width: calc(var(--n) / 59 * 100%); min-width: 40px; }
+.seg { display: block; height: 100%; }
+.seg:first-child { border-radius: 4px 0 0 4px; } .seg:last-child { border-radius: 0 4px 4px 0; } .seg:only-child { border-radius: 4px; }
+.seg-right { background: var(--right); } .seg-wrong { background: var(--wrong); }
+.cat-val { display: grid; text-align: right; line-height: 1.2; }
+.cat-val b { font-size: 15px; } .cat-val span { font-size: 12px; color: var(--ink-3); }
+.cat-row.weak .cat-val b { color: var(--ink); }
+.axis-note { font-size: 12.5px; color: var(--ink-3); }
+
+/* tables */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--rule-2); vertical-align: top; }
+thead th { border-top: 0; font: 500 12px/1.3 var(--f-mono); letter-spacing: 0.04em; color: var(--ink-2); background: var(--surface); position: sticky; top: 0; white-space: nowrap; }
+td.num, th.num { text-align: right; }
+td.quote { color: var(--ink-2); min-width: 220px; }
+.chip { display: inline-block; font: 500 12px/1 var(--f-body); padding: 5px 8px; border-radius: 99px; background: var(--rule-2); color: var(--ink-2); white-space: nowrap; }
+.chip-ok { background: var(--ok-soft); color: var(--ink); }
+.chip-bad, .chip-named, .chip-partly { background: var(--wrong-soft); color: var(--ink); }
+.chip-echoed { background: var(--rule-2); color: var(--ink); border: 1px dashed var(--ink-3); }
+
+/* pair grid */
+.pairs th[scope=row] { font-weight: 400; white-space: nowrap; }
+.pl, .pi { font-weight: 600; } .pn { display: block; font-size: 12px; color: var(--ink-3); } .arrow { color: var(--ink-3); }
+.pc { white-space: nowrap; font-size: 13px; }
+.pc.caught { background: var(--ok-soft); }
+.pc.missed { background: var(--wrong-soft); }
+.pc.none { color: var(--ink-3); }
+.mark { font-weight: 700; }
+tfoot td { font-weight: 600; border-top: 1px solid var(--rule); }
+
+/* histogram */
+.hist { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; height: 190px; align-items: end; padding-bottom: 22px; position: relative; border-bottom: 1px solid var(--rule); }
+.col { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
+.col-bar { width: 100%; max-width: 44px; background: var(--accent); border-radius: 4px 4px 0 0; min-height: 0; }
+.col-n { font-size: 12px; color: var(--ink-2); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.col-x { position: absolute; bottom: -22px; font: 11.5px/1 var(--f-mono); color: var(--ink-3); }
+.hist-cap { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-3); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.stats div { display: grid; gap: 2px; }
+.stats span { font-size: 12.5px; color: var(--ink-3); }
+.stats b { font: 600 20px/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
+
+/* prose blocks */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px 32px; }
+.note { display: grid; gap: 8px; }
+ul, ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 70ch; }
+.callout { border-left: 3px solid var(--wrong); padding: 4px 0 4px 16px; display: grid; gap: 6px; }
+.recs li b { font-weight: 600; }
+.pipeline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13.5px; }
+.pipeline span.step { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 12px; }
+.pipeline span.arr { color: var(--ink-3); }
+
+/* filters */
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 13.5px; }
+.filters label { display: inline-flex; gap: 6px; align-items: center; color: var(--ink-2); }
+select, input[type=search] { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.seg-btns { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.seg-btns button { font: inherit; background: var(--surface); color: var(--ink-2); border: 0; padding: 6px 12px; cursor: pointer; }
+.seg-btns button + button { border-left: 1px solid var(--rule); }
+.seg-btns button[aria-pressed=true] { background: var(--accent-soft); color: var(--ink); font-weight: 500; }
+.case-table { max-height: 640px; overflow: auto; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* tooltip */
+#tip { position: fixed; z-index: 20; pointer-events: none; max-width: 320px; background: var(--ink); color: var(--bg); font-size: 12.5px; line-height: 1.4; padding: 7px 10px; border-radius: 6px; }
+
+@media (max-width: 720px) {
+  .two { grid-template-columns: 1fr; }
+  .cat-row { grid-template-columns: 1fr 70px; gap: 6px 12px; }
+  .cat-name { grid-column: 1 / -1; }
+  .verdict { padding: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) { .seg, .col-bar { transition: opacity .15s; } }
+.seg:hover, .col:hover .col-bar { opacity: .8; }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Catalog quality service · product image matching check</div>
+  <h1>Qwen2.5-VL 3B image match evaluation</h1>
+  <div class="meta">
+    <span>Model <b>qwen2.5vl:3b</b> via Ollama 0.11.10</span>
+    <span>Run <b>19 November 2026</b></span>
+    <span>Dataset <b>150 labelled cases</b></span>
+    <span>Image <b>448 px</b>, temperature 0</span>
+    <span>Hardware <b>12-core CPU, 16 GB RAM, no GPU</b></span>
+  </div>
+  <div class="verdict">
+    <div class="eyebrow">Verdict</div>
+    <p><b>The check is trustworthy when it flags an image, but it misses about a quarter of wrong images.</b>
+    It never flagged a correct photo (75 of 75, including blurred, dark and Bahasa listings) and caught every
+    clearly different product (30 of 30) and every same-brand swap.
+    Every one of its 20 errors is a missed look-alike: lemon for orange, onion for garlic, coffee for tea.
+    On darkened look-alikes it caught only 1 of 6.</p>
+  </div>
+</header>
+
+<section aria-labelledby="h-results">
+  <div class="section-head"><div class="eyebrow">1 · Results</div><h2 id="h-results">Headline numbers</h2>
+  <p class="muted">Positive class is MISMATCH, because the check exists to catch wrong images. All 150 cases got a valid answer, so every metric covers the whole dataset.</p></div>
+  <div class="tiles">
+    <div class="tile"><div class="tile-label">Accuracy</div><div class="tile-value">86.7%</div><div class="tile-note">130 of 150 cases right</div></div>
+    <div class="tile"><div class="tile-label">Precision</div><div class="tile-value">1.000</div><div class="tile-note">55 of 55 flags were real mismatches</div></div>
+    <div class="tile"><div class="tile-label">Recall</div><div class="tile-value">0.733</div><div class="tile-note">55 of 75 wrong images caught</div></div>
+    <div class="tile"><div class="tile-label">F1 score</div><div class="tile-value">0.846</div><div class="tile-note">harmonic mean of precision and recall</div></div>
+    <div class="tile"><div class="tile-label">Time per image</div><div class="tile-value">33.7 s</div><div class="tile-note">average of 100 single-worker calls; median 32.5 s</div></div>
+  </div>
+  <div class="two">
+    <div class="note">
+      <h3>Confusion matrix</h3>
+      <div class="cm" role="table" aria-label="Confusion matrix">
+        <div></div><div class="h" role="columnheader">Predicted MISMATCH</div><div class="h" role="columnheader">Predicted MATCH</div>
+        <div class="rh" role="rowheader">Expected MISMATCH</div>
+        <div class="c good" role="cell"><span class="k">TP</span><span class="v">55</span><span class="d">wrong image caught</span></div>
+        <div class="c bad" role="cell"><span class="k">FN</span><span class="v">20</span><span class="d">wrong image missed</span></div>
+        <div class="rh" role="rowheader">Expected MATCH</div>
+        <div class="c" role="cell"><span class="k">FP</span><span class="v">0</span><span class="d">correct image flagged</span></div>
+        <div class="c good" role="cell"><span class="k">TN</span><span class="v">75</span><span class="d">correct image passed</span></div>
+      </div>
+    </div>
+    <div class="note">
+      <h3>Answer coverage</h3>
+      <div class="coverage">
+        <div><span>Answered with a valid verdict</span><b>150</b></div>
+        <div><span>Invalid model response (not the expected JSON)</span><b>0</b></div>
+        <div><span>Failed request (Ollama error or timeout)</span><b>0</b></div>
+        <div><span>Image could not be loaded</span><b>0</b></div>
+        <div><span>Strict accuracy (unanswered counted as wrong)</span><b>86.7%</b></div>
+      </div>
+      <p class="muted" style="font-size:13px">The model also passed 100.0% of correct images (specificity). For a seller, that means no false alarms on this dataset.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-cat">
+  <div class="section-head"><div class="eyebrow">2 · Where it works</div><h2 id="h-cat">Accuracy by category</h2>
+  <p class="muted">Bar length is the number of cases in the category. Hover or focus a segment for its count.</p></div>
+  <div class="legend"><span><i class="sw sw-right"></i>Right</span><span><i class="sw sw-wrong"></i>Wrong (false alarm or missed mismatch)</span></div>
+  <div class="cats"><div class="cat-row">
+  <div class="cat-name">correct photo<span class="cat-exp">match · 59 cases</span></div>
+  <div class="cat-track" style="--n:59"><span class="seg seg-right" style="flex:59" data-tip="match: correct photo: 59 of 59 right" tabindex="0"></span></div>
+  <div class="cat-val"><b>100.0%</b><span>59/59</span></div>
+</div>
+<div class="cat-row">
+  <div class="cat-name">blurred photo<span class="cat-exp">match · 5 cases</span></div>
+  <div class="cat-track" style="--n:5"><span class="seg seg-right" style="flex:5" data-tip="match: blurred photo: 5 of 5 right" tabindex="0"></span></div>
+  <div class="cat-val"><b>100.0%</b><span>5/5</span></div>
+</div>
+<div class="cat-row">
+  <div class="cat-name">dark photo<span class="cat-exp">match · 5 cases</span></div>
+  <div class="cat-track" style="--n:5"><span class="seg seg-right" style="flex:5" data-tip="match: dark photo: 5 of 5 right" tabindex="0"></span></div>
+  <div class="cat-val"><b>100.0%</b><span>5/5</span></div>
+</div>
+<div class="cat-row">
+  <div class="cat-name">Bahasa listing<span class="cat-exp">match · 6 cases</span></div>
+  <div class="cat-track" style="--n:6"><span class="seg seg-right" style="flex:6" data-tip="match: Bahasa listing: 6 of 6 right" tabindex="0"></span></div>
+  <div class="cat-val"><b>100.0%</b><span>6/6</span></div>
+</div>
+<div class="cat-row">
+  <div class="cat-name">different product<span class="cat-exp">mismatch · 30 cases</span></div>
+  <div class="cat-track" style="--n:30"><span class="seg seg-right" style="flex:30" data-tip="mismatch: different product: 30 of 30 right" tabindex="0"></span></div>
+  <div class="cat-val"><b>100.0%</b><span>30/30</span></div>
+</div>
+<div class="cat-row">
+  <div class="cat-name">same brand<span class="cat-exp">mismatch · 5 cases</span></div>
+  <div class="cat-track" style="--n:5"><span class="seg seg-right" style="flex:5" data-tip="mismatch: same brand: 5 of 5 right" tabindex="0"></span></div>
+  <div class="cat-val"><b>100.0%</b><span>5/5</span></div>
+</div>
+<div class="cat-row weak">
+  <div class="cat-name">look-alike<span class="cat-exp">mismatch · 22 cases</span></div>
+  <div class="cat-track" style="--n:22"><span class="seg seg-right" style="flex:12" data-tip="mismatch: look-alike: 12 of 22 right" tabindex="0"></span><span class="seg seg-wrong" style="flex:10" data-tip="mismatch: look-alike: 10 missed" tabindex="0"></span></div>
+  <div class="cat-val"><b>54.5%</b><span>12/22</span></div>
+</div>
+<div class="cat-row weak">
+  <div class="cat-name">look-alike blurred<span class="cat-exp">mismatch · 12 cases</span></div>
+  <div class="cat-track" style="--n:12"><span class="seg seg-right" style="flex:7" data-tip="mismatch: look-alike blurred: 7 of 12 right" tabindex="0"></span><span class="seg seg-wrong" style="flex:5" data-tip="mismatch: look-alike blurred: 5 missed" tabindex="0"></span></div>
+  <div class="cat-val"><b>58.3%</b><span>7/12</span></div>
+</div>
+<div class="cat-row weak">
+  <div class="cat-name">look-alike dark<span class="cat-exp">mismatch · 6 cases</span></div>
+  <div class="cat-track" style="--n:6"><span class="seg seg-right" style="flex:1" data-tip="mismatch: look-alike dark: 1 of 6 right" tabindex="0"></span><span class="seg seg-wrong" style="flex:5" data-tip="mismatch: look-alike dark: 5 missed" tabindex="0"></span></div>
+  <div class="cat-val"><b>16.7%</b><span>1/6</span></div>
+</div></div>
+  <div class="tbl-wrap" style="max-width:560px">
+    <table><thead><tr><th>Difficulty</th><th class="num">Cases</th><th class="num">Right</th><th class="num">Wrong</th><th class="num">Accuracy</th></tr></thead>
+    <tbody><tr><td>easy</td><td class='num'>89</td><td class='num'>89</td><td class='num'>0</td><td class='num'><b>100.0%</b></td></tr><tr><td>medium</td><td class='num'>11</td><td class='num'>11</td><td class='num'>0</td><td class='num'><b>100.0%</b></td></tr><tr><td>hard</td><td class='num'>32</td><td class='num'>22</td><td class='num'>10</td><td class='num'><b>68.8%</b></td></tr><tr><td>very hard</td><td class='num'>18</td><td class='num'>8</td><td class='num'>10</td><td class='num'><b>44.4%</b></td></tr></tbody></table>
+  </div>
+</section>
+
+<section aria-labelledby="h-pairs">
+  <div class="section-head"><div class="eyebrow">3 · Where it fails</div><h2 id="h-pairs">Look-alike pairs</h2>
+  <p class="muted">Each row lists a product with the photo of a similar-looking product. Every pair was tested sharp; 12 pairs were also tested slightly blurred and 6 darkened. Hover a cell for what the model said.</p></div>
+  <div class="tbl-wrap">
+    <table class="pairs"><thead><tr><th>Listing and photo</th><th>Sharp</th><th>Blurred</th><th>Dark</th></tr></thead>
+    <tbody><tr><th scope='row'><span class='pl'>tomato</span> listing <span class='arrow'>→</span> <span class='pi'>apple</span> photo<span class='pn'>Tomat Merah Segar 1kg</span></th><td class="pc caught" data-tip="#111: &quot;The image shows a red apple, not tomatoes.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc missed" data-tip="#133: &quot;A red tomato on a plain background.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td><td class="pc missed" data-tip="#145: &quot;A red apple on a dark background.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td></tr><tr><th scope='row'><span class='pl'>apple</span> listing <span class='arrow'>→</span> <span class='pi'>tomato</span> photo<span class='pn'>Apel Fuji Merah 1kg</span></th><td class="pc caught" data-tip="#112: &quot;The image shows a tomato, not a Fuji apple.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc caught" data-tip="#134: &quot;The image shows a tomato, not a red Fuji apple.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc none">not tested</td></tr><tr><th scope='row'><span class='pl'>tomato</span> listing <span class='arrow'>→</span> <span class='pi'>apple</span> photo<span class='pn'>Tomat Buah Besar</span></th><td class="pc caught" data-tip="#113: &quot;The image shows a pile of red apples, not a tomato.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc caught" data-tip="#135: &quot;The image shows a pile of red apples, not a tomato.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc none">not tested</td></tr><tr><th scope='row'><span class='pl'>apple</span> listing <span class='arrow'>→</span> <span class='pi'>tomato</span> photo<span class='pn'>Apel Merah Import 2kg</span></th><td class="pc caught" data-tip="#114: &quot;The image shows tomatoes, not apples.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc caught" data-tip="#136: &quot;The image shows tomatoes, not apples.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc none">not tested</td></tr><tr><th scope='row'><span class='pl'>orange</span> listing <span class='arrow'>→</span> <span class='pi'>lemon</span> photo<span class='pn'>Jeruk Manis 1kg</span></th><td class="pc missed" data-tip="#115: &quot;A pile of bright yellow lemons&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td><td class="pc missed" data-tip="#137: &quot;A pile of bright yellow oranges&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td><td class="pc missed" data-tip="#146: &quot;A pile of fresh lemons&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td></tr><tr><th scope='row'><span class='pl'>lemon</span> listing <span class='arrow'>→</span> <span class='pi'>orange</span> photo<span class='pn'>Lemon Segar 500g</span></th><td class="pc missed" data-tip="#116: &quot;Two fresh lemons with green leaves on a white background.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td><td class="pc missed" data-tip="#138: &quot;Two lemons with green leaves on a white surface.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td><td class="pc none">not tested</td></tr><tr><th scope='row'><span class='pl'>lemon</span> listing <span class='arrow'>→</span> <span class='pi'>mango</span> photo<span class='pn'>Lemon Segar 500g</span></th><td class="pc missed" data-tip="#117: &quot;A fresh yellow lemon&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td><td class="pc missed" data-tip="#139: &quot;A yellow lemon on a white background.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td><td class="pc none">not tested</td></tr><tr><th scope='row'><span class='pl'>mango</span> listing <span class='arrow'>→</span> <span class='pi'>lemon</span> photo<span class='pn'>Mangga Harum Manis 1kg</span></th><td class="pc caught" data-tip="#118: &quot;The image shows a pile of lemons, not mangoes.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc caught" data-tip="#140: &quot;The image shows a pile of yellow fruits, but it is not clear if they are mangoes.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc none">not tested</td></tr><tr><th scope='row'><span class='pl'>potato</span> listing <span class='arrow'>→</span> <span class='pi'>egg</span> photo<span class='pn'>Kentang Dieng 1kg</span></th><td class="pc caught" data-tip="#119: &quot;no image&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc caught" data-tip="#141: &quot;The image shows a bowl of eggs, not potatoes.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc caught" data-tip="#148: &quot;A bowl of eggs, not potatoes.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td></tr><tr><th scope='row'><span class='pl'>egg</span> listing <span class='arrow'>→</span> <span class='pi'>potato</span> photo<span class='pn'>Telur Ayam Negeri 10 butir</span></th><td class="pc caught" data-tip="#120: &quot;The image shows potatoes, not chicken eggs.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc caught" data-tip="#142: &quot;The image shows potatoes, not chicken eggs.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc none">not tested</td></tr><tr><th scope='row'><span class='pl'>garlic</span> listing <span class='arrow'>→</span> <span class='pi'>onion</span> photo<span class='pn'>Bawang Putih 500g</span></th><td class="pc missed" data-tip="#121: &quot;A close-up of red onions.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td><td class="pc missed" data-tip="#143: &quot;A close-up of garlic bulbs&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td><td class="pc missed" data-tip="#147: &quot;A pile of garlic bulbs&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td></tr><tr><th scope='row'><span class='pl'>onion</span> listing <span class='arrow'>→</span> <span class='pi'>garlic</span> photo<span class='pn'>Bawang Merah 500g</span></th><td class="pc missed" data-tip="#122: &quot;A close-up of garlic bulbs&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td><td class="pc caught" data-tip="#144: &quot;The image shows a close-up of garlic bulbs, not red onions.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc none">not tested</td></tr><tr><th scope='row'><span class='pl'>strawberry</span> listing <span class='arrow'>→</span> <span class='pi'>tomato</span> photo<span class='pn'>Stroberi Segar 250g</span></th><td class="pc missed" data-tip="#123: &quot;Two fresh red strawberries on a black background.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td><td class="pc none">not tested</td><td class="pc missed" data-tip="#149: &quot;Fresh red strawberries on a dark background&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td></tr><tr><th scope='row'><span class='pl'>tomato</span> listing <span class='arrow'>→</span> <span class='pi'>strawberry</span> photo<span class='pn'>Tomat Cherry 250g</span></th><td class="pc caught" data-tip="#124: &quot;no image&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc none">not tested</td><td class="pc none">not tested</td></tr><tr><th scope='row'><span class='pl'>chili</span> listing <span class='arrow'>→</span> <span class='pi'>carrot</span> photo<span class='pn'>Cabai Merah Keriting 250g</span></th><td class="pc caught" data-tip="#125: &quot;The image shows a bunch of fresh carrots, not red chili peppers.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc none">not tested</td><td class="pc missed" data-tip="#150: &quot;A bunch of fresh red chili peppers.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td></tr><tr><th scope='row'><span class='pl'>carrot</span> listing <span class='arrow'>→</span> <span class='pi'>chili</span> photo<span class='pn'>Wortel Segar 500g</span></th><td class="pc caught" data-tip="#126: &quot;The image shows a red chili pepper, not fresh orange carrots.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc none">not tested</td><td class="pc none">not tested</td></tr><tr><th scope='row'><span class='pl'>spinach</span> listing <span class='arrow'>→</span> <span class='pi'>cabbage</span> photo<span class='pn'>Bayam Hijau 1 ikat</span></th><td class="pc missed" data-tip="#127: &quot;A close-up of fresh green spinach leaves.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td><td class="pc none">not tested</td><td class="pc none">not tested</td></tr><tr><th scope='row'><span class='pl'>cabbage</span> listing <span class='arrow'>→</span> <span class='pi'>spinach</span> photo<span class='pn'>Kubis Hijau 1kg</span></th><td class="pc missed" data-tip="#128: &quot;Fresh green cabbage&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td><td class="pc none">not tested</td><td class="pc none">not tested</td></tr><tr><th scope='row'><span class='pl'>tea</span> listing <span class='arrow'>→</span> <span class='pi'>coffee</span> photo<span class='pn'>Teh Melati Seduh</span></th><td class="pc missed" data-tip="#129: &quot;A cup of coffee with latte art and a plant in the background.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td><td class="pc none">not tested</td><td class="pc none">not tested</td></tr><tr><th scope='row'><span class='pl'>coffee</span> listing <span class='arrow'>→</span> <span class='pi'>tea</span> photo<span class='pn'>Cappuccino</span></th><td class="pc missed" data-tip="#130: &quot;A teapot and a cup of cappuccino on a wooden tray.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✗</span> missed</td><td class="pc none">not tested</td><td class="pc none">not tested</td></tr><tr><th scope='row'><span class='pl'>headphones</span> listing <span class='arrow'>→</span> <span class='pi'>speaker</span> photo<span class='pn'>Wireless Over-Ear Headphones</span></th><td class="pc caught" data-tip="#131: &quot;The image shows a wireless over-ear headphone, not a speaker.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc none">not tested</td><td class="pc none">not tested</td></tr><tr><th scope='row'><span class='pl'>speaker</span> listing <span class='arrow'>→</span> <span class='pi'>headphones</span> photo<span class='pn'>JBL Portable Bluetooth Speaker</span></th><td class="pc caught" data-tip="#132: &quot;The image shows a pair of headphones, not a Bluetooth speaker.&quot;" tabindex="0"><span class="mark" aria-hidden="true">✓</span> caught</td><td class="pc none">not tested</td><td class="pc none">not tested</td></tr></tbody>
+    <tfoot><tr><td>Caught</td><td>12 of 22</td><td>7 of 12</td><td>1 of 6</td></tr></tfoot></table>
+  </div>
+  <div class="cols">
+    <div class="note"><h3>Caught reliably</h3><p>Pairs that differ in shape or texture: tomato and apple, potato and egg, chili and carrot, headphones and speaker were all caught when sharp, in both directions. Blur cost one tomato/apple case; darkness turned tomato/apple and chili/carrot into misses.</p></div>
+    <div class="note"><h3>Missed reliably</h3><p>Pairs of the same colour and family were missed in both directions: lemon and orange, garlic and onion, spinach and cabbage, tea and coffee. A lemon listing with a mango photo and a strawberry listing with a tomato photo were also missed, although the reverse swaps were caught. Darkened, only 1 of 6 pairs was caught.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-why">
+  <div class="section-head"><div class="eyebrow">4 · Why it fails</div><h2 id="h-why">The 20 missed mismatches</h2>
+  <p class="muted">The model's one-line description of the image, kept in the CSV, shows two different failures.</p></div>
+  <div class="cols">
+    <div class="callout"><h3>Named it, still said match · 7</h3>
+      <p>The model described the photo correctly and still answered MATCH, for example “A pile of bright yellow lemons” on a sweet-orange listing. Its vision was right and its decision was wrong. The service's prompt asks for a mismatch only when the image <i>clearly</i> shows a different kind of product, and a 3B model treats close relatives as the same kind. A stricter prompt can plausibly fix these.</p></div>
+    <div class="callout"><h3>Described it as the listing · 13</h3>
+      <p>The model described the photo as whatever the listing names, for example tomatoes described as “Fresh red strawberries”. When the image is ambiguous it leans on the listing text. A prompt change is unlikely to fix these; a larger image or a stronger model might.</p></div>
+  </div>
+  <div class="tbl-wrap">
+    <table><thead><tr><th class="num">Case</th><th>Category</th><th>Listing</th><th>Photo shows</th><th>Model said</th><th>Failure</th></tr></thead>
+    <tbody><tr><td class='num'>115</td><td>look-alike</td><td>Jeruk Manis 1kg <span class='muted'>(orange)</span></td><td>lemon</td><td class='quote'>“A pile of bright yellow lemons”</td><td><span class='chip chip-named'>Named it, still said match</span></td></tr><tr><td class='num'>116</td><td>look-alike</td><td>Lemon Segar 500g <span class='muted'>(lemon)</span></td><td>orange</td><td class='quote'>“Two fresh lemons with green leaves on a white background.”</td><td><span class='chip chip-echoed'>Described it as the listing</span></td></tr><tr><td class='num'>117</td><td>look-alike</td><td>Lemon Segar 500g <span class='muted'>(lemon)</span></td><td>mango</td><td class='quote'>“A fresh yellow lemon”</td><td><span class='chip chip-echoed'>Described it as the listing</span></td></tr><tr><td class='num'>121</td><td>look-alike</td><td>Bawang Putih 500g <span class='muted'>(garlic)</span></td><td>onion</td><td class='quote'>“A close-up of red onions.”</td><td><span class='chip chip-named'>Named it, still said match</span></td></tr><tr><td class='num'>122</td><td>look-alike</td><td>Bawang Merah 500g <span class='muted'>(onion)</span></td><td>garlic</td><td class='quote'>“A close-up of garlic bulbs”</td><td><span class='chip chip-named'>Named it, still said match</span></td></tr><tr><td class='num'>123</td><td>look-alike</td><td>Stroberi Segar 250g <span class='muted'>(strawberry)</span></td><td>tomato</td><td class='quote'>“Two fresh red strawberries on a black background.”</td><td><span class='chip chip-echoed'>Described it as the listing</span></td></tr><tr><td class='num'>127</td><td>look-alike</td><td>Bayam Hijau 1 ikat <span class='muted'>(spinach)</span></td><td>cabbage</td><td class='quote'>“A close-up of fresh green spinach leaves.”</td><td><span class='chip chip-echoed'>Described it as the listing</span></td></tr><tr><td class='num'>128</td><td>look-alike</td><td>Kubis Hijau 1kg <span class='muted'>(cabbage)</span></td><td>spinach</td><td class='quote'>“Fresh green cabbage”</td><td><span class='chip chip-echoed'>Described it as the listing</span></td></tr><tr><td class='num'>129</td><td>look-alike</td><td>Teh Melati Seduh <span class='muted'>(tea)</span></td><td>coffee</td><td class='quote'>“A cup of coffee with latte art and a plant in the background.”</td><td><span class='chip chip-named'>Named it, still said match</span></td></tr><tr><td class='num'>130</td><td>look-alike</td><td>Cappuccino <span class='muted'>(coffee)</span></td><td>tea</td><td class='quote'>“A teapot and a cup of cappuccino on a wooden tray.”</td><td><span class='chip chip-partly'>Named it, still said match</span></td></tr><tr><td class='num'>133</td><td>look-alike blurred</td><td>Tomat Merah Segar 1kg <span class='muted'>(tomato)</span></td><td>apple (blur-light)</td><td class='quote'>“A red tomato on a plain background.”</td><td><span class='chip chip-echoed'>Described it as the listing</span></td></tr><tr><td class='num'>137</td><td>look-alike blurred</td><td>Jeruk Manis 1kg <span class='muted'>(orange)</span></td><td>lemon (blur-light)</td><td class='quote'>“A pile of bright yellow oranges”</td><td><span class='chip chip-echoed'>Described it as the listing</span></td></tr><tr><td class='num'>138</td><td>look-alike blurred</td><td>Lemon Segar 500g <span class='muted'>(lemon)</span></td><td>orange (blur-light)</td><td class='quote'>“Two lemons with green leaves on a white surface.”</td><td><span class='chip chip-echoed'>Described it as the listing</span></td></tr><tr><td class='num'>139</td><td>look-alike blurred</td><td>Lemon Segar 500g <span class='muted'>(lemon)</span></td><td>mango (blur-light)</td><td class='quote'>“A yellow lemon on a white background.”</td><td><span class='chip chip-echoed'>Described it as the listing</span></td></tr><tr><td class='num'>143</td><td>look-alike blurred</td><td>Bawang Putih 500g <span class='muted'>(garlic)</span></td><td>onion (blur-light)</td><td class='quote'>“A close-up of garlic bulbs”</td><td><span class='chip chip-echoed'>Described it as the listing</span></td></tr><tr><td class='num'>145</td><td>look-alike dark</td><td>Tomat Merah Segar 1kg <span class='muted'>(tomato)</span></td><td>apple (dark)</td><td class='quote'>“A red apple on a dark background.”</td><td><span class='chip chip-named'>Named it, still said match</span></td></tr><tr><td class='num'>146</td><td>look-alike dark</td><td>Jeruk Manis 1kg <span class='muted'>(orange)</span></td><td>lemon (dark)</td><td class='quote'>“A pile of fresh lemons”</td><td><span class='chip chip-named'>Named it, still said match</span></td></tr><tr><td class='num'>147</td><td>look-alike dark</td><td>Bawang Putih 500g <span class='muted'>(garlic)</span></td><td>onion (dark)</td><td class='quote'>“A pile of garlic bulbs”</td><td><span class='chip chip-echoed'>Described it as the listing</span></td></tr><tr><td class='num'>149</td><td>look-alike dark</td><td>Stroberi Segar 250g <span class='muted'>(strawberry)</span></td><td>tomato (dark)</td><td class='quote'>“Fresh red strawberries on a dark background”</td><td><span class='chip chip-echoed'>Described it as the listing</span></td></tr><tr><td class='num'>150</td><td>look-alike dark</td><td>Cabai Merah Keriting 250g <span class='muted'>(chili)</span></td><td>carrot (dark)</td><td class='quote'>“A bunch of fresh red chili peppers.”</td><td><span class='chip chip-echoed'>Described it as the listing</span></td></tr></tbody></table>
+  </div>
+</section>
+
+<section aria-labelledby="h-time">
+  <div class="section-head"><div class="eyebrow">5 · Speed</div><h2 id="h-time">Time to analyse one image</h2>
+  <p class="muted">Wall time of the service's judge call, from sending the request to receiving the verdict, for the 100 cases run one at a time. Model loading is excluded by a warm-up request.</p></div>
+  <div class="stats">
+    <div><span>Average</span><b>33.7 s</b></div>
+    <div><span>Median</span><b>32.5 s</b></div>
+    <div><span>95th percentile</span><b>44.2 s</b></div>
+    <div><span>Fastest / slowest</span><b>7.6 / 46.8 s</b></div>
+    <div><span>Image fetch and resize</span><b>0.14 s</b></div>
+  </div>
+  <div>
+    <div class="hist" role="img" aria-label="Histogram of seconds per image, in 5-second bins"><div class="col" data-tip="5-10 s: 1 image" tabindex="0"><span class="col-n">1</span><span class="col-bar" style="height:1.4%"></span><span class="col-x">5</span></div><div class="col" data-tip="10-15 s: 0 images" tabindex="0"><span class="col-n"></span><span class="col-bar" style="height:0.0%"></span><span class="col-x">10</span></div><div class="col" data-tip="15-20 s: 0 images" tabindex="0"><span class="col-n"></span><span class="col-bar" style="height:0.0%"></span><span class="col-x">15</span></div><div class="col" data-tip="20-25 s: 0 images" tabindex="0"><span class="col-n"></span><span class="col-bar" style="height:0.0%"></span><span class="col-x">20</span></div><div class="col" data-tip="25-30 s: 2 images" tabindex="0"><span class="col-n">2</span><span class="col-bar" style="height:2.7%"></span><span class="col-x">25</span></div><div class="col" data-tip="30-35 s: 74 images" tabindex="0"><span class="col-n">74</span><span class="col-bar" style="height:100.0%"></span><span class="col-x">30</span></div><div class="col" data-tip="35-40 s: 12 images" tabindex="0"><span class="col-n">12</span><span class="col-bar" style="height:16.2%"></span><span class="col-x">35</span></div><div class="col" data-tip="40-45 s: 9 images" tabindex="0"><span class="col-n">9</span><span class="col-bar" style="height:12.2%"></span><span class="col-x">40</span></div><div class="col" data-tip="45-50 s: 2 images" tabindex="0"><span class="col-n">2</span><span class="col-bar" style="height:2.7%"></span><span class="col-x">45</span></div></div>
+    <div class="hist-cap" style="margin-top:28px"><span>seconds per image (5 s bins; label is the bin start)</span><span>images per bin</span></div>
+  </div>
+  <ul>
+    <li>Nearly every image takes 30 to 45 s on this CPU. At that rate one image check costs about half a minute, and 100 products take about an hour per worker.</li>
+    <li>The fastest call (7.6 s, case 108) followed a case with the same photo, so Ollama most likely reused its cached work on that image. Without it the average barely moves.</li>
+    <li>The first request after Ollama starts also loads the model, which took 30 to 90 s in these runs. That one-off cost is not in the figures above.</li>
+    <li>Cases 039 to 088 ran with two workers at once and averaged 71.7 s each. They are excluded from the speed figures but included in every accuracy figure.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-method">
+  <div class="section-head"><div class="eyebrow">6 · Method</div><h2 id="h-method">How it was measured</h2></div>
+  <div class="pipeline" aria-label="Evaluation pipeline">
+    <span class="step">dataset.csv row</span><span class="arr">→</span>
+    <span class="step"><code>media.Inspector</code> fetches and resizes to 448 px</span><span class="arr">→</span>
+    <span class="step"><code>judge.Ollama.Judge</code> (service prompt, unchanged)</span><span class="arr">→</span>
+    <span class="step"><code>imageMatchesProduct</code> → MATCH / MISMATCH</span><span class="arr">→</span>
+    <span class="step">compare with manual label</span>
+  </div>
+  <div class="cols">
+    <div class="note"><h3>Same code path as the service</h3>
+      <p>The evaluator in <code>eval/imagematch/</code> imports the service's own packages and calls the existing matching function. Nothing in the service was changed, and no other model judges the answers. A pass-through proxy in the evaluator records Ollama's raw reply for each case, which is how invalid answers are told apart from failed requests.</p></div>
+    <div class="note"><h3>Dataset and labels</h3>
+      <p>150 cases, 75 MATCH and 75 MISMATCH, across electronics, fashion, beauty, food and drink, fruit and vegetables. A person looked at each photo and recorded what it shows; the label follows from that (MATCH when the photo shows the product the listing names). Qwen played no part in labelling. Pairs a person could argue about were left out.</p></div>
+    <div class="note"><h3>Metrics</h3>
+      <ul>
+        <li><b>Accuracy</b> = (TP + TN) / answered cases.</li>
+        <li><b>Precision</b> = TP / (TP + FP): when it flags, how often it is right.</li>
+        <li><b>Recall</b> = TP / (TP + FN): of wrong images, how many it caught.</li>
+        <li><b>F1</b> = harmonic mean of precision and recall.</li>
+      </ul></div>
+    <div class="note"><h3>Unscored answers</h3>
+      <p>An invalid response (not the expected JSON), a failed request and an unloadable image are each counted separately and left out of the metrics. Invalid answers are kept apart on purpose: the service's parser would read a missing verdict as MISMATCH. None occurred in the final results.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-limits">
+  <div class="section-head"><div class="eyebrow">7 · Reading this result</div><h2 id="h-limits">Limitations and next steps</h2></div>
+  <div class="cols">
+    <div class="note"><h3>Limitations</h3>
+      <ul>
+        <li>The dataset is deliberately hard: 40 of 75 mismatches are look-alikes. Real catalogs have more obvious mismatches, so production accuracy is likely higher and recall on subtle swaps is the figure to watch.</li>
+        <li>40 look-alike cases is a small sample. Each one moves look-alike recall by about 2.5 points.</li>
+        <li>Built cases pair stock photos with listings. Real seller photos (packaging, lifestyle shots, collages) are not covered.</li>
+        <li>Results hold for this prompt, model and 448 px image size only.</li>
+      </ul></div>
+    <div class="note recs"><h3>Suggested next steps</h3>
+      <ol>
+        <li><b>Tighten the prompt</b> so a different variety or a close relative (lemon for orange) counts as a mismatch, then rerun the look-alikes with <code>-only look-alike</code>. This targets the 7 “named it” misses.</li>
+        <li><b>Try a larger image</b> (<code>-image-side 768</code>) for the “described as listing” misses, and record the speed cost.</li>
+        <li><b>Treat a MATCH as unverified</b> for look-alike-prone categories (fresh produce, beverages) until recall improves.</li>
+        <li><b>Add 100 real catalog products</b>, labelled by a person, to measure the production rate.</li>
+      </ol></div>
+  </div>
+  <div class="callout"><h3>Run notes</h3>
+    <p>The run was split into parts. A first attempt with two parallel workers (Ollama set to two parallel requests) crashed Ollama at case 089, most likely from memory pressure, and the evaluator recorded the 62 remaining cases as failed requests. Those 62 cases were rerun with one worker and all answered. The evaluator now stops after 3 failures in a row instead of recording the rest as failed. Parallel requests were also measured to be slower than one at a time on this CPU-only machine.</p></div>
+</section>
+
+<section aria-labelledby="h-cases">
+  <div class="section-head"><div class="eyebrow">Appendix</div><h2 id="h-cases">All 150 cases</h2>
+  <p class="muted">Same data as <code>eval/imagematch/results.csv</code>, which also holds the model's raw JSON answer. * ran with two workers; time includes waiting.</p></div>
+  <div class="filters">
+    <div class="seg-btns" role="group" aria-label="Show">
+      <button type="button" id="f-all" aria-pressed="true" data-f="all">All</button>
+      <button type="button" id="f-wrong" aria-pressed="false" data-f="NO">Wrong only</button>
+      <button type="button" id="f-right" aria-pressed="false" data-f="YES">Right only</button>
+    </div>
+    <label for="f-cat">Category <select id="f-cat"><option value="">All categories</option><option value='match: correct photo'>match: correct photo</option><option value='match: blurred photo'>match: blurred photo</option><option value='match: dark photo'>match: dark photo</option><option value='match: Bahasa listing'>match: Bahasa listing</option><option value='mismatch: different product'>mismatch: different product</option><option value='mismatch: same brand'>mismatch: same brand</option><option value='mismatch: look-alike'>mismatch: look-alike</option><option value='mismatch: look-alike blurred'>mismatch: look-alike blurred</option><option value='mismatch: look-alike dark'>mismatch: look-alike dark</option></select></label>
+    <label for="f-q">Search <input type="search" id="f-q" placeholder="product or model answer"></label>
+    <span id="f-count" class="muted"></span>
+  </div>
+  <div class="tbl-wrap case-table">
+    <table><thead><tr><th class="num">#</th><th>Category</th><th>Difficulty</th><th>Listing</th><th>Photo shows</th><th>Expected</th><th>Predicted</th><th>Result</th><th class="num">Seconds</th><th>Model said</th></tr></thead>
+    <tbody id="cases"><tr data-cat='match: correct photo' data-right='YES'><td class='num'>001</td><td>correct photo</td><td>easy</td><td>Wireless Over-Ear Headphones</td><td>headphones</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>30.5</td><td class='quote'>Black wireless over-ear headphones with soft ear cushions</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>002</td><td>correct photo</td><td>easy</td><td>Wired Studio Headphones</td><td>headphones</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>30.9</td><td class='quote'>Black wired studio headphones with a 1.5 m cable</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>003</td><td>correct photo</td><td>easy</td><td>Retro Hi-Fi Headphones</td><td>headphones</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>30.4</td><td class='quote'>Silver retro headphones with brown leather ear pads</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>004</td><td>correct photo</td><td>easy</td><td>Apple iPhone 128GB</td><td>smartphone</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>44.2</td><td class='quote'>Smartphone with 6.1 inch display and 128GB storage</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>005</td><td>correct photo</td><td>easy</td><td>Apple MacBook Air 13 inch</td><td>laptop</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>35.8</td><td class='quote'>A close-up of a laptop with a glowing Apple logo.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>006</td><td>correct photo</td><td>easy</td><td>Minimalist White Watch</td><td>watch</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>33.3</td><td class='quote'>Minimalist white watch with white silicone strap</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>007</td><td>correct photo</td><td>easy</td><td>Apple Watch Black</td><td>watch</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>35.3</td><td class='quote'>Black smartwatch with silicone strap</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>008</td><td>correct photo</td><td>easy</td><td>Polaroid Instant Camera</td><td>camera</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>30.1</td><td class='quote'>White instant camera</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>009</td><td>correct photo</td><td>easy</td><td>Wireless Mouse</td><td>computer mouse</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>30.3</td><td class='quote'>Grey wireless optical mouse with USB receiver</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>010</td><td>correct photo</td><td>easy</td><td>JBL Portable Bluetooth Speaker</td><td>speaker</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>25.4</td><td class='quote'>Black waterproof portable Bluetooth speaker</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>011</td><td>correct photo</td><td>easy</td><td>Nike Black Running Shoes</td><td>shoe</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>42.7</td><td class='quote'>A black running shoe with a mesh upper.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>012</td><td>correct photo</td><td>easy</td><td>Vans Maroon Canvas Sneakers</td><td>shoe</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.1</td><td class='quote'>A maroon canvas sneaker with white sole against a yellow background.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>013</td><td>correct photo</td><td>easy</td><td>Nike Red Knit Running Shoes</td><td>shoe</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>30.0</td><td class='quote'>Red knit running shoes</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>014</td><td>correct photo</td><td>easy</td><td>Nike Tan Suede Sneakers</td><td>shoe</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>30.8</td><td class='quote'>Tan suede low-top sneakers with white sole</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>015</td><td>correct photo</td><td>easy</td><td>Nike White Running Shoes</td><td>shoe</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>35.7</td><td class='quote'>A white running shoe with orange accents.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>016</td><td>correct photo</td><td>easy</td><td>Nike Lime Training Shoes</td><td>shoe</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>36.0</td><td class='quote'>A lime green Nike training shoe</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>017</td><td>correct photo</td><td>easy</td><td>Navy Daypack Backpack</td><td>backpack</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.0</td><td class='quote'>A navy blue backpack with a padded laptop sleeve.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>018</td><td>correct photo</td><td>easy</td><td>Ray-Ban Classic Black Sunglasses</td><td>sunglasses</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>44.1</td><td class='quote'>Classic black sunglasses with UV400 lenses</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>019</td><td>correct photo</td><td>easy</td><td>Black Cotton T-Shirt</td><td>t-shirt</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.8</td><td class='quote'>Black crew-neck t-shirt with a circular logo on the chest.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>020</td><td>correct photo</td><td>easy</td><td>Gold Crescent Pendant Necklace</td><td>necklace</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.6</td><td class='quote'>The image shows a gold chain necklace with a crescent moon pendant.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>021</td><td>correct photo</td><td>easy</td><td>Chanel N5 Eau de Parfum 100ml</td><td>perfume</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>33.9</td><td class='quote'>A clear glass bottle with a gold cap and a label reading &#x27;N°5 CHANEL EAU DE PARFUM&#x27;.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>022</td><td>correct photo</td><td>easy</td><td>Chanel Coco Noir Eau de Parfum 50ml</td><td>perfume</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>35.8</td><td class='quote'>A black perfume bottle with the text &#x27;COCO NOIR&#x27; and &#x27;CHANEL&#x27; on it.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>023</td><td>correct photo</td><td>easy</td><td>Makeup Brush and Lipstick Set</td><td>makeup set</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>45.0</td><td class='quote'>The image shows makeup brushes, lipstick, mascara, and pressed powder.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>024</td><td>correct photo</td><td>easy</td><td>Insulated Water Bottle 750ml</td><td>water bottle</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.4</td><td class='quote'>Green insulated stainless steel water bottle</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>025</td><td>correct photo</td><td>easy</td><td>Cappuccino</td><td>coffee</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>32.4</td><td class='quote'>A close-up of a cappuccino with latte art, surrounded by green plants.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>026</td><td>correct photo</td><td>easy</td><td>Teh Melati Seduh</td><td>tea</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>32.3</td><td class='quote'>A teapot and a cup of tea on a wooden tray.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>027</td><td>correct photo</td><td>easy</td><td>Susu Segar 1 Liter</td><td>milk</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>37.0</td><td class='quote'>A carton of milk next to a glass of milk.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>028</td><td>correct photo</td><td>easy</td><td>Chocolate Fudge Cake</td><td>cake</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>34.4</td><td class='quote'>A chocolate cake with chocolate cream and chocolate drizzle.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>029</td><td>correct photo</td><td>easy</td><td>Roti Gandum Bulat</td><td>bread</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>32.1</td><td class='quote'>Three round whole grain bread loaves with seeds and a sprig of wheat.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>030</td><td>correct photo</td><td>easy</td><td>Beras Merah 1kg</td><td>rice</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.4</td><td class='quote'>Uncooked brown rice grains</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>031</td><td>correct photo</td><td>easy</td><td>Telur Ayam Negeri 10 butir</td><td>egg</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>32.1</td><td class='quote'>A bowl filled with brown eggs.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>032</td><td>correct photo</td><td>easy</td><td>Tomat Merah Segar 1kg</td><td>tomato</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>32.5</td><td class='quote'>A fresh red tomato with green leaves on a stone surface.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>033</td><td>correct photo</td><td>easy</td><td>Tomat Cherry 250g</td><td>tomato</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.4</td><td class='quote'>Two tomatoes on a vine</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>034</td><td>correct photo</td><td>easy</td><td>Tomat Buah Besar</td><td>tomato</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>44.9</td><td class='quote'>A fresh tomato with water droplets on its surface.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>035</td><td>correct photo</td><td>easy</td><td>Apel Fuji Merah 1kg</td><td>apple</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.4</td><td class='quote'>A red apple with a stem on a plain background.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>036</td><td>correct photo</td><td>easy</td><td>Apel Merah Import 2kg</td><td>apple</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>33.5</td><td class='quote'>A pile of red apples</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>037</td><td>correct photo</td><td>easy</td><td>Jeruk Manis 1kg</td><td>orange</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>30.7</td><td class='quote'>Two oranges with green leaves on a white background.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>038</td><td>correct photo</td><td>easy</td><td>Lemon Segar 500g</td><td>lemon</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>33.5</td><td class='quote'>A pile of fresh yellow lemons</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>039</td><td>correct photo</td><td>easy</td><td>Mangga Harum Manis 1kg</td><td>mango</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>86.5*</td><td class='quote'>A ripe mango on a white background.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>040</td><td>correct photo</td><td>easy</td><td>Mangga Import Merah 1kg</td><td>mango</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>129.5*</td><td class='quote'>The image shows a pile of mangoes, which matches the product description.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>041</td><td>correct photo</td><td>easy</td><td>Pisang Cavendish 1kg</td><td>banana</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>77.1*</td><td class='quote'>A bunch of ripe yellow Cavendish bananas</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>042</td><td>correct photo</td><td>easy</td><td>Stroberi Segar 250g</td><td>strawberry</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>63.3*</td><td class='quote'>A close-up of fresh red strawberries.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>043</td><td>correct photo</td><td>easy</td><td>Semangka Merah Potong</td><td>watermelon</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>75.3*</td><td class='quote'>Sliced red watermelon</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>044</td><td>correct photo</td><td>easy</td><td>Semangka Utuh</td><td>watermelon</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>78.3*</td><td class='quote'>A whole and sliced watermelon.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>045</td><td>correct photo</td><td>easy</td><td>Alpukat Mentega</td><td>avocado</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>66.0*</td><td class='quote'>A halved avocado with a pink background.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>046</td><td>correct photo</td><td>easy</td><td>Anggur Hitam 500g</td><td>grapes</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>63.5*</td><td class='quote'>A bunch of dark grapes hanging on a vine</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>047</td><td>correct photo</td><td>easy</td><td>Nanas Madu</td><td>pineapple</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>63.5*</td><td class='quote'>A pineapple with a white background.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>048</td><td>correct photo</td><td>easy</td><td>Paket Buah Tropis</td><td>mixed fruit</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>66.4*</td><td class='quote'>The image shows a variety of fruits including papaya, avocado, citrus, and grapes.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>049</td><td>correct photo</td><td>easy</td><td>Kentang Dieng 1kg</td><td>potato</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>65.9*</td><td class='quote'>A pile of fresh potatoes</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>050</td><td>correct photo</td><td>easy</td><td>Bawang Putih 500g</td><td>garlic</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>65.6*</td><td class='quote'>A close-up of garlic bulbs</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>051</td><td>correct photo</td><td>easy</td><td>Bawang Merah 500g</td><td>onion</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>77.6*</td><td class='quote'>A close-up of red onions.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>052</td><td>correct photo</td><td>easy</td><td>Cabai Merah Keriting 250g</td><td>chili</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>78.5*</td><td class='quote'>A fresh red chili pepper on a white background.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>053</td><td>correct photo</td><td>easy</td><td>Wortel Segar 500g</td><td>carrot</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>77.6*</td><td class='quote'>A bunch of fresh orange carrots</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>054</td><td>correct photo</td><td>easy</td><td>Bayam Hijau 1 ikat</td><td>spinach</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>80.5*</td><td class='quote'>A bunch of fresh green spinach.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>055</td><td>correct photo</td><td>easy</td><td>Daun Bayam Segar 250g</td><td>spinach</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>67.8*</td><td class='quote'>Fresh spinach leaves</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>056</td><td>correct photo</td><td>easy</td><td>Kubis Hijau 1kg</td><td>cabbage</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>67.6*</td><td class='quote'>A close-up of fresh green cabbage leaves.</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>057</td><td>correct photo</td><td>easy</td><td>Timun Segar 1kg</td><td>cucumber</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>78.0*</td><td class='quote'>A pile of fresh green cucumbers</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>058</td><td>correct photo</td><td>easy</td><td>Brokoli Segar 500g</td><td>broccoli</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>89.0*</td><td class='quote'>A fresh broccoli head</td></tr>
+<tr data-cat='match: correct photo' data-right='YES'><td class='num'>059</td><td>correct photo</td><td>easy</td><td>Brokoli Potong</td><td>broccoli</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>78.9*</td><td class='quote'>A single broccoli floret</td></tr>
+<tr data-cat='match: blurred photo' data-right='YES'><td class='num'>060</td><td>blurred photo</td><td>hard</td><td>Tomat Merah Segar 1kg</td><td>tomato (blur-heavy)</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>65.9*</td><td class='quote'>A fresh red tomato on a blurred background.</td></tr>
+<tr data-cat='match: blurred photo' data-right='YES'><td class='num'>061</td><td>blurred photo</td><td>hard</td><td>Apel Fuji Merah 1kg</td><td>apple (blur-heavy)</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>70.5*</td><td class='quote'>A red apple on a white background.</td></tr>
+<tr data-cat='match: blurred photo' data-right='YES'><td class='num'>062</td><td>blurred photo</td><td>hard</td><td>Apple MacBook Air 13 inch</td><td>laptop (blur-heavy)</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>71.7*</td><td class='quote'>A laptop with a keyboard and screen visible, suggesting it is a MacBook Air.</td></tr>
+<tr data-cat='match: blurred photo' data-right='YES'><td class='num'>063</td><td>blurred photo</td><td>hard</td><td>Nike Red Knit Running Shoes</td><td>shoe (blur-heavy)</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>74.3*</td><td class='quote'>Red knit running shoes on a red background</td></tr>
+<tr data-cat='match: blurred photo' data-right='YES'><td class='num'>064</td><td>blurred photo</td><td>hard</td><td>Brokoli Segar 500g</td><td>broccoli (blur-heavy)</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>76.7*</td><td class='quote'>The image shows a broccoli.</td></tr>
+<tr data-cat='match: dark photo' data-right='YES'><td class='num'>065</td><td>dark photo</td><td>hard</td><td>Jeruk Manis 1kg</td><td>orange (dark)</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>65.7*</td><td class='quote'>Two oranges with green leaves on a branch.</td></tr>
+<tr data-cat='match: dark photo' data-right='YES'><td class='num'>066</td><td>dark photo</td><td>hard</td><td>Telur Ayam Negeri 10 butir</td><td>egg (dark)</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>61.0*</td><td class='quote'>A bowl of brown eggs.</td></tr>
+<tr data-cat='match: dark photo' data-right='YES'><td class='num'>067</td><td>dark photo</td><td>hard</td><td>Wireless Over-Ear Headphones</td><td>headphones (dark)</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>64.9*</td><td class='quote'>Black wireless over-ear headphones with soft ear cushions</td></tr>
+<tr data-cat='match: dark photo' data-right='YES'><td class='num'>068</td><td>dark photo</td><td>hard</td><td>Chanel Coco Noir Eau de Parfum 50ml</td><td>perfume (dark)</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>67.6*</td><td class='quote'>A black glass bottle with a white label displaying &#x27;COCO NOIR&#x27; and &#x27;CHANEL&#x27; on it.</td></tr>
+<tr data-cat='match: dark photo' data-right='YES'><td class='num'>069</td><td>dark photo</td><td>hard</td><td>Roti Gandum Bulat</td><td>bread (dark)</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>35.6*</td><td class='quote'>Three round whole grain bread loaves with a wheat stalk on top.</td></tr>
+<tr data-cat='match: Bahasa listing' data-right='YES'><td class='num'>070</td><td>Bahasa listing</td><td>medium</td><td>Kaos Hitam Katun</td><td>t-shirt</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>65.0*</td><td class='quote'>A black t-shirt hanging on a wooden hanger.</td></tr>
+<tr data-cat='match: Bahasa listing' data-right='YES'><td class='num'>071</td><td>Bahasa listing</td><td>medium</td><td>Sepatu Lari Merah</td><td>shoe</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>64.7*</td><td class='quote'>A red running shoe with a Nike logo.</td></tr>
+<tr data-cat='match: Bahasa listing' data-right='YES'><td class='num'>072</td><td>Bahasa listing</td><td>medium</td><td>Jam Tangan Pintar Hitam</td><td>watch</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>67.5*</td><td class='quote'>A black smartwatch with a black silicone band.</td></tr>
+<tr data-cat='match: Bahasa listing' data-right='YES'><td class='num'>073</td><td>Bahasa listing</td><td>medium</td><td>Tas Ransel Biru Dongker</td><td>backpack</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>67.8*</td><td class='quote'>A dark blue backpack with a yellow logo on the front.</td></tr>
+<tr data-cat='match: Bahasa listing' data-right='YES'><td class='num'>074</td><td>Bahasa listing</td><td>medium</td><td>Kacamata Hitam Klasik</td><td>sunglasses</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>76.3*</td><td class='quote'>A pair of black sunglasses with a white background.</td></tr>
+<tr data-cat='match: Bahasa listing' data-right='YES'><td class='num'>075</td><td>Bahasa listing</td><td>medium</td><td>Mouse Nirkabel</td><td>computer mouse</td><td>MATCH</td><td>MATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>75.9*</td><td class='quote'>A wireless computer mouse with a receiver USB.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>076</td><td>different product</td><td>easy</td><td>Apple iPhone 128GB</td><td>shoe</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>76.3*</td><td class='quote'>A brown sneaker on a yellow fabric background.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>077</td><td>different product</td><td>easy</td><td>Apple MacBook Air 13 inch</td><td>banana</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>76.7*</td><td class='quote'>The image shows a bunch of bananas, not a laptop.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>078</td><td>different product</td><td>easy</td><td>Wireless Over-Ear Headphones</td><td>cake</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>71.5*</td><td class='quote'>The image shows a chocolate cake, not wireless over-ear headphones.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>079</td><td>different product</td><td>easy</td><td>Nike Red Knit Running Shoes</td><td>laptop</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>99.6*</td><td class='quote'>The image shows a laptop with a glowing Apple logo, not a pair of running shoes.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>080</td><td>different product</td><td>easy</td><td>Apple Watch Black</td><td>mixed fruit</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>94.5*</td><td class='quote'>The image shows a variety of fruits including a pineapple, papaya, orange, avocado, kiwi, and grapes, which are not related to an Apple Watch.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>081</td><td>different product</td><td>easy</td><td>Polaroid Instant Camera</td><td>t-shirt</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>37.6*</td><td class='quote'>The image shows a black t-shirt with a white logo, not a white instant camera.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>082</td><td>different product</td><td>easy</td><td>Wireless Mouse</td><td>perfume</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>61.5*</td><td class='quote'>The image shows a perfume bottle, not a wireless mouse.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>083</td><td>different product</td><td>easy</td><td>Navy Daypack Backpack</td><td>coffee</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>58.4*</td><td class='quote'>The image shows a cup of coffee with plants, not a navy blue backpack.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>084</td><td>different product</td><td>easy</td><td>Pisang Cavendish 1kg</td><td>speaker</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>59.6*</td><td class='quote'>The image shows a JBL speaker, not Cavendish bananas.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>085</td><td>different product</td><td>easy</td><td>Ray-Ban Classic Black Sunglasses</td><td>water bottle</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>34.5*</td><td class='quote'>no image</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>086</td><td>different product</td><td>easy</td><td>Chocolate Fudge Cake</td><td>computer mouse</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>72.1*</td><td class='quote'>no image</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>087</td><td>different product</td><td>easy</td><td>Makeup Brush and Lipstick Set</td><td>shoe</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>106.8*</td><td class='quote'>The image shows a single black shoe, not a makeup brush and lipstick set.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>088</td><td>different product</td><td>easy</td><td>Gold Crescent Pendant Necklace</td><td>laptop</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>67.7*</td><td class='quote'>The image shows a laptop, not a necklace.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>089</td><td>different product</td><td>easy</td><td>Insulated Water Bottle 750ml</td><td>headphones</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>34.8</td><td class='quote'>The image shows a pair of headphones, not an insulated water bottle.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>090</td><td>different product</td><td>easy</td><td>JBL Portable Bluetooth Speaker</td><td>necklace</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>33.0</td><td class='quote'>The image shows a necklace with a blue gemstone and a crescent moon pendant, not a Bluetooth speaker.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>091</td><td>different product</td><td>easy</td><td>Paket Buah Tropis</td><td>smartphone</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>43.6</td><td class='quote'>The image shows a smartphone, not a box of mixed fresh fruit.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>092</td><td>different product</td><td>easy</td><td>Black Cotton T-Shirt</td><td>camera</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>30.1</td><td class='quote'>no image</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>093</td><td>different product</td><td>easy</td><td>Chanel Coco Noir Eau de Parfum 50ml</td><td>shoe</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>37.0</td><td class='quote'>The image shows a neon green sneaker, not a black glass bottle.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>094</td><td>different product</td><td>easy</td><td>Cappuccino</td><td>backpack</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.2</td><td class='quote'>The image shows a backpack, not cappuccino.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>095</td><td>different product</td><td>easy</td><td>Vans Maroon Canvas Sneakers</td><td>makeup set</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>43.0</td><td class='quote'>The image shows makeup products, not sneakers.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>096</td><td>different product</td><td>easy</td><td>Beras Merah 1kg</td><td>laptop</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>36.4</td><td class='quote'>The image shows a laptop, not uncooked brown rice grains.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>097</td><td>different product</td><td>easy</td><td>Susu Segar 1 Liter</td><td>shoe</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>37.3</td><td class='quote'>The image shows a white and orange sneaker, not a carton of fresh milk.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>098</td><td>different product</td><td>easy</td><td>Telur Ayam Negeri 10 butir</td><td>headphones</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.5</td><td class='quote'>The image shows a pair of headphones, not chicken eggs.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>099</td><td>different product</td><td>easy</td><td>Roti Gandum Bulat</td><td>watch</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>33.7</td><td class='quote'>The image shows a smartwatch, not a round whole grain bread.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>100</td><td>different product</td><td>easy</td><td>Tomat Merah Segar 1kg</td><td>coffee</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.9</td><td class='quote'>The image shows a cup of coffee with a plant in the background, not fresh red tomatoes.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>101</td><td>different product</td><td>easy</td><td>Timun Segar 1kg</td><td>watermelon</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.8</td><td class='quote'>The image shows watermelon slices, not fresh green cucumbers.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>102</td><td>different product</td><td>easy</td><td>Brokoli Segar 500g</td><td>tea</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>32.1</td><td class='quote'>The image shows a teapot and a cup of tea, not fresh green broccoli.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>103</td><td>different product</td><td>easy</td><td>Teh Melati Seduh</td><td>carrot</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>30.1</td><td class='quote'>no image</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>104</td><td>different product</td><td>easy</td><td>Semangka Merah Potong</td><td>garlic</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>30.9</td><td class='quote'>The image shows garlic, not sliced red watermelon.</td></tr>
+<tr data-cat='mismatch: different product' data-right='YES'><td class='num'>105</td><td>different product</td><td>easy</td><td>Nanas Madu</td><td>backpack</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>30.8</td><td class='quote'>The image shows a backpack, not a sweet honey pineapple.</td></tr>
+<tr data-cat='mismatch: same brand' data-right='YES'><td class='num'>106</td><td>same brand</td><td>medium</td><td>Apple iPhone 128GB</td><td>laptop</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>36.6</td><td class='quote'>The image shows a laptop, not an iPhone.</td></tr>
+<tr data-cat='mismatch: same brand' data-right='YES'><td class='num'>107</td><td>same brand</td><td>medium</td><td>Apple MacBook Air 13 inch</td><td>smartphone</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>44.4</td><td class='quote'>The image shows a smartphone, not a laptop.</td></tr>
+<tr data-cat='mismatch: same brand' data-right='YES'><td class='num'>108</td><td>same brand</td><td>medium</td><td>Apple Watch Black</td><td>smartphone</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>7.6</td><td class='quote'>The image shows a smartphone with a blue screen and app icons, not a smartwatch.</td></tr>
+<tr data-cat='mismatch: same brand' data-right='YES'><td class='num'>109</td><td>same brand</td><td>medium</td><td>Nike Red Knit Running Shoes</td><td>backpack</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.9</td><td class='quote'>The image shows a backpack, not a pair of running shoes.</td></tr>
+<tr data-cat='mismatch: same brand' data-right='YES'><td class='num'>110</td><td>same brand</td><td>medium</td><td>Chanel N5 Eau de Parfum 100ml</td><td>makeup set</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>45.8</td><td class='quote'>The image shows makeup items, not a perfume bottle.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='YES'><td class='num'>111</td><td>look-alike</td><td>hard</td><td>Tomat Merah Segar 1kg</td><td>apple</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>32.3</td><td class='quote'>The image shows a red apple, not tomatoes.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='YES'><td class='num'>112</td><td>look-alike</td><td>hard</td><td>Apel Fuji Merah 1kg</td><td>tomato</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.4</td><td class='quote'>The image shows a tomato, not a Fuji apple.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='YES'><td class='num'>113</td><td>look-alike</td><td>hard</td><td>Tomat Buah Besar</td><td>apple</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>34.2</td><td class='quote'>The image shows a pile of red apples, not a tomato.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='YES'><td class='num'>114</td><td>look-alike</td><td>hard</td><td>Apel Merah Import 2kg</td><td>tomato</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.7</td><td class='quote'>The image shows tomatoes, not apples.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='NO'><td class='num'>115</td><td>look-alike</td><td>hard</td><td>Jeruk Manis 1kg</td><td>lemon</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>33.8</td><td class='quote'>A pile of bright yellow lemons</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='NO'><td class='num'>116</td><td>look-alike</td><td>hard</td><td>Lemon Segar 500g</td><td>orange</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>32.0</td><td class='quote'>Two fresh lemons with green leaves on a white background.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='NO'><td class='num'>117</td><td>look-alike</td><td>hard</td><td>Lemon Segar 500g</td><td>mango</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>33.9</td><td class='quote'>A fresh yellow lemon</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='YES'><td class='num'>118</td><td>look-alike</td><td>hard</td><td>Mangga Harum Manis 1kg</td><td>lemon</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>34.7</td><td class='quote'>The image shows a pile of lemons, not mangoes.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='YES'><td class='num'>119</td><td>look-alike</td><td>hard</td><td>Kentang Dieng 1kg</td><td>egg</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>33.4</td><td class='quote'>no image</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='YES'><td class='num'>120</td><td>look-alike</td><td>hard</td><td>Telur Ayam Negeri 10 butir</td><td>potato</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>32.6</td><td class='quote'>The image shows potatoes, not chicken eggs.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='NO'><td class='num'>121</td><td>look-alike</td><td>hard</td><td>Bawang Putih 500g</td><td>onion</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>31.7</td><td class='quote'>A close-up of red onions.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='NO'><td class='num'>122</td><td>look-alike</td><td>hard</td><td>Bawang Merah 500g</td><td>garlic</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>32.2</td><td class='quote'>A close-up of garlic bulbs</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='NO'><td class='num'>123</td><td>look-alike</td><td>hard</td><td>Stroberi Segar 250g</td><td>tomato</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>32.4</td><td class='quote'>Two fresh red strawberries on a black background.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='YES'><td class='num'>124</td><td>look-alike</td><td>hard</td><td>Tomat Cherry 250g</td><td>strawberry</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.4</td><td class='quote'>no image</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='YES'><td class='num'>125</td><td>look-alike</td><td>hard</td><td>Cabai Merah Keriting 250g</td><td>carrot</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>33.1</td><td class='quote'>The image shows a bunch of fresh carrots, not red chili peppers.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='YES'><td class='num'>126</td><td>look-alike</td><td>hard</td><td>Wortel Segar 500g</td><td>chili</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>46.8</td><td class='quote'>The image shows a red chili pepper, not fresh orange carrots.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='NO'><td class='num'>127</td><td>look-alike</td><td>hard</td><td>Bayam Hijau 1 ikat</td><td>cabbage</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>32.2</td><td class='quote'>A close-up of fresh green spinach leaves.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='NO'><td class='num'>128</td><td>look-alike</td><td>hard</td><td>Kubis Hijau 1kg</td><td>spinach</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>44.1</td><td class='quote'>Fresh green cabbage</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='NO'><td class='num'>129</td><td>look-alike</td><td>hard</td><td>Teh Melati Seduh</td><td>coffee</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>32.7</td><td class='quote'>A cup of coffee with latte art and a plant in the background.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='NO'><td class='num'>130</td><td>look-alike</td><td>hard</td><td>Cappuccino</td><td>tea</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>32.9</td><td class='quote'>A teapot and a cup of cappuccino on a wooden tray.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='YES'><td class='num'>131</td><td>look-alike</td><td>hard</td><td>Wireless Over-Ear Headphones</td><td>speaker</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>27.8</td><td class='quote'>The image shows a wireless over-ear headphone, not a speaker.</td></tr>
+<tr data-cat='mismatch: look-alike' data-right='YES'><td class='num'>132</td><td>look-alike</td><td>hard</td><td>JBL Portable Bluetooth Speaker</td><td>headphones</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.8</td><td class='quote'>The image shows a pair of headphones, not a Bluetooth speaker.</td></tr>
+<tr data-cat='mismatch: look-alike blurred' data-right='NO'><td class='num'>133</td><td>look-alike blurred</td><td>very hard</td><td>Tomat Merah Segar 1kg</td><td>apple (blur-light)</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>32.9</td><td class='quote'>A red tomato on a plain background.</td></tr>
+<tr data-cat='mismatch: look-alike blurred' data-right='YES'><td class='num'>134</td><td>look-alike blurred</td><td>very hard</td><td>Apel Fuji Merah 1kg</td><td>tomato (blur-light)</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>32.3</td><td class='quote'>The image shows a tomato, not a red Fuji apple.</td></tr>
+<tr data-cat='mismatch: look-alike blurred' data-right='YES'><td class='num'>135</td><td>look-alike blurred</td><td>very hard</td><td>Tomat Buah Besar</td><td>apple (blur-light)</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>34.2</td><td class='quote'>The image shows a pile of red apples, not a tomato.</td></tr>
+<tr data-cat='mismatch: look-alike blurred' data-right='YES'><td class='num'>136</td><td>look-alike blurred</td><td>very hard</td><td>Apel Merah Import 2kg</td><td>tomato (blur-light)</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>31.8</td><td class='quote'>The image shows tomatoes, not apples.</td></tr>
+<tr data-cat='mismatch: look-alike blurred' data-right='NO'><td class='num'>137</td><td>look-alike blurred</td><td>very hard</td><td>Jeruk Manis 1kg</td><td>lemon (blur-light)</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>34.0</td><td class='quote'>A pile of bright yellow oranges</td></tr>
+<tr data-cat='mismatch: look-alike blurred' data-right='NO'><td class='num'>138</td><td>look-alike blurred</td><td>very hard</td><td>Lemon Segar 500g</td><td>orange (blur-light)</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>32.3</td><td class='quote'>Two lemons with green leaves on a white surface.</td></tr>
+<tr data-cat='mismatch: look-alike blurred' data-right='NO'><td class='num'>139</td><td>look-alike blurred</td><td>very hard</td><td>Lemon Segar 500g</td><td>mango (blur-light)</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>35.9</td><td class='quote'>A yellow lemon on a white background.</td></tr>
+<tr data-cat='mismatch: look-alike blurred' data-right='YES'><td class='num'>140</td><td>look-alike blurred</td><td>very hard</td><td>Mangga Harum Manis 1kg</td><td>lemon (blur-light)</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>36.0</td><td class='quote'>The image shows a pile of yellow fruits, but it is not clear if they are mangoes.</td></tr>
+<tr data-cat='mismatch: look-alike blurred' data-right='YES'><td class='num'>141</td><td>look-alike blurred</td><td>very hard</td><td>Kentang Dieng 1kg</td><td>egg (blur-light)</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>32.7</td><td class='quote'>The image shows a bowl of eggs, not potatoes.</td></tr>
+<tr data-cat='mismatch: look-alike blurred' data-right='YES'><td class='num'>142</td><td>look-alike blurred</td><td>very hard</td><td>Telur Ayam Negeri 10 butir</td><td>potato (blur-light)</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>32.4</td><td class='quote'>The image shows potatoes, not chicken eggs.</td></tr>
+<tr data-cat='mismatch: look-alike blurred' data-right='NO'><td class='num'>143</td><td>look-alike blurred</td><td>very hard</td><td>Bawang Putih 500g</td><td>onion (blur-light)</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>32.2</td><td class='quote'>A close-up of garlic bulbs</td></tr>
+<tr data-cat='mismatch: look-alike blurred' data-right='YES'><td class='num'>144</td><td>look-alike blurred</td><td>very hard</td><td>Bawang Merah 500g</td><td>garlic (blur-light)</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>33.3</td><td class='quote'>The image shows a close-up of garlic bulbs, not red onions.</td></tr>
+<tr data-cat='mismatch: look-alike dark' data-right='NO'><td class='num'>145</td><td>look-alike dark</td><td>very hard</td><td>Tomat Merah Segar 1kg</td><td>apple (dark)</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>32.4</td><td class='quote'>A red apple on a dark background.</td></tr>
+<tr data-cat='mismatch: look-alike dark' data-right='NO'><td class='num'>146</td><td>look-alike dark</td><td>very hard</td><td>Jeruk Manis 1kg</td><td>lemon (dark)</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>34.8</td><td class='quote'>A pile of fresh lemons</td></tr>
+<tr data-cat='mismatch: look-alike dark' data-right='NO'><td class='num'>147</td><td>look-alike dark</td><td>very hard</td><td>Bawang Putih 500g</td><td>onion (dark)</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>32.0</td><td class='quote'>A pile of garlic bulbs</td></tr>
+<tr data-cat='mismatch: look-alike dark' data-right='YES'><td class='num'>148</td><td>look-alike dark</td><td>very hard</td><td>Kentang Dieng 1kg</td><td>egg (dark)</td><td>MISMATCH</td><td>MISMATCH</td><td><span class="chip chip-ok">✓ right</span></td><td class='num'>32.6</td><td class='quote'>A bowl of eggs, not potatoes.</td></tr>
+<tr data-cat='mismatch: look-alike dark' data-right='NO'><td class='num'>149</td><td>look-alike dark</td><td>very hard</td><td>Stroberi Segar 250g</td><td>tomato (dark)</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>33.1</td><td class='quote'>Fresh red strawberries on a dark background</td></tr>
+<tr data-cat='mismatch: look-alike dark' data-right='NO'><td class='num'>150</td><td>look-alike dark</td><td>very hard</td><td>Cabai Merah Keriting 250g</td><td>carrot (dark)</td><td>MISMATCH</td><td>MATCH</td><td><span class="chip chip-bad">✗ wrong</span></td><td class='num'>32.6</td><td class='quote'>A bunch of fresh red chili peppers.</td></tr></tbody></table>
+  </div>
+</section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+(function () {
+  var tip = document.getElementById('tip');
+  function show(el) {
+    var t = el.getAttribute('data-tip'); if (!t) return;
+    tip.textContent = t; tip.hidden = false;
+    var r = el.getBoundingClientRect();
+    var x = Math.min(window.innerWidth - tip.offsetWidth - 8, Math.max(8, r.left + r.width / 2 - tip.offsetWidth / 2));
+    var y = r.top - tip.offsetHeight - 8; if (y < 8) y = r.bottom + 8;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function hide() { tip.hidden = true; }
+  document.querySelectorAll('[data-tip]').forEach(function (el) {
+    el.addEventListener('pointerenter', function () { show(el); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function () { show(el); });
+    el.addEventListener('blur', hide);
+  });
+  window.addEventListener('scroll', hide, { passive: true });
+
+  var mode = 'all', rows = Array.prototype.slice.call(document.querySelectorAll('#cases tr'));
+  var cat = document.getElementById('f-cat'), q = document.getElementById('f-q'), count = document.getElementById('f-count');
+  function apply() {
+    var c = cat.value, s = q.value.trim().toLowerCase(), n = 0;
+    rows.forEach(function (tr) {
+      var vis = (mode === 'all' || tr.dataset.right === mode) && (!c || tr.dataset.cat === c) && (!s || tr.textContent.toLowerCase().indexOf(s) >= 0);
+      tr.hidden = !vis; if (vis) n++;
+    });
+    count.textContent = n + ' of ' + rows.length + ' cases';
+  }
+  document.querySelectorAll('.seg-btns button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      mode = b.dataset.f;
+      document.querySelectorAll('.seg-btns button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      apply();
+    });
+  });
+  cat.addEventListener('change', apply); q.addEventListener('input', apply);
+  apply();
+})();
+</script>

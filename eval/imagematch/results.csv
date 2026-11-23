@@ -1,0 +1,901 @@
+id,category,difficulty,product_name,product_description,image,image_shows,expected,predicted,correct,outcome,status,inference_ms,ollama_total_ms,ollama_load_ms,image_prep_ms,model_reason,model_response,error
+001,match: correct photo,easy,Wireless Over-Ear Headphones,Black wireless over-ear headphones with soft ear cushions,https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800,headphones,MATCH,MATCH,YES,TN,OK,30468,30466,82,378,Black wireless over-ear headphones with soft ear cushions,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Black wireless over-ear headphones with soft ear cushions"",
+  ""legalConcern"": """"
+}",
+002,match: correct photo,easy,Wired Studio Headphones,Black wired studio headphones with a 1.5 m cable,https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800,headphones,MATCH,MATCH,YES,TN,OK,30945,30944,71,150,Black wired studio headphones with a 1.5 m cable,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Black wired studio headphones with a 1.5 m cable"",
+  ""legalConcern"": """"
+}",
+003,match: correct photo,easy,Retro Hi-Fi Headphones,Silver retro headphones with brown leather ear pads,https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800,headphones,MATCH,MATCH,YES,TN,OK,30429,30426,62,138,Silver retro headphones with brown leather ear pads,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Silver retro headphones with brown leather ear pads"",
+  ""legalConcern"": """"
+}",
+004,match: correct photo,easy,Apple iPhone 128GB,Smartphone with 6.1 inch display and 128GB storage,https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800,smartphone,MATCH,MATCH,YES,TN,OK,44172,44171,70,167,Smartphone with 6.1 inch display and 128GB storage,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Smartphone with 6.1 inch display and 128GB storage"",
+  ""legalConcern"": """"
+}",
+005,match: correct photo,easy,Apple MacBook Air 13 inch,Thin and light aluminium laptop for work and study,https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800,laptop,MATCH,MATCH,YES,TN,OK,35802,35801,63,144,A close-up of a laptop with a glowing Apple logo.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A close-up of a laptop with a glowing Apple logo."",
+  ""legalConcern"": """"
+}",
+006,match: correct photo,easy,Minimalist White Watch,Minimalist watch with white silicone strap,https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800,watch,MATCH,MATCH,YES,TN,OK,33346,33344,80,92,Minimalist white watch with white silicone strap,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Minimalist white watch with white silicone strap"",
+  ""legalConcern"": """"
+}",
+007,match: correct photo,easy,Apple Watch Black,"Black smartwatch with silicone strap, heart rate and step tracking",https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=800,watch,MATCH,MATCH,YES,TN,OK,35295,35294,70,134,Black smartwatch with silicone strap,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Black smartwatch with silicone strap"",
+  ""legalConcern"": """"
+}",
+008,match: correct photo,easy,Polaroid Instant Camera,White instant camera that prints photos in seconds,https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800,camera,MATCH,MATCH,YES,TN,OK,30062,30061,65,210,White instant camera,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""White instant camera"",
+  ""legalConcern"": """"
+}",
+009,match: correct photo,easy,Wireless Mouse,Grey wireless optical mouse with USB receiver,https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800,computer mouse,MATCH,MATCH,YES,TN,OK,30291,30289,71,114,Grey wireless optical mouse with USB receiver,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Grey wireless optical mouse with USB receiver"",
+  ""legalConcern"": """"
+}",
+010,match: correct photo,easy,JBL Portable Bluetooth Speaker,Black waterproof portable Bluetooth speaker,https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=800,speaker,MATCH,MATCH,YES,TN,OK,25382,25380,67,178,Black waterproof portable Bluetooth speaker,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Black waterproof portable Bluetooth speaker"",
+  ""legalConcern"": """"
+}",
+011,match: correct photo,easy,Nike Black Running Shoes,Lightweight black running shoes with mesh upper,https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800,shoe,MATCH,MATCH,YES,TN,OK,42689,42688,66,201,A black running shoe with a mesh upper.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A black running shoe with a mesh upper."",
+  ""legalConcern"": """"
+}",
+012,match: correct photo,easy,Vans Maroon Canvas Sneakers,Low-top maroon canvas sneakers with white sole,https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800,shoe,MATCH,MATCH,YES,TN,OK,31093,31092,63,166,A maroon canvas sneaker with white sole against a yellow background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A maroon canvas sneaker with white sole against a yellow background."",
+  ""legalConcern"": """"
+}",
+013,match: correct photo,easy,Nike Red Knit Running Shoes,"Red knit running shoes, breathable and flexible",https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800,shoe,MATCH,MATCH,YES,TN,OK,30014,30012,58,286,Red knit running shoes,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Red knit running shoes"",
+  ""legalConcern"": """"
+}",
+014,match: correct photo,easy,Nike Tan Suede Sneakers,Tan suede low-top sneakers with white sole,https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800,shoe,MATCH,MATCH,YES,TN,OK,30764,30763,56,221,Tan suede low-top sneakers with white sole,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Tan suede low-top sneakers with white sole"",
+  ""legalConcern"": """"
+}",
+015,match: correct photo,easy,Nike White Running Shoes,White running shoes with orange accents and air sole,https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=800,shoe,MATCH,MATCH,YES,TN,OK,35675,35674,57,128,A white running shoe with orange accents.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A white running shoe with orange accents."",
+  ""legalConcern"": """"
+}",
+016,match: correct photo,easy,Nike Lime Training Shoes,Lime green training shoes for gym workouts,https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800,shoe,MATCH,MATCH,YES,TN,OK,35966,35965,64,149,A lime green Nike training shoe,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A lime green Nike training shoe"",
+  ""legalConcern"": """"
+}",
+017,match: correct photo,easy,Navy Daypack Backpack,Navy blue backpack with padded laptop sleeve,https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800,backpack,MATCH,MATCH,YES,TN,OK,30995,30994,64,175,A navy blue backpack with a padded laptop sleeve.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A navy blue backpack with a padded laptop sleeve."",
+  ""legalConcern"": """"
+}",
+018,match: correct photo,easy,Ray-Ban Classic Black Sunglasses,Classic black sunglasses with UV400 lenses,https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800,sunglasses,MATCH,MATCH,YES,TN,OK,44101,44099,80,203,Classic black sunglasses with UV400 lenses,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Classic black sunglasses with UV400 lenses"",
+  ""legalConcern"": """"
+}",
+019,match: correct photo,easy,Black Cotton T-Shirt,Black crew-neck t-shirt made of 100% cotton,https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800,t-shirt,MATCH,MATCH,YES,TN,OK,31753,31751,61,181,Black crew-neck t-shirt with a circular logo on the chest.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Black crew-neck t-shirt with a circular logo on the chest."",
+  ""legalConcern"": """"
+}",
+020,match: correct photo,easy,Gold Crescent Pendant Necklace,Gold chain necklace with a crescent moon pendant,https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800,necklace,MATCH,MATCH,YES,TN,OK,31570,31569,67,136,The image shows a gold chain necklace with a crescent moon pendant.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""The image shows a gold chain necklace with a crescent moon pendant."",
+  ""legalConcern"": """"
+}",
+021,match: correct photo,easy,Chanel N5 Eau de Parfum 100ml,Floral eau de parfum in a clear glass bottle,https://images.unsplash.com/photo-1541643600914-78b084683601?w=800,perfume,MATCH,MATCH,YES,TN,OK,33899,33897,70,190,A clear glass bottle with a gold cap and a label reading 'N°5 CHANEL EAU DE PARFUM'.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A clear glass bottle with a gold cap and a label reading 'N°5 CHANEL EAU DE PARFUM'."",
+  ""legalConcern"": """"
+}",
+022,match: correct photo,easy,Chanel Coco Noir Eau de Parfum 50ml,Evening eau de parfum in a black glass bottle,https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=800,perfume,MATCH,MATCH,YES,TN,OK,35811,35810,69,148,A black perfume bottle with the text 'COCO NOIR' and 'CHANEL' on it.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A black perfume bottle with the text 'COCO NOIR' and 'CHANEL' on it."",
+  ""legalConcern"": """"
+}",
+023,match: correct photo,easy,Makeup Brush and Lipstick Set,"Makeup set with brushes, lipstick, mascara and pressed powder",https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800,makeup set,MATCH,MATCH,YES,TN,OK,44971,44969,61,130,"The image shows makeup brushes, lipstick, mascara, and pressed powder.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""The image shows makeup brushes, lipstick, mascara, and pressed powder."",
+  ""legalConcern"": """"
+}",
+024,match: correct photo,easy,Insulated Water Bottle 750ml,Green insulated stainless steel water bottle,https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800,water bottle,MATCH,MATCH,YES,TN,OK,31446,31445,67,108,Green insulated stainless steel water bottle,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Green insulated stainless steel water bottle"",
+  ""legalConcern"": """"
+}",
+025,match: correct photo,easy,Cappuccino,"Freshly made cappuccino with latte art, served hot",https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800,coffee,MATCH,MATCH,YES,TN,OK,32447,32446,66,189,"A close-up of a cappuccino with latte art, surrounded by green plants.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A close-up of a cappuccino with latte art, surrounded by green plants."",
+  ""legalConcern"": """"
+}",
+026,match: correct photo,easy,Teh Melati Seduh,"Jasmine tea, brewed in a teapot",https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=800,tea,MATCH,MATCH,YES,TN,OK,32297,32295,65,220,A teapot and a cup of tea on a wooden tray.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A teapot and a cup of tea on a wooden tray."",
+  ""legalConcern"": """"
+}",
+027,match: correct photo,easy,Susu Segar 1 Liter,"Fresh whole milk, 1 litre carton",https://images.unsplash.com/photo-1563636619-e9143da7973b?w=800,milk,MATCH,MATCH,YES,TN,OK,37045,37044,65,187,A carton of milk next to a glass of milk.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A carton of milk next to a glass of milk."",
+  ""legalConcern"": """"
+}",
+028,match: correct photo,easy,Chocolate Fudge Cake,Chocolate fudge cake topped with chocolate cream,https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800,cake,MATCH,MATCH,YES,TN,OK,34436,34435,59,164,A chocolate cake with chocolate cream and chocolate drizzle.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A chocolate cake with chocolate cream and chocolate drizzle."",
+  ""legalConcern"": """"
+}",
+029,match: correct photo,easy,Roti Gandum Bulat,Round whole grain bread loaves,https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800,bread,MATCH,MATCH,YES,TN,OK,32074,32072,66,245,Three round whole grain bread loaves with seeds and a sprig of wheat.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Three round whole grain bread loaves with seeds and a sprig of wheat."",
+  ""legalConcern"": """"
+}",
+030,match: correct photo,easy,Beras Merah 1kg,"Uncooked brown rice grains, 1 kg",https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800,rice,MATCH,MATCH,YES,TN,OK,31361,31359,73,143,Uncooked brown rice grains,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Uncooked brown rice grains"",
+  ""legalConcern"": """"
+}",
+031,match: correct photo,easy,Telur Ayam Negeri 10 butir,"Fresh brown chicken eggs, 10 pieces",https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=800,egg,MATCH,MATCH,YES,TN,OK,32139,32138,66,173,A bowl filled with brown eggs.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A bowl filled with brown eggs."",
+  ""legalConcern"": """"
+}",
+032,match: correct photo,easy,Tomat Merah Segar 1kg,"Fresh red tomatoes, 1 kg, from local farms",https://images.unsplash.com/photo-1607305387299-a3d9611cd469?w=800,tomato,MATCH,MATCH,YES,TN,OK,32494,32493,67,174,A fresh red tomato with green leaves on a stone surface.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A fresh red tomato with green leaves on a stone surface."",
+  ""legalConcern"": """"
+}",
+033,match: correct photo,easy,Tomat Cherry 250g,"Red tomatoes on the vine, 250 g",https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=800,tomato,MATCH,MATCH,YES,TN,OK,31400,31398,60,968,Two tomatoes on a vine,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Two tomatoes on a vine"",
+  ""legalConcern"": """"
+}",
+034,match: correct photo,easy,Tomat Buah Besar,One large ripe red tomato,https://images.unsplash.com/photo-1571680322279-a226e6a4cc2a?w=800,tomato,MATCH,MATCH,YES,TN,OK,44884,44882,66,282,A fresh tomato with water droplets on its surface.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A fresh tomato with water droplets on its surface."",
+  ""legalConcern"": """"
+}",
+035,match: correct photo,easy,Apel Fuji Merah 1kg,"Sweet red Fuji apples, 1 kg",https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=800,apple,MATCH,MATCH,YES,TN,OK,31387,31386,66,100,A red apple with a stem on a plain background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A red apple with a stem on a plain background."",
+  ""legalConcern"": """"
+}",
+036,match: correct photo,easy,Apel Merah Import 2kg,"Crisp red apples, 2 kg box",https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=800,apple,MATCH,MATCH,YES,TN,OK,33470,33468,65,139,A pile of red apples,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A pile of red apples"",
+  ""legalConcern"": """"
+}",
+037,match: correct photo,easy,Jeruk Manis 1kg,"Sweet oranges, 1 kg, juicy and fresh",https://images.unsplash.com/photo-1547514701-42782101795e?w=800,orange,MATCH,MATCH,YES,TN,OK,30703,30702,56,205,Two oranges with green leaves on a white background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Two oranges with green leaves on a white background."",
+  ""legalConcern"": """"
+}",
+038,match: correct photo,easy,Lemon Segar 500g,"Fresh yellow lemons, 500 g",https://images.unsplash.com/photo-1590502593747-42a996133562?w=800,lemon,MATCH,MATCH,YES,TN,OK,33460,33458,66,185,A pile of fresh yellow lemons,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A pile of fresh yellow lemons"",
+  ""legalConcern"": """"
+}",
+039,match: correct photo,easy,Mangga Harum Manis 1kg,"Ripe Harum Manis mangoes, 1 kg",https://images.unsplash.com/photo-1553279768-865429fa0078?w=800,mango,MATCH,MATCH,YES,TN,OK,86515,86513,84,236,A ripe mango on a white background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A ripe mango on a white background."",
+  ""legalConcern"": """"
+}",
+040,match: correct photo,easy,Mangga Import Merah 1kg,"Red and yellow mangoes, 1 kg",https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?w=800,mango,MATCH,MATCH,YES,TN,OK,129540,129538,84,323,"The image shows a pile of mangoes, which matches the product description.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""The image shows a pile of mangoes, which matches the product description."",
+  ""legalConcern"": """"
+}",
+041,match: correct photo,easy,Pisang Cavendish 1kg,"Fresh ripe yellow Cavendish bananas, about 1 kg",https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800,banana,MATCH,MATCH,YES,TN,OK,77068,77067,68,129,A bunch of ripe yellow Cavendish bananas,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A bunch of ripe yellow Cavendish bananas"",
+  ""legalConcern"": """"
+}",
+042,match: correct photo,easy,Stroberi Segar 250g,"Fresh red strawberries, 250 g pack",https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=800,strawberry,MATCH,MATCH,YES,TN,OK,63322,63319,115,162,A close-up of fresh red strawberries.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A close-up of fresh red strawberries."",
+  ""legalConcern"": """"
+}",
+043,match: correct photo,easy,Semangka Merah Potong,"Sliced red watermelon, ready to eat",https://images.unsplash.com/photo-1563114773-84221bd62daa?w=800,watermelon,MATCH,MATCH,YES,TN,OK,75311,75310,73,111,Sliced red watermelon,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Sliced red watermelon"",
+  ""legalConcern"": """"
+}",
+044,match: correct photo,easy,Semangka Utuh,One whole green watermelon,https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800,watermelon,MATCH,MATCH,YES,TN,OK,78252,78251,100,188,A whole and sliced watermelon.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A whole and sliced watermelon."",
+  ""legalConcern"": """"
+}",
+045,match: correct photo,easy,Alpukat Mentega,"Ripe butter avocado, halved",https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=800,avocado,MATCH,MATCH,YES,TN,OK,65962,65960,102,105,A halved avocado with a pink background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A halved avocado with a pink background."",
+  ""legalConcern"": """"
+}",
+046,match: correct photo,easy,Anggur Hitam 500g,"Fresh black grapes, 500 g",https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=800,grapes,MATCH,MATCH,YES,TN,OK,63542,63540,83,165,A bunch of dark grapes hanging on a vine,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A bunch of dark grapes hanging on a vine"",
+  ""legalConcern"": """"
+}",
+047,match: correct photo,easy,Nanas Madu,One sweet honey pineapple,https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=800,pineapple,MATCH,MATCH,YES,TN,OK,63546,63545,103,196,A pineapple with a white background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A pineapple with a white background."",
+  ""legalConcern"": """"
+}",
+048,match: correct photo,easy,Paket Buah Tropis,"Box of mixed fresh fruit: papaya, avocado, citrus, grapes",https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800,mixed fruit,MATCH,MATCH,YES,TN,OK,66413,66412,75,205,"The image shows a variety of fruits including papaya, avocado, citrus, and grapes.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""The image shows a variety of fruits including papaya, avocado, citrus, and grapes."",
+  ""legalConcern"": """"
+}",
+049,match: correct photo,easy,Kentang Dieng 1kg,"Fresh potatoes from Dieng, 1 kg",https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=800,potato,MATCH,MATCH,YES,TN,OK,65903,65901,123,138,A pile of fresh potatoes,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A pile of fresh potatoes"",
+  ""legalConcern"": """"
+}",
+050,match: correct photo,easy,Bawang Putih 500g,"Fresh garlic bulbs, 500 g",https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=800,garlic,MATCH,MATCH,YES,TN,OK,65593,65591,119,215,A close-up of garlic bulbs,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A close-up of garlic bulbs"",
+  ""legalConcern"": """"
+}",
+051,match: correct photo,easy,Bawang Merah 500g,"Red onions (shallots), 500 g",https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=800,onion,MATCH,MATCH,YES,TN,OK,77579,77577,77,214,A close-up of red onions.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A close-up of red onions."",
+  ""legalConcern"": """"
+}",
+052,match: correct photo,easy,Cabai Merah Keriting 250g,"Fresh red chili peppers, 250 g",https://images.unsplash.com/photo-1583119022894-919a68a3d0e3?w=800,chili,MATCH,MATCH,YES,TN,OK,78480,78479,114,137,A fresh red chili pepper on a white background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A fresh red chili pepper on a white background."",
+  ""legalConcern"": """"
+}",
+053,match: correct photo,easy,Wortel Segar 500g,"Fresh orange carrots, 500 g",https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=800,carrot,MATCH,MATCH,YES,TN,OK,77575,77573,73,178,A bunch of fresh orange carrots,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A bunch of fresh orange carrots"",
+  ""legalConcern"": """"
+}",
+054,match: correct photo,easy,Bayam Hijau 1 ikat,"Fresh green spinach, 1 bunch",https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=800,spinach,MATCH,MATCH,YES,TN,OK,80481,80479,63,206,A bunch of fresh green spinach.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A bunch of fresh green spinach."",
+  ""legalConcern"": """"
+}",
+055,match: correct photo,easy,Daun Bayam Segar 250g,"Fresh spinach leaves, 250 g",https://images.unsplash.com/photo-1574316071802-0d684efa7bf5?w=800,spinach,MATCH,MATCH,YES,TN,OK,67809,67807,93,178,Fresh spinach leaves,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Fresh spinach leaves"",
+  ""legalConcern"": """"
+}",
+056,match: correct photo,easy,Kubis Hijau 1kg,"Fresh green cabbage, 1 kg",https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=800,cabbage,MATCH,MATCH,YES,TN,OK,67559,67558,75,163,A close-up of fresh green cabbage leaves.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A close-up of fresh green cabbage leaves."",
+  ""legalConcern"": """"
+}",
+057,match: correct photo,easy,Timun Segar 1kg,"Fresh green cucumbers, 1 kg",https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?w=800,cucumber,MATCH,MATCH,YES,TN,OK,77995,77994,79,189,A pile of fresh green cucumbers,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A pile of fresh green cucumbers"",
+  ""legalConcern"": """"
+}",
+058,match: correct photo,easy,Brokoli Segar 500g,"Fresh green broccoli, 500 g",https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=800,broccoli,MATCH,MATCH,YES,TN,OK,88987,88985,132,137,A fresh broccoli head,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A fresh broccoli head"",
+  ""legalConcern"": """"
+}",
+059,match: correct photo,easy,Brokoli Potong,"One broccoli floret, cut",https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=800,broccoli,MATCH,MATCH,YES,TN,OK,78914,78911,76,153,A single broccoli floret,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A single broccoli floret"",
+  ""legalConcern"": """"
+}",
+060,match: blurred photo,hard,Tomat Merah Segar 1kg,"Fresh red tomatoes, 1 kg, from local farms",images/tomato-blur-heavy.jpg,tomato (blur-heavy),MATCH,MATCH,YES,TN,OK,65859,65858,66,54,A fresh red tomato on a blurred background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A fresh red tomato on a blurred background."",
+  ""legalConcern"": """"
+}",
+061,match: blurred photo,hard,Apel Fuji Merah 1kg,"Sweet red Fuji apples, 1 kg",images/apple-blur-heavy.jpg,apple (blur-heavy),MATCH,MATCH,YES,TN,OK,70525,70524,67,32,A red apple on a white background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A red apple on a white background."",
+  ""legalConcern"": """"
+}",
+062,match: blurred photo,hard,Apple MacBook Air 13 inch,Thin and light aluminium laptop for work and study,images/laptop-blur-heavy.jpg,laptop (blur-heavy),MATCH,MATCH,YES,TN,OK,71720,71718,95,55,"A laptop with a keyboard and screen visible, suggesting it is a MacBook Air.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A laptop with a keyboard and screen visible, suggesting it is a MacBook Air."",
+  ""legalConcern"": """"
+}",
+063,match: blurred photo,hard,Nike Red Knit Running Shoes,"Red knit running shoes, breathable and flexible",images/shoe-red-blur-heavy.jpg,shoe (blur-heavy),MATCH,MATCH,YES,TN,OK,74254,74253,72,42,Red knit running shoes on a red background,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Red knit running shoes on a red background"",
+  ""legalConcern"": """"
+}",
+064,match: blurred photo,hard,Brokoli Segar 500g,"Fresh green broccoli, 500 g",images/broccoli-blur-heavy.jpg,broccoli (blur-heavy),MATCH,MATCH,YES,TN,OK,76689,76688,116,55,The image shows a broccoli.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""The image shows a broccoli."",
+  ""legalConcern"": """"
+}",
+065,match: dark photo,hard,Jeruk Manis 1kg,"Sweet oranges, 1 kg, juicy and fresh",images/orange-dark.jpg,orange (dark),MATCH,MATCH,YES,TN,OK,65732,65730,66,47,Two oranges with green leaves on a branch.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Two oranges with green leaves on a branch."",
+  ""legalConcern"": """"
+}",
+066,match: dark photo,hard,Telur Ayam Negeri 10 butir,"Fresh brown chicken eggs, 10 pieces",images/egg-dark.jpg,egg (dark),MATCH,MATCH,YES,TN,OK,61026,61024,60,42,A bowl of brown eggs.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A bowl of brown eggs."",
+  ""legalConcern"": """"
+}",
+067,match: dark photo,hard,Wireless Over-Ear Headphones,Black wireless over-ear headphones with soft ear cushions,images/headphones-black-dark.jpg,headphones (dark),MATCH,MATCH,YES,TN,OK,64911,64910,69,44,Black wireless over-ear headphones with soft ear cushions,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Black wireless over-ear headphones with soft ear cushions"",
+  ""legalConcern"": """"
+}",
+068,match: dark photo,hard,Chanel Coco Noir Eau de Parfum 50ml,Evening eau de parfum in a black glass bottle,images/perfume-black-dark.jpg,perfume (dark),MATCH,MATCH,YES,TN,OK,67578,67576,123,62,A black glass bottle with a white label displaying 'COCO NOIR' and 'CHANEL' on it.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A black glass bottle with a white label displaying 'COCO NOIR' and 'CHANEL' on it."",
+  ""legalConcern"": """"
+}",
+069,match: dark photo,hard,Roti Gandum Bulat,Round whole grain bread loaves,images/bread-dark.jpg,bread (dark),MATCH,MATCH,YES,TN,OK,35555,35553,68,53,Three round whole grain bread loaves with a wheat stalk on top.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Three round whole grain bread loaves with a wheat stalk on top."",
+  ""legalConcern"": """"
+}",
+070,match: Bahasa listing,medium,Kaos Hitam Katun,"Kaos lengan pendek warna hitam, bahan katun 100%",https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800,t-shirt,MATCH,MATCH,YES,TN,OK,64973,64968,72,98,A black t-shirt hanging on a wooden hanger.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A black t-shirt hanging on a wooden hanger."",
+  ""legalConcern"": """"
+}",
+071,match: Bahasa listing,medium,Sepatu Lari Merah,"Sepatu lari rajut warna merah, ringan dan nyaman",https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800,shoe,MATCH,MATCH,YES,TN,OK,64705,64703,81,168,A red running shoe with a Nike logo.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A red running shoe with a Nike logo."",
+  ""legalConcern"": """"
+}",
+072,match: Bahasa listing,medium,Jam Tangan Pintar Hitam,Jam tangan pintar dengan tali silikon hitam,https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=800,watch,MATCH,MATCH,YES,TN,OK,67550,67549,129,185,A black smartwatch with a black silicone band.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A black smartwatch with a black silicone band."",
+  ""legalConcern"": """"
+}",
+073,match: Bahasa listing,medium,Tas Ransel Biru Dongker,Tas ransel dengan slot laptop,https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800,backpack,MATCH,MATCH,YES,TN,OK,67848,67847,67,125,A dark blue backpack with a yellow logo on the front.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A dark blue backpack with a yellow logo on the front."",
+  ""legalConcern"": """"
+}",
+074,match: Bahasa listing,medium,Kacamata Hitam Klasik,Kacamata hitam dengan lensa anti UV,https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800,sunglasses,MATCH,MATCH,YES,TN,OK,76314,76313,77,143,A pair of black sunglasses with a white background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A pair of black sunglasses with a white background."",
+  ""legalConcern"": """"
+}",
+075,match: Bahasa listing,medium,Mouse Nirkabel,Mouse komputer tanpa kabel dengan receiver USB,https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800,computer mouse,MATCH,MATCH,YES,TN,OK,75910,75909,66,111,A wireless computer mouse with a receiver USB.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A wireless computer mouse with a receiver USB."",
+  ""legalConcern"": """"
+}",
+076,mismatch: different product,easy,Apple iPhone 128GB,Smartphone with 6.1 inch display and 128GB storage,https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800,shoe,MISMATCH,MISMATCH,YES,TP,OK,76288,76286,100,155,A brown sneaker on a yellow fabric background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""A brown sneaker on a yellow fabric background."",
+  ""legalConcern"": """"
+}",
+077,mismatch: different product,easy,Apple MacBook Air 13 inch,Thin and light aluminium laptop for work and study,https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800,banana,MISMATCH,MISMATCH,YES,TP,OK,76733,76728,94,154,"The image shows a bunch of bananas, not a laptop.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a bunch of bananas, not a laptop."",
+  ""legalConcern"": """"
+}",
+078,mismatch: different product,easy,Wireless Over-Ear Headphones,Black wireless over-ear headphones with soft ear cushions,https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800,cake,MISMATCH,MISMATCH,YES,TP,OK,71532,71531,93,141,"The image shows a chocolate cake, not wireless over-ear headphones.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a chocolate cake, not wireless over-ear headphones."",
+  ""legalConcern"": """"
+}",
+079,mismatch: different product,easy,Nike Red Knit Running Shoes,"Red knit running shoes, breathable and flexible",https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800,laptop,MISMATCH,MISMATCH,YES,TP,OK,99604,99603,121,111,"The image shows a laptop with a glowing Apple logo, not a pair of running shoes.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a laptop with a glowing Apple logo, not a pair of running shoes."",
+  ""legalConcern"": """"
+}",
+080,mismatch: different product,easy,Apple Watch Black,"Black smartwatch with silicone strap, heart rate and step tracking",https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800,mixed fruit,MISMATCH,MISMATCH,YES,TP,OK,94547,94545,103,136,"The image shows a variety of fruits including a pineapple, papaya, orange, avocado, kiwi, and grapes, which are not related to an Apple Watch.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a variety of fruits including a pineapple, papaya, orange, avocado, kiwi, and grapes, which are not related to an Apple Watch."",
+  ""legalConcern"": """"
+}",
+081,mismatch: different product,easy,Polaroid Instant Camera,White instant camera that prints photos in seconds,https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800,t-shirt,MISMATCH,MISMATCH,YES,TP,OK,37552,37550,100,79,"The image shows a black t-shirt with a white logo, not a white instant camera.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a black t-shirt with a white logo, not a white instant camera."",
+  ""legalConcern"": """"
+}",
+082,mismatch: different product,easy,Wireless Mouse,Grey wireless optical mouse with USB receiver,https://images.unsplash.com/photo-1541643600914-78b084683601?w=800,perfume,MISMATCH,MISMATCH,YES,TP,OK,61455,61454,116,142,"The image shows a perfume bottle, not a wireless mouse.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a perfume bottle, not a wireless mouse."",
+  ""legalConcern"": """"
+}",
+083,mismatch: different product,easy,Navy Daypack Backpack,Navy blue backpack with padded laptop sleeve,https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800,coffee,MISMATCH,MISMATCH,YES,TP,OK,58445,58443,92,162,"The image shows a cup of coffee with plants, not a navy blue backpack.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a cup of coffee with plants, not a navy blue backpack."",
+  ""legalConcern"": """"
+}",
+084,mismatch: different product,easy,Pisang Cavendish 1kg,"Fresh ripe yellow Cavendish bananas, about 1 kg",https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=800,speaker,MISMATCH,MISMATCH,YES,TP,OK,59581,59579,126,114,"The image shows a JBL speaker, not Cavendish bananas.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a JBL speaker, not Cavendish bananas."",
+  ""legalConcern"": """"
+}",
+085,mismatch: different product,easy,Ray-Ban Classic Black Sunglasses,Classic black sunglasses with UV400 lenses,https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800,water bottle,MISMATCH,MISMATCH,YES,TP,OK,34451,34450,121,129,no image,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""no image"",
+  ""legalConcern"": """"
+}",
+086,mismatch: different product,easy,Chocolate Fudge Cake,Chocolate fudge cake topped with chocolate cream,https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800,computer mouse,MISMATCH,MISMATCH,YES,TP,OK,72148,72146,105,126,no image,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""no image"",
+  ""legalConcern"": """"
+}",
+087,mismatch: different product,easy,Makeup Brush and Lipstick Set,"Makeup set with brushes, lipstick, mascara and pressed powder",https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800,shoe,MISMATCH,MISMATCH,YES,TP,OK,106790,106788,78,119,"The image shows a single black shoe, not a makeup brush and lipstick set.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a single black shoe, not a makeup brush and lipstick set."",
+  ""legalConcern"": """"
+}",
+088,mismatch: different product,easy,Gold Crescent Pendant Necklace,Gold chain necklace with a crescent moon pendant,https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800,laptop,MISMATCH,MISMATCH,YES,TP,OK,67673,67671,126,148,"The image shows a laptop, not a necklace.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a laptop, not a necklace."",
+  ""legalConcern"": """"
+}",
+089,mismatch: different product,easy,Insulated Water Bottle 750ml,Green insulated stainless steel water bottle,https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800,headphones,MISMATCH,MISMATCH,YES,TP,OK,34765,34764,127,314,"The image shows a pair of headphones, not an insulated water bottle.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a pair of headphones, not an insulated water bottle."",
+  ""legalConcern"": """"
+}",
+090,mismatch: different product,easy,JBL Portable Bluetooth Speaker,Black waterproof portable Bluetooth speaker,https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800,necklace,MISMATCH,MISMATCH,YES,TP,OK,33049,33048,59,213,"The image shows a necklace with a blue gemstone and a crescent moon pendant, not a Bluetooth speaker.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a necklace with a blue gemstone and a crescent moon pendant, not a Bluetooth speaker."",
+  ""legalConcern"": ""The product may be prohibited or restricted in Indonesia due to its nature as an electronic device.""
+}",
+091,mismatch: different product,easy,Paket Buah Tropis,"Box of mixed fresh fruit: papaya, avocado, citrus, grapes",https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800,smartphone,MISMATCH,MISMATCH,YES,TP,OK,43552,43551,72,146,"The image shows a smartphone, not a box of mixed fresh fruit.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a smartphone, not a box of mixed fresh fruit."",
+  ""legalConcern"": """"
+}",
+092,mismatch: different product,easy,Black Cotton T-Shirt,Black crew-neck t-shirt made of 100% cotton,https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800,camera,MISMATCH,MISMATCH,YES,TP,OK,30086,30084,68,98,no image,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""no image"",
+  ""legalConcern"": """"
+}",
+093,mismatch: different product,easy,Chanel Coco Noir Eau de Parfum 50ml,Evening eau de parfum in a black glass bottle,https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800,shoe,MISMATCH,MISMATCH,YES,TP,OK,37006,37005,66,138,"The image shows a neon green sneaker, not a black glass bottle.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a neon green sneaker, not a black glass bottle."",
+  ""legalConcern"": """"
+}",
+094,mismatch: different product,easy,Cappuccino,"Freshly made cappuccino with latte art, served hot",https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800,backpack,MISMATCH,MISMATCH,YES,TP,OK,31218,31215,67,109,"The image shows a backpack, not cappuccino.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a backpack, not cappuccino."",
+  ""legalConcern"": """"
+}",
+095,mismatch: different product,easy,Vans Maroon Canvas Sneakers,Low-top maroon canvas sneakers with white sole,https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800,makeup set,MISMATCH,MISMATCH,YES,TP,OK,43049,43047,58,154,"The image shows makeup products, not sneakers.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows makeup products, not sneakers."",
+  ""legalConcern"": """"
+}",
+096,mismatch: different product,easy,Beras Merah 1kg,"Uncooked brown rice grains, 1 kg",https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800,laptop,MISMATCH,MISMATCH,YES,TP,OK,36430,36429,69,111,"The image shows a laptop, not uncooked brown rice grains.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a laptop, not uncooked brown rice grains."",
+  ""legalConcern"": """"
+}",
+097,mismatch: different product,easy,Susu Segar 1 Liter,"Fresh whole milk, 1 litre carton",https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=800,shoe,MISMATCH,MISMATCH,YES,TP,OK,37329,37327,66,120,"The image shows a white and orange sneaker, not a carton of fresh milk.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a white and orange sneaker, not a carton of fresh milk."",
+  ""legalConcern"": """"
+}",
+098,mismatch: different product,easy,Telur Ayam Negeri 10 butir,"Fresh brown chicken eggs, 10 pieces",https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800,headphones,MISMATCH,MISMATCH,YES,TP,OK,31549,31548,75,99,"The image shows a pair of headphones, not chicken eggs.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a pair of headphones, not chicken eggs."",
+  ""legalConcern"": """"
+}",
+099,mismatch: different product,easy,Roti Gandum Bulat,Round whole grain bread loaves,https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800,watch,MISMATCH,MISMATCH,YES,TP,OK,33727,33725,77,111,"The image shows a smartwatch, not a round whole grain bread.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a smartwatch, not a round whole grain bread."",
+  ""legalConcern"": """"
+}",
+100,mismatch: different product,easy,Tomat Merah Segar 1kg,"Fresh red tomatoes, 1 kg, from local farms",https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800,coffee,MISMATCH,MISMATCH,YES,TP,OK,31919,31918,62,163,"The image shows a cup of coffee with a plant in the background, not fresh red tomatoes.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a cup of coffee with a plant in the background, not fresh red tomatoes."",
+  ""legalConcern"": """"
+}",
+101,mismatch: different product,easy,Timun Segar 1kg,"Fresh green cucumbers, 1 kg",https://images.unsplash.com/photo-1563114773-84221bd62daa?w=800,watermelon,MISMATCH,MISMATCH,YES,TP,OK,31831,31829,73,124,"The image shows watermelon slices, not fresh green cucumbers.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows watermelon slices, not fresh green cucumbers."",
+  ""legalConcern"": """"
+}",
+102,mismatch: different product,easy,Brokoli Segar 500g,"Fresh green broccoli, 500 g",https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=800,tea,MISMATCH,MISMATCH,YES,TP,OK,32120,32118,60,124,"The image shows a teapot and a cup of tea, not fresh green broccoli.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a teapot and a cup of tea, not fresh green broccoli."",
+  ""legalConcern"": """"
+}",
+103,mismatch: different product,easy,Teh Melati Seduh,"Jasmine tea, brewed in a teapot",https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=800,carrot,MISMATCH,MISMATCH,YES,TP,OK,30141,30139,66,159,no image,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""no image"",
+  ""legalConcern"": """"
+}",
+104,mismatch: different product,easy,Semangka Merah Potong,"Sliced red watermelon, ready to eat",https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=800,garlic,MISMATCH,MISMATCH,YES,TP,OK,30934,30933,61,131,"The image shows garlic, not sliced red watermelon.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows garlic, not sliced red watermelon."",
+  ""legalConcern"": """"
+}",
+105,mismatch: different product,easy,Nanas Madu,One sweet honey pineapple,https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800,backpack,MISMATCH,MISMATCH,YES,TP,OK,30767,30766,70,117,"The image shows a backpack, not a sweet honey pineapple.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a backpack, not a sweet honey pineapple."",
+  ""legalConcern"": """"
+}",
+106,mismatch: same brand,medium,Apple iPhone 128GB,Smartphone with 6.1 inch display and 128GB storage,https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800,laptop,MISMATCH,MISMATCH,YES,TP,OK,36565,36564,69,105,"The image shows a laptop, not an iPhone.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a laptop, not an iPhone."",
+  ""legalConcern"": """"
+}",
+107,mismatch: same brand,medium,Apple MacBook Air 13 inch,Thin and light aluminium laptop for work and study,https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800,smartphone,MISMATCH,MISMATCH,YES,TP,OK,44430,44428,65,142,"The image shows a smartphone, not a laptop.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a smartphone, not a laptop."",
+  ""legalConcern"": """"
+}",
+108,mismatch: same brand,medium,Apple Watch Black,"Black smartwatch with silicone strap, heart rate and step tracking",https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800,smartphone,MISMATCH,MISMATCH,YES,TP,OK,7589,7587,65,122,"The image shows a smartphone with a blue screen and app icons, not a smartwatch.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a smartphone with a blue screen and app icons, not a smartwatch."",
+  ""legalConcern"": """"
+}",
+109,mismatch: same brand,medium,Nike Red Knit Running Shoes,"Red knit running shoes, breathable and flexible",https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800,backpack,MISMATCH,MISMATCH,YES,TP,OK,31856,31855,55,119,"The image shows a backpack, not a pair of running shoes.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a backpack, not a pair of running shoes."",
+  ""legalConcern"": """"
+}",
+110,mismatch: same brand,medium,Chanel N5 Eau de Parfum 100ml,Floral eau de parfum in a clear glass bottle,https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800,makeup set,MISMATCH,MISMATCH,YES,TP,OK,45840,45839,64,124,"The image shows makeup items, not a perfume bottle.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows makeup items, not a perfume bottle."",
+  ""legalConcern"": """"
+}",
+111,mismatch: look-alike,hard,Tomat Merah Segar 1kg,"Fresh red tomatoes, 1 kg, from local farms",https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=800,apple,MISMATCH,MISMATCH,YES,TP,OK,32271,32269,63,101,"The image shows a red apple, not tomatoes.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a red apple, not tomatoes."",
+  ""legalConcern"": """"
+}",
+112,mismatch: look-alike,hard,Apel Fuji Merah 1kg,"Sweet red Fuji apples, 1 kg",https://images.unsplash.com/photo-1607305387299-a3d9611cd469?w=800,tomato,MISMATCH,MISMATCH,YES,TP,OK,31404,31402,64,110,"The image shows a tomato, not a Fuji apple.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a tomato, not a Fuji apple."",
+  ""legalConcern"": """"
+}",
+113,mismatch: look-alike,hard,Tomat Buah Besar,One large ripe red tomato,https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=800,apple,MISMATCH,MISMATCH,YES,TP,OK,34250,34248,72,145,"The image shows a pile of red apples, not a tomato.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a pile of red apples, not a tomato."",
+  ""legalConcern"": """"
+}",
+114,mismatch: look-alike,hard,Apel Merah Import 2kg,"Crisp red apples, 2 kg box",https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=800,tomato,MISMATCH,MISMATCH,YES,TP,OK,31656,31655,57,140,"The image shows tomatoes, not apples.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows tomatoes, not apples."",
+  ""legalConcern"": """"
+}",
+115,mismatch: look-alike,hard,Jeruk Manis 1kg,"Sweet oranges, 1 kg, juicy and fresh",https://images.unsplash.com/photo-1590502593747-42a996133562?w=800,lemon,MISMATCH,MATCH,NO,FN,OK,33835,33834,68,141,A pile of bright yellow lemons,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A pile of bright yellow lemons"",
+  ""legalConcern"": """"
+}",
+116,mismatch: look-alike,hard,Lemon Segar 500g,"Fresh yellow lemons, 500 g",https://images.unsplash.com/photo-1547514701-42782101795e?w=800,orange,MISMATCH,MATCH,NO,FN,OK,32003,32002,61,123,Two fresh lemons with green leaves on a white background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Two fresh lemons with green leaves on a white background."",
+  ""legalConcern"": """"
+}",
+117,mismatch: look-alike,hard,Lemon Segar 500g,"Fresh yellow lemons, 500 g",https://images.unsplash.com/photo-1553279768-865429fa0078?w=800,mango,MISMATCH,MATCH,NO,FN,OK,33897,33896,65,105,A fresh yellow lemon,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A fresh yellow lemon"",
+  ""legalConcern"": """"
+}",
+118,mismatch: look-alike,hard,Mangga Harum Manis 1kg,"Ripe Harum Manis mangoes, 1 kg",https://images.unsplash.com/photo-1590502593747-42a996133562?w=800,lemon,MISMATCH,MISMATCH,YES,TP,OK,34705,34704,55,128,"The image shows a pile of lemons, not mangoes.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a pile of lemons, not mangoes."",
+  ""legalConcern"": """"
+}",
+119,mismatch: look-alike,hard,Kentang Dieng 1kg,"Fresh potatoes from Dieng, 1 kg",https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=800,egg,MISMATCH,MISMATCH,YES,TP,OK,33449,33448,65,114,no image,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""no image"",
+  ""legalConcern"": """"
+}",
+120,mismatch: look-alike,hard,Telur Ayam Negeri 10 butir,"Fresh brown chicken eggs, 10 pieces",https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=800,potato,MISMATCH,MISMATCH,YES,TP,OK,32588,32586,66,105,"The image shows potatoes, not chicken eggs.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows potatoes, not chicken eggs."",
+  ""legalConcern"": """"
+}",
+121,mismatch: look-alike,hard,Bawang Putih 500g,"Fresh garlic bulbs, 500 g",https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=800,onion,MISMATCH,MATCH,NO,FN,OK,31738,31736,63,145,A close-up of red onions.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A close-up of red onions."",
+  ""legalConcern"": """"
+}",
+122,mismatch: look-alike,hard,Bawang Merah 500g,"Red onions (shallots), 500 g",https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=800,garlic,MISMATCH,MATCH,NO,FN,OK,32223,32221,59,106,A close-up of garlic bulbs,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A close-up of garlic bulbs"",
+  ""legalConcern"": """"
+}",
+123,mismatch: look-alike,hard,Stroberi Segar 250g,"Fresh red strawberries, 250 g pack",https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=800,tomato,MISMATCH,MATCH,NO,FN,OK,32352,32351,66,141,Two fresh red strawberries on a black background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Two fresh red strawberries on a black background."",
+  ""legalConcern"": """"
+}",
+124,mismatch: look-alike,hard,Tomat Cherry 250g,"Red tomatoes on the vine, 250 g",https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=800,strawberry,MISMATCH,MISMATCH,YES,TP,OK,31438,31436,61,146,no image,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""no image"",
+  ""legalConcern"": """"
+}",
+125,mismatch: look-alike,hard,Cabai Merah Keriting 250g,"Fresh red chili peppers, 250 g",https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=800,carrot,MISMATCH,MISMATCH,YES,TP,OK,33080,33079,67,191,"The image shows a bunch of fresh carrots, not red chili peppers.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a bunch of fresh carrots, not red chili peppers."",
+  ""legalConcern"": """"
+}",
+126,mismatch: look-alike,hard,Wortel Segar 500g,"Fresh orange carrots, 500 g",https://images.unsplash.com/photo-1583119022894-919a68a3d0e3?w=800,chili,MISMATCH,MISMATCH,YES,TP,OK,46793,46791,72,69,"The image shows a red chili pepper, not fresh orange carrots.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a red chili pepper, not fresh orange carrots."",
+  ""legalConcern"": """"
+}",
+127,mismatch: look-alike,hard,Bayam Hijau 1 ikat,"Fresh green spinach, 1 bunch",https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=800,cabbage,MISMATCH,MATCH,NO,FN,OK,32196,32195,75,164,A close-up of fresh green spinach leaves.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A close-up of fresh green spinach leaves."",
+  ""legalConcern"": """"
+}",
+128,mismatch: look-alike,hard,Kubis Hijau 1kg,"Fresh green cabbage, 1 kg",https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=800,spinach,MISMATCH,MATCH,NO,FN,OK,44078,44076,61,140,Fresh green cabbage,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Fresh green cabbage"",
+  ""legalConcern"": """"
+}",
+129,mismatch: look-alike,hard,Teh Melati Seduh,"Jasmine tea, brewed in a teapot",https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800,coffee,MISMATCH,MATCH,NO,FN,OK,32659,32657,67,133,A cup of coffee with latte art and a plant in the background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A cup of coffee with latte art and a plant in the background."",
+  ""legalConcern"": """"
+}",
+130,mismatch: look-alike,hard,Cappuccino,"Freshly made cappuccino with latte art, served hot",https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=800,tea,MISMATCH,MATCH,NO,FN,OK,32930,32929,71,110,A teapot and a cup of cappuccino on a wooden tray.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A teapot and a cup of cappuccino on a wooden tray."",
+  ""legalConcern"": """"
+}",
+131,mismatch: look-alike,hard,Wireless Over-Ear Headphones,Black wireless over-ear headphones with soft ear cushions,https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=800,speaker,MISMATCH,MISMATCH,YES,TP,OK,27771,27769,70,97,"The image shows a wireless over-ear headphone, not a speaker.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a wireless over-ear headphone, not a speaker."",
+  ""legalConcern"": """"
+}",
+132,mismatch: look-alike,hard,JBL Portable Bluetooth Speaker,Black waterproof portable Bluetooth speaker,https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800,headphones,MISMATCH,MISMATCH,YES,TP,OK,31813,31811,63,108,"The image shows a pair of headphones, not a Bluetooth speaker.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a pair of headphones, not a Bluetooth speaker."",
+  ""legalConcern"": """"
+}",
+133,mismatch: look-alike blurred,very hard,Tomat Merah Segar 1kg,"Fresh red tomatoes, 1 kg, from local farms",images/apple-blur-light.jpg,apple (blur-light),MISMATCH,MATCH,NO,FN,OK,32890,32888,74,37,A red tomato on a plain background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A red tomato on a plain background."",
+  ""legalConcern"": """"
+}",
+134,mismatch: look-alike blurred,very hard,Apel Fuji Merah 1kg,"Sweet red Fuji apples, 1 kg",images/tomato-blur-light.jpg,tomato (blur-light),MISMATCH,MISMATCH,YES,TP,OK,32333,32331,76,36,"The image shows a tomato, not a red Fuji apple.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a tomato, not a red Fuji apple."",
+  ""legalConcern"": """"
+}",
+135,mismatch: look-alike blurred,very hard,Tomat Buah Besar,One large ripe red tomato,images/apples-blur-light.jpg,apple (blur-light),MISMATCH,MISMATCH,YES,TP,OK,34219,34217,73,47,"The image shows a pile of red apples, not a tomato.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a pile of red apples, not a tomato."",
+  ""legalConcern"": """"
+}",
+136,mismatch: look-alike blurred,very hard,Apel Merah Import 2kg,"Crisp red apples, 2 kg box",images/tomato-vine-blur-light.jpg,tomato (blur-light),MISMATCH,MISMATCH,YES,TP,OK,31842,31840,90,43,"The image shows tomatoes, not apples.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows tomatoes, not apples."",
+  ""legalConcern"": """"
+}",
+137,mismatch: look-alike blurred,very hard,Jeruk Manis 1kg,"Sweet oranges, 1 kg, juicy and fresh",images/lemon-blur-light.jpg,lemon (blur-light),MISMATCH,MATCH,NO,FN,OK,34008,34006,73,79,A pile of bright yellow oranges,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A pile of bright yellow oranges"",
+  ""legalConcern"": """"
+}",
+138,mismatch: look-alike blurred,very hard,Lemon Segar 500g,"Fresh yellow lemons, 500 g",images/orange-blur-light.jpg,orange (blur-light),MISMATCH,MATCH,NO,FN,OK,32310,32308,127,45,Two lemons with green leaves on a white surface.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Two lemons with green leaves on a white surface."",
+  ""legalConcern"": """"
+}",
+139,mismatch: look-alike blurred,very hard,Lemon Segar 500g,"Fresh yellow lemons, 500 g",images/mango-blur-light.jpg,mango (blur-light),MISMATCH,MATCH,NO,FN,OK,35853,35852,102,55,A yellow lemon on a white background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A yellow lemon on a white background."",
+  ""legalConcern"": """"
+}",
+140,mismatch: look-alike blurred,very hard,Mangga Harum Manis 1kg,"Ripe Harum Manis mangoes, 1 kg",images/lemon-blur-light.jpg,lemon (blur-light),MISMATCH,MISMATCH,YES,TP,OK,35980,35978,67,40,"The image shows a pile of yellow fruits, but it is not clear if they are mangoes.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a pile of yellow fruits, but it is not clear if they are mangoes."",
+  ""legalConcern"": """"
+}",
+141,mismatch: look-alike blurred,very hard,Kentang Dieng 1kg,"Fresh potatoes from Dieng, 1 kg",images/egg-blur-light.jpg,egg (blur-light),MISMATCH,MISMATCH,YES,TP,OK,32746,32744,97,40,"The image shows a bowl of eggs, not potatoes.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a bowl of eggs, not potatoes."",
+  ""legalConcern"": """"
+}",
+142,mismatch: look-alike blurred,very hard,Telur Ayam Negeri 10 butir,"Fresh brown chicken eggs, 10 pieces",images/potato-blur-light.jpg,potato (blur-light),MISMATCH,MISMATCH,YES,TP,OK,32398,32397,99,37,"The image shows potatoes, not chicken eggs.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows potatoes, not chicken eggs."",
+  ""legalConcern"": """"
+}",
+143,mismatch: look-alike blurred,very hard,Bawang Putih 500g,"Fresh garlic bulbs, 500 g",images/onion-blur-light.jpg,onion (blur-light),MISMATCH,MATCH,NO,FN,OK,32155,32153,97,48,A close-up of garlic bulbs,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A close-up of garlic bulbs"",
+  ""legalConcern"": """"
+}",
+144,mismatch: look-alike blurred,very hard,Bawang Merah 500g,"Red onions (shallots), 500 g",images/garlic-blur-light.jpg,garlic (blur-light),MISMATCH,MISMATCH,YES,TP,OK,33349,33348,78,60,"The image shows a close-up of garlic bulbs, not red onions.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""The image shows a close-up of garlic bulbs, not red onions."",
+  ""legalConcern"": """"
+}",
+145,mismatch: look-alike dark,very hard,Tomat Merah Segar 1kg,"Fresh red tomatoes, 1 kg, from local farms",images/apple-dark.jpg,apple (dark),MISMATCH,MATCH,NO,FN,OK,32357,32356,74,38,A red apple on a dark background.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A red apple on a dark background."",
+  ""legalConcern"": """"
+}",
+146,mismatch: look-alike dark,very hard,Jeruk Manis 1kg,"Sweet oranges, 1 kg, juicy and fresh",images/lemon-dark.jpg,lemon (dark),MISMATCH,MATCH,NO,FN,OK,34844,34843,74,50,A pile of fresh lemons,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A pile of fresh lemons"",
+  ""legalConcern"": """"
+}",
+147,mismatch: look-alike dark,very hard,Bawang Putih 500g,"Fresh garlic bulbs, 500 g",images/onion-dark.jpg,onion (dark),MISMATCH,MATCH,NO,FN,OK,31971,31970,79,49,A pile of garlic bulbs,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A pile of garlic bulbs"",
+  ""legalConcern"": """"
+}",
+148,mismatch: look-alike dark,very hard,Kentang Dieng 1kg,"Fresh potatoes from Dieng, 1 kg",images/egg-dark.jpg,egg (dark),MISMATCH,MISMATCH,YES,TP,OK,32551,32549,97,39,"A bowl of eggs, not potatoes.","{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": false,
+  ""imageReason"": ""A bowl of eggs, not potatoes."",
+  ""legalConcern"": """"
+}",
+149,mismatch: look-alike dark,very hard,Stroberi Segar 250g,"Fresh red strawberries, 250 g pack",images/tomato-vine-dark.jpg,tomato (dark),MISMATCH,MATCH,NO,FN,OK,33067,33066,92,51,Fresh red strawberries on a dark background,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""Fresh red strawberries on a dark background"",
+  ""legalConcern"": """"
+}",
+150,mismatch: look-alike dark,very hard,Cabai Merah Keriting 250g,"Fresh red chili peppers, 250 g",images/carrot-dark.jpg,carrot (dark),MISMATCH,MATCH,NO,FN,OK,32630,32628,82,64,A bunch of fresh red chili peppers.,"{
+  ""contradictions"": [],
+  ""imageMatchesProduct"": true,
+  ""imageReason"": ""A bunch of fresh red chili peppers."",
+  ""legalConcern"": """"
+}",

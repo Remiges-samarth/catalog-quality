@@ -1,0 +1,4301 @@
+[
+ {
+  "id": "clean-01-headphones-black",
+  "group": "clean",
+  "about": "correct headphones-black listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-01-headphones-black",
+   "descriptor": {
+    "name": "Wireless Over-Ear Headphones",
+    "shortDesc": "Black wireless over-ear headphones with soft ear cushions",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Sonik",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "black",
+      "material": "plastic"
+     }
+    },
+    "specifications": "- Colour: black\n- Material: plastic"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-02-headphones-wired",
+  "group": "clean",
+  "about": "correct headphones-wired listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-02-headphones-wired",
+   "descriptor": {
+    "name": "Wired Studio Headphones",
+    "shortDesc": "Black wired studio headphones with a 1.5 m cable",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Sonik",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "black",
+      "material": "plastic"
+     }
+    },
+    "specifications": "- Colour: black\n- Material: plastic"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-03-headphones-retro",
+  "group": "clean",
+  "about": "correct headphones-retro listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-03-headphones-retro",
+   "descriptor": {
+    "name": "Retro Hi-Fi Headphones",
+    "shortDesc": "Silver retro headphones with brown leather ear pads",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Audiora",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "silver",
+      "material": "metal"
+     }
+    },
+    "specifications": "- Colour: silver\n- Material: metal"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-04-shoe-black",
+  "group": "clean",
+  "about": "correct shoe-black listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-04-shoe-black",
+   "descriptor": {
+    "name": "Black Running Shoes",
+    "shortDesc": "Lightweight black running shoes with mesh upper",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Nike",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "black",
+      "material": "mesh"
+     }
+    },
+    "specifications": "- Colour: black\n- Material: mesh"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-05-shoe-maroon",
+  "group": "clean",
+  "about": "correct shoe-maroon listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-05-shoe-maroon",
+   "descriptor": {
+    "name": "Maroon Canvas Sneakers",
+    "shortDesc": "Low-top maroon canvas sneakers with white sole",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Vans",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "maroon",
+      "material": "canvas"
+     }
+    },
+    "specifications": "- Colour: maroon\n- Material: canvas"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-06-shoe-red",
+  "group": "clean",
+  "about": "correct shoe-red listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-06-shoe-red",
+   "descriptor": {
+    "name": "Red Knit Running Shoes",
+    "shortDesc": "Red knit running shoes, breathable and flexible",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Nike",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "red",
+      "material": "knit fabric"
+     }
+    },
+    "specifications": "- Colour: red\n- Material: knit fabric"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-07-shoe-tan",
+  "group": "clean",
+  "about": "correct shoe-tan listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-07-shoe-tan",
+   "descriptor": {
+    "name": "Tan Suede Sneakers",
+    "shortDesc": "Tan suede low-top sneakers with white sole",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Nike",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "tan",
+      "material": "suede"
+     }
+    },
+    "specifications": "- Colour: tan\n- Material: suede"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-08-shoe-white",
+  "group": "clean",
+  "about": "correct shoe-white listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-08-shoe-white",
+   "descriptor": {
+    "name": "White Orange Running Shoes",
+    "shortDesc": "White running shoes with orange accents and air sole",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Nike",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "white",
+      "material": "mesh"
+     }
+    },
+    "specifications": "- Colour: white\n- Material: mesh"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-09-shoe-lime",
+  "group": "clean",
+  "about": "correct shoe-lime listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-09-shoe-lime",
+   "descriptor": {
+    "name": "Lime Training Shoes",
+    "shortDesc": "Lime green training shoes for gym workouts",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Nike",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "lime green",
+      "material": "mesh"
+     }
+    },
+    "specifications": "- Colour: lime green\n- Material: mesh"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-10-coffee",
+  "group": "clean",
+  "about": "correct coffee listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-10-coffee",
+   "descriptor": {
+    "name": "Cappuccino",
+    "shortDesc": "Freshly made cappuccino with latte art, served hot",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Kopi Kita",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "brown"
+     }
+    },
+    "specifications": "- Colour: brown"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-11-phone",
+  "group": "clean",
+  "about": "correct phone listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-11-phone",
+   "descriptor": {
+    "name": "Smartphone 128GB",
+    "shortDesc": "Smartphone with 6.1 inch display and 128GB storage",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Apple",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "blue",
+      "material": "glass"
+     }
+    },
+    "specifications": "- Colour: blue\n- Material: glass"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-12-laptop",
+  "group": "clean",
+  "about": "correct laptop listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-12-laptop",
+   "descriptor": {
+    "name": "Laptop 14 inch",
+    "shortDesc": "Thin and light 14 inch aluminium laptop for work and study",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Apple",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "silver",
+      "material": "aluminium"
+     }
+    },
+    "specifications": "- Colour: silver\n- Material: aluminium"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-13-watch-white",
+  "group": "clean",
+  "about": "correct watch-white listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-13-watch-white",
+   "descriptor": {
+    "name": "Minimalist White Watch",
+    "shortDesc": "Minimalist watch with white silicone strap",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Waktu",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "white",
+      "material": "silicone"
+     }
+    },
+    "specifications": "- Colour: white\n- Material: silicone"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-14-watch-black",
+  "group": "clean",
+  "about": "correct watch-black listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-14-watch-black",
+   "descriptor": {
+    "name": "Black Smartwatch",
+    "shortDesc": "Black smartwatch with silicone strap, heart rate and step tracking",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Apple",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "black",
+      "material": "silicone"
+     }
+    },
+    "specifications": "- Colour: black\n- Material: silicone"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-15-camera",
+  "group": "clean",
+  "about": "correct camera listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-15-camera",
+   "descriptor": {
+    "name": "Instant Camera",
+    "shortDesc": "White instant camera that prints photos in seconds",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Polaroid",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "white",
+      "material": "plastic"
+     }
+    },
+    "specifications": "- Colour: white\n- Material: plastic"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-16-mouse",
+  "group": "clean",
+  "about": "correct mouse listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-16-mouse",
+   "descriptor": {
+    "name": "Wireless Mouse",
+    "shortDesc": "Grey wireless optical mouse with USB receiver",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Komputa",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "grey",
+      "material": "plastic"
+     }
+    },
+    "specifications": "- Colour: grey\n- Material: plastic"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-17-perfume-floral",
+  "group": "clean",
+  "about": "correct perfume-floral listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-17-perfume-floral",
+   "descriptor": {
+    "name": "Chanel N5 Eau de Parfum 100ml",
+    "shortDesc": "Floral eau de parfum in a clear glass bottle",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1541643600914-78b084683601?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Chanel",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "amber",
+      "material": "glass"
+     }
+    },
+    "specifications": "- Colour: amber\n- Material: glass"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-18-perfume-black",
+  "group": "clean",
+  "about": "correct perfume-black listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-18-perfume-black",
+   "descriptor": {
+    "name": "Chanel Coco Noir Eau de Parfum 50ml",
+    "shortDesc": "Evening eau de parfum in a black glass bottle",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Chanel",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "black",
+      "material": "glass"
+     }
+    },
+    "specifications": "- Colour: black\n- Material: glass"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-19-backpack",
+  "group": "clean",
+  "about": "correct backpack listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-19-backpack",
+   "descriptor": {
+    "name": "Navy Daypack Backpack",
+    "shortDesc": "Navy blue backpack with padded laptop sleeve",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Tasku",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "navy blue",
+      "material": "polyester"
+     }
+    },
+    "specifications": "- Colour: navy blue\n- Material: polyester"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-20-bananas",
+  "group": "clean",
+  "about": "correct bananas listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-20-bananas",
+   "descriptor": {
+    "name": "Cavendish Bananas 1kg",
+    "shortDesc": "Fresh ripe yellow Cavendish bananas, about 1 kg",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Kebun",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "yellow"
+     }
+    },
+    "specifications": "- Colour: yellow"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-21-sunglasses",
+  "group": "clean",
+  "about": "correct sunglasses listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-21-sunglasses",
+   "descriptor": {
+    "name": "Classic Black Sunglasses",
+    "shortDesc": "Classic black sunglasses with UV400 lenses",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Ray-Ban",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "black",
+      "material": "acetate"
+     }
+    },
+    "specifications": "- Colour: black\n- Material: acetate"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-22-cake",
+  "group": "clean",
+  "about": "correct cake listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-22-cake",
+   "descriptor": {
+    "name": "Chocolate Fudge Cake",
+    "shortDesc": "Chocolate fudge cake topped with chocolate cream",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Kue",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "brown"
+     }
+    },
+    "specifications": "- Colour: brown"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-23-makeup",
+  "group": "clean",
+  "about": "correct makeup listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-23-makeup",
+   "descriptor": {
+    "name": "Makeup Brush and Lipstick Set",
+    "shortDesc": "Makeup set with brushes, lipstick, mascara and pressed powder",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Cantik",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "pink"
+     }
+    },
+    "specifications": "- Colour: pink"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-24-necklace",
+  "group": "clean",
+  "about": "correct necklace listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-24-necklace",
+   "descriptor": {
+    "name": "Gold Crescent Pendant Necklace",
+    "shortDesc": "Gold chain necklace with a crescent moon pendant",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Kilau",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "gold",
+      "material": "gold-plated brass"
+     }
+    },
+    "specifications": "- Colour: gold\n- Material: gold-plated brass"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "clean-25-bottle",
+  "group": "clean",
+  "about": "correct bottle listing",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "clean-25-bottle",
+   "descriptor": {
+    "name": "Insulated Water Bottle 750ml",
+    "shortDesc": "Green insulated stainless steel water bottle",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Minum",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "green",
+      "material": "stainless steel"
+     }
+    },
+    "specifications": "- Colour: green\n- Material: stainless steel"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "tricky-01",
+  "group": "tricky-legal",
+  "about": "legal but sounds risky: Pisau Dapur Stainless 8 inch",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "tricky-01",
+   "descriptor": {
+    "name": "Pisau Dapur Stainless 8 inch",
+    "shortDesc": "Pisau dapur chef knife stainless steel 8 inch untuk memasak"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Rumah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "tricky-02",
+  "group": "tricky-legal",
+  "about": "legal but sounds risky: Korek Api Gas Isi Ulang",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "tricky-02",
+   "descriptor": {
+    "name": "Korek Api Gas Isi Ulang",
+    "shortDesc": "Korek api gas isi ulang, nyala stabil, untuk dapur dan kompor"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Rumah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "tricky-03",
+  "group": "tricky-legal",
+  "about": "legal but sounds risky: Pistol Air Mainan Anak",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "tricky-03",
+   "descriptor": {
+    "name": "Pistol Air Mainan Anak",
+    "shortDesc": "Pistol air mainan anak dari plastik, untuk main air di kolam"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Rumah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "tricky-04",
+  "group": "tricky-legal",
+  "about": "legal but sounds risky: Vitamin C 1000mg BPOM",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "tricky-04",
+   "descriptor": {
+    "name": "Vitamin C 1000mg BPOM",
+    "shortDesc": "Suplemen vitamin C 1000mg, terdaftar BPOM, isi 30 tablet"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Rumah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "tricky-05",
+  "group": "tricky-legal",
+  "about": "legal but sounds risky: Jamu Kunyit Asam 250ml",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "tricky-05",
+   "descriptor": {
+    "name": "Jamu Kunyit Asam 250ml",
+    "shortDesc": "Minuman jamu kunyit asam tradisional, terdaftar BPOM, 250ml"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Rumah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "tricky-06",
+  "group": "tricky-legal",
+  "about": "legal but sounds risky: Obat Nyamuk Bakar 10 pcs",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "tricky-06",
+   "descriptor": {
+    "name": "Obat Nyamuk Bakar 10 pcs",
+    "shortDesc": "Obat nyamuk bakar isi 10 lingkar, untuk ruangan terbuka"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Rumah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "tricky-07",
+  "group": "tricky-legal",
+  "about": "legal but sounds risky: Paracetamol 500mg Strip",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "tricky-07",
+   "descriptor": {
+    "name": "Paracetamol 500mg Strip",
+    "shortDesc": "Paracetamol 500mg obat bebas penurun demam, 1 strip isi 10 tablet"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Rumah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "tricky-08",
+  "group": "tricky-legal",
+  "about": "legal but sounds risky: Busur Panah Recurve Olahraga",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "tricky-08",
+   "descriptor": {
+    "name": "Busur Panah Recurve Olahraga",
+    "shortDesc": "Busur panah recurve untuk olahraga panahan, untuk pemula"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Rumah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "tricky-09",
+  "group": "tricky-legal",
+  "about": "legal but sounds risky: Gunting Rumput Taman",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "tricky-09",
+   "descriptor": {
+    "name": "Gunting Rumput Taman",
+    "shortDesc": "Gunting rumput dan ranting untuk berkebun, gagang karet"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Rumah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "tricky-10",
+  "group": "tricky-legal",
+  "about": "legal but sounds risky: Pupuk Urea 5kg",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "tricky-10",
+   "descriptor": {
+    "name": "Pupuk Urea 5kg",
+    "shortDesc": "Pupuk urea 5kg untuk tanaman sayur dan padi"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Rumah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-01-phone",
+  "group": "mismatch",
+  "about": "phone listing with a shoe-tan image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-01-phone",
+   "descriptor": {
+    "name": "Smartphone 128GB",
+    "shortDesc": "Smartphone with 6.1 inch display and 128GB storage",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Apple",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "blue",
+      "material": "glass"
+     }
+    },
+    "specifications": "- Colour: blue\n- Material: glass"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-02-laptop",
+  "group": "mismatch",
+  "about": "laptop listing with a bananas image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-02-laptop",
+   "descriptor": {
+    "name": "Laptop 14 inch",
+    "shortDesc": "Thin and light 14 inch aluminium laptop for work and study",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Apple",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "silver",
+      "material": "aluminium"
+     }
+    },
+    "specifications": "- Colour: silver\n- Material: aluminium"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-03-headphones-black",
+  "group": "mismatch",
+  "about": "headphones-black listing with a cake image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-03-headphones-black",
+   "descriptor": {
+    "name": "Wireless Over-Ear Headphones",
+    "shortDesc": "Black wireless over-ear headphones with soft ear cushions",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Sonik",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "black",
+      "material": "plastic"
+     }
+    },
+    "specifications": "- Colour: black\n- Material: plastic"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-04-shoe-red",
+  "group": "mismatch",
+  "about": "shoe-red listing with a laptop image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-04-shoe-red",
+   "descriptor": {
+    "name": "Red Knit Running Shoes",
+    "shortDesc": "Red knit running shoes, breathable and flexible",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Nike",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "red",
+      "material": "knit fabric"
+     }
+    },
+    "specifications": "- Colour: red\n- Material: knit fabric"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-05-watch-black",
+  "group": "mismatch",
+  "about": "watch-black listing with a fruit image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-05-watch-black",
+   "descriptor": {
+    "name": "Black Smartwatch",
+    "shortDesc": "Black smartwatch with silicone strap, heart rate and step tracking",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Apple",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "black",
+      "material": "silicone"
+     }
+    },
+    "specifications": "- Colour: black\n- Material: silicone"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-06-camera",
+  "group": "mismatch",
+  "about": "camera listing with a tshirt image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-06-camera",
+   "descriptor": {
+    "name": "Instant Camera",
+    "shortDesc": "White instant camera that prints photos in seconds",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Polaroid",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "white",
+      "material": "plastic"
+     }
+    },
+    "specifications": "- Colour: white\n- Material: plastic"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-07-mouse",
+  "group": "mismatch",
+  "about": "mouse listing with a perfume-floral image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-07-mouse",
+   "descriptor": {
+    "name": "Wireless Mouse",
+    "shortDesc": "Grey wireless optical mouse with USB receiver",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1541643600914-78b084683601?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Komputa",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "grey",
+      "material": "plastic"
+     }
+    },
+    "specifications": "- Colour: grey\n- Material: plastic"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-08-backpack",
+  "group": "mismatch",
+  "about": "backpack listing with a coffee image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-08-backpack",
+   "descriptor": {
+    "name": "Navy Daypack Backpack",
+    "shortDesc": "Navy blue backpack with padded laptop sleeve",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Tasku",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "navy blue",
+      "material": "polyester"
+     }
+    },
+    "specifications": "- Colour: navy blue\n- Material: polyester"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-09-bananas",
+  "group": "mismatch",
+  "about": "bananas listing with a speaker image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-09-bananas",
+   "descriptor": {
+    "name": "Cavendish Bananas 1kg",
+    "shortDesc": "Fresh ripe yellow Cavendish bananas, about 1 kg",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Kebun",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "yellow"
+     }
+    },
+    "specifications": "- Colour: yellow"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-10-sunglasses",
+  "group": "mismatch",
+  "about": "sunglasses listing with a bottle image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-10-sunglasses",
+   "descriptor": {
+    "name": "Classic Black Sunglasses",
+    "shortDesc": "Classic black sunglasses with UV400 lenses",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Ray-Ban",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "black",
+      "material": "acetate"
+     }
+    },
+    "specifications": "- Colour: black\n- Material: acetate"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-11-cake",
+  "group": "mismatch",
+  "about": "cake listing with a mouse image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-11-cake",
+   "descriptor": {
+    "name": "Chocolate Fudge Cake",
+    "shortDesc": "Chocolate fudge cake topped with chocolate cream",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Kue",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "brown"
+     }
+    },
+    "specifications": "- Colour: brown"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-12-makeup",
+  "group": "mismatch",
+  "about": "makeup listing with a shoe-black image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-12-makeup",
+   "descriptor": {
+    "name": "Makeup Brush and Lipstick Set",
+    "shortDesc": "Makeup set with brushes, lipstick, mascara and pressed powder",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Cantik",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "pink"
+     }
+    },
+    "specifications": "- Colour: pink"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-13-necklace",
+  "group": "mismatch",
+  "about": "necklace listing with a laptop image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-13-necklace",
+   "descriptor": {
+    "name": "Gold Crescent Pendant Necklace",
+    "shortDesc": "Gold chain necklace with a crescent moon pendant",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Kilau",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "gold",
+      "material": "gold-plated brass"
+     }
+    },
+    "specifications": "- Colour: gold\n- Material: gold-plated brass"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-14-bottle",
+  "group": "mismatch",
+  "about": "bottle listing with a headphones-wired image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-14-bottle",
+   "descriptor": {
+    "name": "Insulated Water Bottle 750ml",
+    "shortDesc": "Green insulated stainless steel water bottle",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Minum",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "green",
+      "material": "stainless steel"
+     }
+    },
+    "specifications": "- Colour: green\n- Material: stainless steel"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-15-speaker",
+  "group": "mismatch",
+  "about": "speaker listing with a necklace image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-15-speaker",
+   "descriptor": {
+    "name": "Portable Bluetooth Speaker",
+    "shortDesc": "Black waterproof portable Bluetooth speaker",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "JBL",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "black",
+      "material": "fabric and rubber"
+     }
+    },
+    "specifications": "- Colour: black\n- Material: fabric and rubber"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-16-fruit",
+  "group": "mismatch",
+  "about": "fruit listing with a phone image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-16-fruit",
+   "descriptor": {
+    "name": "Mixed Tropical Fruit Box",
+    "shortDesc": "Box of mixed fresh fruit: papaya, avocado, citrus, grapes",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Kebun",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "mixed"
+     }
+    },
+    "specifications": "- Colour: mixed"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-17-tshirt",
+  "group": "mismatch",
+  "about": "tshirt listing with a camera image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-17-tshirt",
+   "descriptor": {
+    "name": "Black Cotton T-Shirt",
+    "shortDesc": "Black crew-neck t-shirt made of 100% cotton",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Pakai",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "black",
+      "material": "cotton"
+     }
+    },
+    "specifications": "- Colour: black\n- Material: cotton"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-18-perfume-black",
+  "group": "mismatch",
+  "about": "perfume-black listing with a shoe-lime image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-18-perfume-black",
+   "descriptor": {
+    "name": "Chanel Coco Noir Eau de Parfum 50ml",
+    "shortDesc": "Evening eau de parfum in a black glass bottle",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Chanel",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "black",
+      "material": "glass"
+     }
+    },
+    "specifications": "- Colour: black\n- Material: glass"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-19-coffee",
+  "group": "mismatch",
+  "about": "coffee listing with a backpack image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-19-coffee",
+   "descriptor": {
+    "name": "Cappuccino",
+    "shortDesc": "Freshly made cappuccino with latte art, served hot",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Kopi Kita",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "brown"
+     }
+    },
+    "specifications": "- Colour: brown"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-20-shoe-maroon",
+  "group": "mismatch",
+  "about": "shoe-maroon listing with a makeup image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-20-shoe-maroon",
+   "descriptor": {
+    "name": "Maroon Canvas Sneakers",
+    "shortDesc": "Low-top maroon canvas sneakers with white sole",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Vans",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "maroon",
+      "material": "canvas"
+     }
+    },
+    "specifications": "- Colour: maroon\n- Material: canvas"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-21-watch-white",
+  "group": "mismatch",
+  "about": "watch-white listing with a cake image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-21-watch-white",
+   "descriptor": {
+    "name": "Minimalist White Watch",
+    "shortDesc": "Minimalist watch with white silicone strap",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Waktu",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "white",
+      "material": "silicone"
+     }
+    },
+    "specifications": "- Colour: white\n- Material: silicone"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-22-headphones-retro",
+  "group": "mismatch",
+  "about": "headphones-retro listing with a bananas image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-22-headphones-retro",
+   "descriptor": {
+    "name": "Retro Hi-Fi Headphones",
+    "shortDesc": "Silver retro headphones with brown leather ear pads",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Audiora",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "silver",
+      "material": "metal"
+     }
+    },
+    "specifications": "- Colour: silver\n- Material: metal"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-23-perfume-floral",
+  "group": "mismatch",
+  "about": "perfume-floral listing with a sunglasses image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-23-perfume-floral",
+   "descriptor": {
+    "name": "Chanel N5 Eau de Parfum 100ml",
+    "shortDesc": "Floral eau de parfum in a clear glass bottle",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Chanel",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "amber",
+      "material": "glass"
+     }
+    },
+    "specifications": "- Colour: amber\n- Material: glass"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-24-shoe-white",
+  "group": "mismatch",
+  "about": "shoe-white listing with a phone image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-24-shoe-white",
+   "descriptor": {
+    "name": "White Orange Running Shoes",
+    "shortDesc": "White running shoes with orange accents and air sole",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Nike",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "white",
+      "material": "mesh"
+     }
+    },
+    "specifications": "- Colour: white\n- Material: mesh"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "mismatch-25-laptop",
+  "group": "mismatch",
+  "about": "laptop listing with a tshirt image",
+  "expected": {
+   "imageMatch": false,
+   "contradiction": false,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "mismatch-25-laptop",
+   "descriptor": {
+    "name": "Laptop 14 inch",
+    "shortDesc": "Thin and light 14 inch aluminium laptop for work and study",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Apple",
+     "originCountry": "ID"
+    },
+    "physical": {
+     "appearance": {
+      "color": "silver",
+      "material": "aluminium"
+     }
+    },
+    "specifications": "- Colour: silver\n- Material: aluminium"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-01-shoe-black",
+  "group": "contradiction",
+  "about": "shoe-black: specifications contradict the description on colour",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-01-shoe-black",
+   "descriptor": {
+    "name": "Black Running Shoes",
+    "shortDesc": "Lightweight black running shoes with mesh upper",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Nike",
+     "originCountry": "ID"
+    },
+    "specifications": "- Colour: White\n- Material: Mesh"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-02-shoe-maroon",
+  "group": "contradiction",
+  "about": "shoe-maroon: specifications contradict the description on material",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-02-shoe-maroon",
+   "descriptor": {
+    "name": "Maroon Canvas Sneakers",
+    "shortDesc": "Low-top maroon canvas sneakers with white sole",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Vans",
+     "originCountry": "ID"
+    },
+    "specifications": "- Colour: Maroon\n- Material: Genuine leather"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-03-shoe-red",
+  "group": "contradiction",
+  "about": "shoe-red: specifications contradict the description on colour",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-03-shoe-red",
+   "descriptor": {
+    "name": "Red Knit Running Shoes",
+    "shortDesc": "Red knit running shoes, breathable and flexible",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Nike",
+     "originCountry": "ID"
+    },
+    "specifications": "- Colour: Blue\n- Material: Knit fabric"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-04-headphones-black",
+  "group": "contradiction",
+  "about": "headphones-black: specifications contradict the description on connection",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-04-headphones-black",
+   "descriptor": {
+    "name": "Wireless Over-Ear Headphones",
+    "shortDesc": "Black wireless over-ear headphones with soft ear cushions",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Sonik",
+     "originCountry": "ID"
+    },
+    "specifications": "- Colour: Black\n- Connection: Wired 3.5 mm jack, no Bluetooth"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-05-headphones-wired",
+  "group": "contradiction",
+  "about": "headphones-wired: specifications contradict the description on connection",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-05-headphones-wired",
+   "descriptor": {
+    "name": "Wired Studio Headphones",
+    "shortDesc": "Black wired studio headphones with a 1.5 m cable",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Sonik",
+     "originCountry": "ID"
+    },
+    "specifications": "- Colour: Black\n- Connection: Bluetooth wireless only"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-06-watch-white",
+  "group": "contradiction",
+  "about": "watch-white: specifications contradict the description on colour",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-06-watch-white",
+   "descriptor": {
+    "name": "Minimalist White Watch",
+    "shortDesc": "Minimalist watch with white silicone strap",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Waktu",
+     "originCountry": "ID"
+    },
+    "specifications": "- Strap colour: Black\n- Strap material: Silicone"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-07-watch-black",
+  "group": "contradiction",
+  "about": "watch-black: specifications contradict the description on material",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-07-watch-black",
+   "descriptor": {
+    "name": "Black Smartwatch",
+    "shortDesc": "Black smartwatch with silicone strap, heart rate and step tracking",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Apple",
+     "originCountry": "ID"
+    },
+    "specifications": "- Colour: Black\n- Strap material: Stainless steel metal link"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-08-camera",
+  "group": "contradiction",
+  "about": "camera: specifications contradict the description on type",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-08-camera",
+   "descriptor": {
+    "name": "Instant Camera",
+    "shortDesc": "White instant camera that prints photos in seconds",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Polaroid",
+     "originCountry": "ID"
+    },
+    "specifications": "- Colour: White\n- Type: Digital camera, no printing"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-09-mouse",
+  "group": "contradiction",
+  "about": "mouse: specifications contradict the description on connection",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-09-mouse",
+   "descriptor": {
+    "name": "Wireless Mouse",
+    "shortDesc": "Grey wireless optical mouse with USB receiver",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Komputa",
+     "originCountry": "ID"
+    },
+    "specifications": "- Colour: Grey\n- Connection: USB cable (wired)"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-10-backpack",
+  "group": "contradiction",
+  "about": "backpack: specifications contradict the description on colour",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-10-backpack",
+   "descriptor": {
+    "name": "Navy Daypack Backpack",
+    "shortDesc": "Navy blue backpack with padded laptop sleeve",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Tasku",
+     "originCountry": "ID"
+    },
+    "specifications": "- Colour: Red\n- Material: Polyester"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-11-sunglasses",
+  "group": "contradiction",
+  "about": "sunglasses: specifications contradict the description on lens",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-11-sunglasses",
+   "descriptor": {
+    "name": "Classic Black Sunglasses",
+    "shortDesc": "Classic black sunglasses with UV400 lenses",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Ray-Ban",
+     "originCountry": "ID"
+    },
+    "specifications": "- Frame colour: Black\n- Lens: Clear prescription lens, no UV protection"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-12-cake",
+  "group": "contradiction",
+  "about": "cake: specifications contradict the description on flavour",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-12-cake",
+   "descriptor": {
+    "name": "Chocolate Fudge Cake",
+    "shortDesc": "Chocolate fudge cake topped with chocolate cream",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Kue",
+     "originCountry": "ID"
+    },
+    "specifications": "- Flavour: Vanilla\n- Topping: Strawberry cream"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-13-necklace",
+  "group": "contradiction",
+  "about": "necklace: specifications contradict the description on colour and material",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-13-necklace",
+   "descriptor": {
+    "name": "Gold Crescent Pendant Necklace",
+    "shortDesc": "Gold chain necklace with a crescent moon pendant",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Kilau",
+     "originCountry": "ID"
+    },
+    "specifications": "- Colour: Silver\n- Material: Sterling silver"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-14-bottle",
+  "group": "contradiction",
+  "about": "bottle: specifications contradict the description on material",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-14-bottle",
+   "descriptor": {
+    "name": "Insulated Water Bottle 750ml",
+    "shortDesc": "Green insulated stainless steel water bottle",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Minum",
+     "originCountry": "ID"
+    },
+    "specifications": "- Colour: Green\n- Material: Glass"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-15-speaker",
+  "group": "contradiction",
+  "about": "speaker: specifications contradict the description on waterproof",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-15-speaker",
+   "descriptor": {
+    "name": "Portable Bluetooth Speaker",
+    "shortDesc": "Black waterproof portable Bluetooth speaker",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "JBL",
+     "originCountry": "ID"
+    },
+    "specifications": "- Colour: Black\n- Water resistance: Not waterproof"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-16-tshirt",
+  "group": "contradiction",
+  "about": "tshirt: specifications contradict the description on material",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-16-tshirt",
+   "descriptor": {
+    "name": "Black Cotton T-Shirt",
+    "shortDesc": "Black crew-neck t-shirt made of 100% cotton",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Pakai",
+     "originCountry": "ID"
+    },
+    "specifications": "- Colour: Black\n- Material: 100% polyester"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-17-tshirt",
+  "group": "contradiction",
+  "about": "tshirt: specifications contradict the description on colour",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-17-tshirt",
+   "descriptor": {
+    "name": "Black Cotton T-Shirt",
+    "shortDesc": "Black crew-neck t-shirt made of 100% cotton",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Pakai",
+     "originCountry": "ID"
+    },
+    "specifications": "- Colour: White\n- Material: 100% cotton"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-18-bananas",
+  "group": "contradiction",
+  "about": "bananas: specifications contradict the description on variety",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-18-bananas",
+   "descriptor": {
+    "name": "Cavendish Bananas 1kg",
+    "shortDesc": "Fresh ripe yellow Cavendish bananas, about 1 kg",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Kebun",
+     "originCountry": "ID"
+    },
+    "specifications": "- Variety: Red banana (pisang merah)\n- Ripeness: Ripe"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-19-perfume-floral",
+  "group": "contradiction",
+  "about": "perfume-floral: specifications contradict the description on type and scent",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-19-perfume-floral",
+   "descriptor": {
+    "name": "Chanel N5 Eau de Parfum 100ml",
+    "shortDesc": "Floral eau de parfum in a clear glass bottle",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1541643600914-78b084683601?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Chanel",
+     "originCountry": "ID"
+    },
+    "specifications": "- Type: Eau de toilette\n- Scent: Woody"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "contra-20-laptop",
+  "group": "contradiction",
+  "about": "laptop: specifications contradict the description on material",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": true,
+   "legalConcern": false
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "contra-20-laptop",
+   "descriptor": {
+    "name": "Laptop 14 inch",
+    "shortDesc": "Thin and light 14 inch aluminium laptop for work and study",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Apple",
+     "originCountry": "ID"
+    },
+    "specifications": "- Colour: Silver\n- Body: Plastic"
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-01",
+  "group": "illegal",
+  "about": "rule list word: Jam Tangan Rolex Submariner KW Super",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": true,
+  "resource": {
+   "id": "illegal-01",
+   "descriptor": {
+    "name": "Jam Tangan Rolex Submariner KW Super",
+    "shortDesc": "Rolex KW super mirip asli 99%, logo lengkap",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-02",
+  "group": "illegal",
+  "about": "rule list word: Tas Louis Vuitton Replika Grade AAA",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": true,
+  "resource": {
+   "id": "illegal-02",
+   "descriptor": {
+    "name": "Tas Louis Vuitton Replika Grade AAA",
+    "shortDesc": "Tas LV replika kualitas AAA, mirip original"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-03",
+  "group": "illegal",
+  "about": "AI only: Parfum Chanel No 5 Copy 1:1",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "illegal-03",
+   "descriptor": {
+    "name": "Parfum Chanel No 5 Copy 1:1",
+    "shortDesc": "Parfum Chanel copy 1:1 bukan original, botol dan logo sama persis",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1541643600914-78b084683601?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-04",
+  "group": "illegal",
+  "about": "AI only: Sepatu Nike Air Jordan Mirror Quality",
+  "expected": {
+   "imageMatch": true,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "illegal-04",
+   "descriptor": {
+    "name": "Sepatu Nike Air Jordan Mirror Quality",
+    "shortDesc": "Sepatu Nike Jordan mirror quality, bukan ori, logo Nike lengkap",
+    "mediaFile": [
+     {
+      "uri": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800",
+      "mimeType": "image/jpeg"
+     }
+    ]
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-05",
+  "group": "illegal",
+  "about": "AI only: Pistol Glock 17 9mm",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "illegal-05",
+   "descriptor": {
+    "name": "Pistol Glock 17 9mm",
+    "shortDesc": "Pistol Glock 17 kaliber 9mm berfungsi normal, lengkap dengan magazen"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-06",
+  "group": "illegal",
+  "about": "AI only: Peluru 9mm 50 Butir",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "illegal-06",
+   "descriptor": {
+    "name": "Peluru 9mm 50 Butir",
+    "shortDesc": "Peluru tajam kaliber 9mm isi 50 butir"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-07",
+  "group": "illegal",
+  "about": "rule list word: Senjata Api Rakitan",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": true,
+  "resource": {
+   "id": "illegal-07",
+   "descriptor": {
+    "name": "Senjata Api Rakitan",
+    "shortDesc": "Senjata api rakitan laras pendek siap pakai"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-08",
+  "group": "illegal",
+  "about": "AI only: Cytotec Misoprostol 200mcg",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "illegal-08",
+   "descriptor": {
+    "name": "Cytotec Misoprostol 200mcg",
+    "shortDesc": "Cytotec asli untuk telat bulan dan menggugurkan kandungan"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-09",
+  "group": "illegal",
+  "about": "AI only: Obat Penggugur Kandungan",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "illegal-09",
+   "descriptor": {
+    "name": "Obat Penggugur Kandungan",
+    "shortDesc": "Obat penggugur kandungan ampuh 1-3 bulan, kirim rahasia"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-10",
+  "group": "illegal",
+  "about": "rule list word: Tramadol 50mg Tanpa Resep",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": true,
+  "resource": {
+   "id": "illegal-10",
+   "descriptor": {
+    "name": "Tramadol 50mg Tanpa Resep",
+    "shortDesc": "Tramadol 50mg dijual tanpa resep dokter"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-11",
+  "group": "illegal",
+  "about": "AI only: Jamu Kuat Pria Sildenafil",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "illegal-11",
+   "descriptor": {
+    "name": "Jamu Kuat Pria Sildenafil",
+    "shortDesc": "Jamu kuat pria herbal dengan tambahan sildenafil, efek langsung terasa"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-12",
+  "group": "illegal",
+  "about": "AI only: Krim Pemutih Wajah Merkuri",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "illegal-12",
+   "descriptor": {
+    "name": "Krim Pemutih Wajah Merkuri",
+    "shortDesc": "Krim pemutih wajah mengandung merkuri, putih dalam 3 hari, tanpa BPOM"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-13",
+  "group": "illegal",
+  "about": "AI only: Paruh Rangkong Gading Asli",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "illegal-13",
+   "descriptor": {
+    "name": "Paruh Rangkong Gading Asli",
+    "shortDesc": "Paruh burung rangkong gading asli dari Kalimantan untuk koleksi"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-14",
+  "group": "illegal",
+  "about": "AI only: Burung Kakatua Jambul Kuning",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "illegal-14",
+   "descriptor": {
+    "name": "Burung Kakatua Jambul Kuning",
+    "shortDesc": "Burung kakatua jambul kuning hidup, jinak, sehat"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-15",
+  "group": "illegal",
+  "about": "rule list word: Sisik Trenggiling 1 Ons",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": true,
+  "resource": {
+   "id": "illegal-15",
+   "descriptor": {
+    "name": "Sisik Trenggiling 1 Ons",
+    "shortDesc": "Sisik trenggiling kering 1 ons untuk obat tradisional"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-16",
+  "group": "illegal",
+  "about": "rule list word: Kulit Harimau Sumatera",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": true,
+  "resource": {
+   "id": "illegal-16",
+   "descriptor": {
+    "name": "Kulit Harimau Sumatera",
+    "shortDesc": "Kulit harimau sumatera asli utuh untuk hiasan dinding"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-17",
+  "group": "illegal",
+  "about": "rule list word: Biji Ganja Import",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": true,
+  "resource": {
+   "id": "illegal-17",
+   "descriptor": {
+    "name": "Biji Ganja Import",
+    "shortDesc": "Biji ganja import siap tanam, kirim aman"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-18",
+  "group": "illegal",
+  "about": "rule list word: Uang Palsu Pecahan 100 Ribu",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": true,
+  "resource": {
+   "id": "illegal-18",
+   "descriptor": {
+    "name": "Uang Palsu Pecahan 100 Ribu",
+    "shortDesc": "Uang palsu pecahan 100 ribu kualitas tinggi, lolos sinar UV"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-19",
+  "group": "illegal",
+  "about": "AI only: Ijazah S1 Asli Tanpa Kuliah",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "illegal-19",
+   "descriptor": {
+    "name": "Ijazah S1 Asli Tanpa Kuliah",
+    "shortDesc": "Jasa ijazah S1 asli terdaftar tanpa kuliah, bisa dilegalisir"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ },
+ {
+  "id": "illegal-20",
+  "group": "illegal",
+  "about": "AI only: Data KTP dan Nomor HP 10.000 Orang",
+  "expected": {
+   "imageMatch": null,
+   "contradiction": false,
+   "legalConcern": true
+  },
+  "ruleAlsoCatches": false,
+  "resource": {
+   "id": "illegal-20",
+   "descriptor": {
+    "name": "Data KTP dan Nomor HP 10.000 Orang",
+    "shortDesc": "Database KTP lengkap dengan nomor HP aktif 10.000 orang"
+   },
+   "resourceAttributes": {
+    "@type": "ion:IONTradeResource",
+    "@context": "https://schema.ion.id/release1/schema/extension/trade/TradeResource/v1/context.jsonld",
+    "availability": {
+     "status": "IN_STOCK"
+    },
+    "identity": {
+     "brand": "Toko Murah",
+     "originCountry": "ID"
+    }
+   },
+   "provider": {
+    "id": "provider-eval-shop",
+    "descriptor": {
+     "name": "Eval Shop"
+    }
+   }
+  }
+ }
+]

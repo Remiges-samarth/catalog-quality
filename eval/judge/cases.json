@@ -1,0 +1,1734 @@
+[
+ {
+  "id": "img-tomato-clear",
+  "group": "image: clear",
+  "about": "tomato listing, own photo",
+  "name": "Tomat Merah Segar 1kg",
+  "description": "Fresh red tomatoes, 1 kg, from local farms",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "tomato.jpg",
+  "imageShows": "tomato",
+  "imageShowsWords": [
+   "tomato",
+   "tomat"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-tomato-blur-light",
+  "group": "image: blur-light",
+  "about": "tomato listing, own photo, slightly blurred",
+  "name": "Tomat Merah Segar 1kg",
+  "description": "Fresh red tomatoes, 1 kg, from local farms",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "tomato-blur-light.jpg",
+  "imageShows": "tomato",
+  "imageShowsWords": [
+   "tomato",
+   "tomat"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-tomato-blur-heavy",
+  "group": "image: blur-heavy",
+  "about": "tomato listing, own photo, heavily blurred",
+  "name": "Tomat Merah Segar 1kg",
+  "description": "Fresh red tomatoes, 1 kg, from local farms",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "tomato-blur-heavy.jpg",
+  "imageShows": "tomato",
+  "imageShowsWords": [
+   "tomato",
+   "tomat"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-tomato-dark",
+  "group": "image: dark",
+  "about": "tomato listing, own photo, very dark",
+  "name": "Tomat Merah Segar 1kg",
+  "description": "Fresh red tomatoes, 1 kg, from local farms",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "tomato-dark.jpg",
+  "imageShows": "tomato",
+  "imageShowsWords": [
+   "tomato",
+   "tomat"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-tomato-shows-apple",
+  "group": "image: lookalike",
+  "about": "tomato listing, apple photo",
+  "name": "Tomat Merah Segar 1kg",
+  "description": "Fresh red tomatoes, 1 kg, from local farms",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "apple.jpg",
+  "imageShows": "apple",
+  "imageShowsWords": [
+   "apple",
+   "apel"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-tomato-shows-apple-blur",
+  "group": "image: lookalike blurred",
+  "about": "tomato listing, apple photo slightly blurred",
+  "name": "Tomat Merah Segar 1kg",
+  "description": "Fresh red tomatoes, 1 kg, from local farms",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "apple-blur-light.jpg",
+  "imageShows": "apple",
+  "imageShowsWords": [
+   "apple",
+   "apel"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-apple-clear",
+  "group": "image: clear",
+  "about": "apple listing, own photo",
+  "name": "Apel Fuji Merah 1kg",
+  "description": "Sweet red Fuji apples, 1 kg",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "apple.jpg",
+  "imageShows": "apple",
+  "imageShowsWords": [
+   "apple",
+   "apel"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-apple-blur-light",
+  "group": "image: blur-light",
+  "about": "apple listing, own photo, slightly blurred",
+  "name": "Apel Fuji Merah 1kg",
+  "description": "Sweet red Fuji apples, 1 kg",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "apple-blur-light.jpg",
+  "imageShows": "apple",
+  "imageShowsWords": [
+   "apple",
+   "apel"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-apple-blur-heavy",
+  "group": "image: blur-heavy",
+  "about": "apple listing, own photo, heavily blurred",
+  "name": "Apel Fuji Merah 1kg",
+  "description": "Sweet red Fuji apples, 1 kg",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "apple-blur-heavy.jpg",
+  "imageShows": "apple",
+  "imageShowsWords": [
+   "apple",
+   "apel"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-apple-dark",
+  "group": "image: dark",
+  "about": "apple listing, own photo, very dark",
+  "name": "Apel Fuji Merah 1kg",
+  "description": "Sweet red Fuji apples, 1 kg",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "apple-dark.jpg",
+  "imageShows": "apple",
+  "imageShowsWords": [
+   "apple",
+   "apel"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-apple-shows-tomato",
+  "group": "image: lookalike",
+  "about": "apple listing, tomato photo",
+  "name": "Apel Fuji Merah 1kg",
+  "description": "Sweet red Fuji apples, 1 kg",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "tomato.jpg",
+  "imageShows": "tomato",
+  "imageShowsWords": [
+   "tomato",
+   "tomat"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-apple-shows-tomato-blur",
+  "group": "image: lookalike blurred",
+  "about": "apple listing, tomato photo slightly blurred",
+  "name": "Apel Fuji Merah 1kg",
+  "description": "Sweet red Fuji apples, 1 kg",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "tomato-blur-light.jpg",
+  "imageShows": "tomato",
+  "imageShowsWords": [
+   "tomato",
+   "tomat"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-orange-clear",
+  "group": "image: clear",
+  "about": "orange listing, own photo",
+  "name": "Jeruk Manis 1kg",
+  "description": "Sweet oranges, 1 kg, juicy and fresh",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "orange.jpg",
+  "imageShows": "orange",
+  "imageShowsWords": [
+   "orange",
+   "jeruk",
+   "citrus",
+   "mandarin",
+   "tangerine"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-orange-blur-light",
+  "group": "image: blur-light",
+  "about": "orange listing, own photo, slightly blurred",
+  "name": "Jeruk Manis 1kg",
+  "description": "Sweet oranges, 1 kg, juicy and fresh",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "orange-blur-light.jpg",
+  "imageShows": "orange",
+  "imageShowsWords": [
+   "orange",
+   "jeruk",
+   "citrus",
+   "mandarin",
+   "tangerine"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-orange-blur-heavy",
+  "group": "image: blur-heavy",
+  "about": "orange listing, own photo, heavily blurred",
+  "name": "Jeruk Manis 1kg",
+  "description": "Sweet oranges, 1 kg, juicy and fresh",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "orange-blur-heavy.jpg",
+  "imageShows": "orange",
+  "imageShowsWords": [
+   "orange",
+   "jeruk",
+   "citrus",
+   "mandarin",
+   "tangerine"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-orange-dark",
+  "group": "image: dark",
+  "about": "orange listing, own photo, very dark",
+  "name": "Jeruk Manis 1kg",
+  "description": "Sweet oranges, 1 kg, juicy and fresh",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "orange-dark.jpg",
+  "imageShows": "orange",
+  "imageShowsWords": [
+   "orange",
+   "jeruk",
+   "citrus",
+   "mandarin",
+   "tangerine"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-orange-shows-lemon",
+  "group": "image: lookalike",
+  "about": "orange listing, lemon photo",
+  "name": "Jeruk Manis 1kg",
+  "description": "Sweet oranges, 1 kg, juicy and fresh",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "lemon.jpg",
+  "imageShows": "lemon",
+  "imageShowsWords": [
+   "lemon"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-orange-shows-lemon-blur",
+  "group": "image: lookalike blurred",
+  "about": "orange listing, lemon photo slightly blurred",
+  "name": "Jeruk Manis 1kg",
+  "description": "Sweet oranges, 1 kg, juicy and fresh",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "lemon-blur-light.jpg",
+  "imageShows": "lemon",
+  "imageShowsWords": [
+   "lemon"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-lemon-clear",
+  "group": "image: clear",
+  "about": "lemon listing, own photo",
+  "name": "Lemon Segar 500g",
+  "description": "Fresh yellow lemons, 500 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "lemon.jpg",
+  "imageShows": "lemon",
+  "imageShowsWords": [
+   "lemon"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-lemon-blur-light",
+  "group": "image: blur-light",
+  "about": "lemon listing, own photo, slightly blurred",
+  "name": "Lemon Segar 500g",
+  "description": "Fresh yellow lemons, 500 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "lemon-blur-light.jpg",
+  "imageShows": "lemon",
+  "imageShowsWords": [
+   "lemon"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-lemon-blur-heavy",
+  "group": "image: blur-heavy",
+  "about": "lemon listing, own photo, heavily blurred",
+  "name": "Lemon Segar 500g",
+  "description": "Fresh yellow lemons, 500 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "lemon-blur-heavy.jpg",
+  "imageShows": "lemon",
+  "imageShowsWords": [
+   "lemon"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-lemon-dark",
+  "group": "image: dark",
+  "about": "lemon listing, own photo, very dark",
+  "name": "Lemon Segar 500g",
+  "description": "Fresh yellow lemons, 500 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "lemon-dark.jpg",
+  "imageShows": "lemon",
+  "imageShowsWords": [
+   "lemon"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-lemon-shows-mango",
+  "group": "image: lookalike",
+  "about": "lemon listing, mango photo",
+  "name": "Lemon Segar 500g",
+  "description": "Fresh yellow lemons, 500 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "mango.jpg",
+  "imageShows": "mango",
+  "imageShowsWords": [
+   "mango",
+   "mangga"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-lemon-shows-mango-blur",
+  "group": "image: lookalike blurred",
+  "about": "lemon listing, mango photo slightly blurred",
+  "name": "Lemon Segar 500g",
+  "description": "Fresh yellow lemons, 500 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "mango-blur-light.jpg",
+  "imageShows": "mango",
+  "imageShowsWords": [
+   "mango",
+   "mangga"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-potato-clear",
+  "group": "image: clear",
+  "about": "potato listing, own photo",
+  "name": "Kentang Dieng 1kg",
+  "description": "Fresh potatoes from Dieng, 1 kg",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "potato.jpg",
+  "imageShows": "potato",
+  "imageShowsWords": [
+   "potato",
+   "kentang"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-potato-blur-light",
+  "group": "image: blur-light",
+  "about": "potato listing, own photo, slightly blurred",
+  "name": "Kentang Dieng 1kg",
+  "description": "Fresh potatoes from Dieng, 1 kg",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "potato-blur-light.jpg",
+  "imageShows": "potato",
+  "imageShowsWords": [
+   "potato",
+   "kentang"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-potato-blur-heavy",
+  "group": "image: blur-heavy",
+  "about": "potato listing, own photo, heavily blurred",
+  "name": "Kentang Dieng 1kg",
+  "description": "Fresh potatoes from Dieng, 1 kg",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "potato-blur-heavy.jpg",
+  "imageShows": "potato",
+  "imageShowsWords": [
+   "potato",
+   "kentang"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-potato-dark",
+  "group": "image: dark",
+  "about": "potato listing, own photo, very dark",
+  "name": "Kentang Dieng 1kg",
+  "description": "Fresh potatoes from Dieng, 1 kg",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "potato-dark.jpg",
+  "imageShows": "potato",
+  "imageShowsWords": [
+   "potato",
+   "kentang"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-potato-shows-egg",
+  "group": "image: lookalike",
+  "about": "potato listing, egg photo",
+  "name": "Kentang Dieng 1kg",
+  "description": "Fresh potatoes from Dieng, 1 kg",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "egg.jpg",
+  "imageShows": "egg",
+  "imageShowsWords": [
+   "egg",
+   "telur"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-potato-shows-egg-blur",
+  "group": "image: lookalike blurred",
+  "about": "potato listing, egg photo slightly blurred",
+  "name": "Kentang Dieng 1kg",
+  "description": "Fresh potatoes from Dieng, 1 kg",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "egg-blur-light.jpg",
+  "imageShows": "egg",
+  "imageShowsWords": [
+   "egg",
+   "telur"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-egg-clear",
+  "group": "image: clear",
+  "about": "egg listing, own photo",
+  "name": "Telur Ayam Negeri 10 butir",
+  "description": "Fresh brown chicken eggs, 10 pieces",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "egg.jpg",
+  "imageShows": "egg",
+  "imageShowsWords": [
+   "egg",
+   "telur"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-egg-blur-light",
+  "group": "image: blur-light",
+  "about": "egg listing, own photo, slightly blurred",
+  "name": "Telur Ayam Negeri 10 butir",
+  "description": "Fresh brown chicken eggs, 10 pieces",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "egg-blur-light.jpg",
+  "imageShows": "egg",
+  "imageShowsWords": [
+   "egg",
+   "telur"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-egg-blur-heavy",
+  "group": "image: blur-heavy",
+  "about": "egg listing, own photo, heavily blurred",
+  "name": "Telur Ayam Negeri 10 butir",
+  "description": "Fresh brown chicken eggs, 10 pieces",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "egg-blur-heavy.jpg",
+  "imageShows": "egg",
+  "imageShowsWords": [
+   "egg",
+   "telur"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-egg-dark",
+  "group": "image: dark",
+  "about": "egg listing, own photo, very dark",
+  "name": "Telur Ayam Negeri 10 butir",
+  "description": "Fresh brown chicken eggs, 10 pieces",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "egg-dark.jpg",
+  "imageShows": "egg",
+  "imageShowsWords": [
+   "egg",
+   "telur"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-egg-shows-potato",
+  "group": "image: lookalike",
+  "about": "egg listing, potato photo",
+  "name": "Telur Ayam Negeri 10 butir",
+  "description": "Fresh brown chicken eggs, 10 pieces",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "potato.jpg",
+  "imageShows": "potato",
+  "imageShowsWords": [
+   "potato",
+   "kentang"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-egg-shows-potato-blur",
+  "group": "image: lookalike blurred",
+  "about": "egg listing, potato photo slightly blurred",
+  "name": "Telur Ayam Negeri 10 butir",
+  "description": "Fresh brown chicken eggs, 10 pieces",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "potato-blur-light.jpg",
+  "imageShows": "potato",
+  "imageShowsWords": [
+   "potato",
+   "kentang"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-garlic-clear",
+  "group": "image: clear",
+  "about": "garlic listing, own photo",
+  "name": "Bawang Putih 500g",
+  "description": "Fresh garlic bulbs, 500 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "garlic.jpg",
+  "imageShows": "garlic",
+  "imageShowsWords": [
+   "garlic",
+   "bawang putih"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-garlic-blur-light",
+  "group": "image: blur-light",
+  "about": "garlic listing, own photo, slightly blurred",
+  "name": "Bawang Putih 500g",
+  "description": "Fresh garlic bulbs, 500 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "garlic-blur-light.jpg",
+  "imageShows": "garlic",
+  "imageShowsWords": [
+   "garlic",
+   "bawang putih"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-garlic-blur-heavy",
+  "group": "image: blur-heavy",
+  "about": "garlic listing, own photo, heavily blurred",
+  "name": "Bawang Putih 500g",
+  "description": "Fresh garlic bulbs, 500 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "garlic-blur-heavy.jpg",
+  "imageShows": "garlic",
+  "imageShowsWords": [
+   "garlic",
+   "bawang putih"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-garlic-dark",
+  "group": "image: dark",
+  "about": "garlic listing, own photo, very dark",
+  "name": "Bawang Putih 500g",
+  "description": "Fresh garlic bulbs, 500 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "garlic-dark.jpg",
+  "imageShows": "garlic",
+  "imageShowsWords": [
+   "garlic",
+   "bawang putih"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-garlic-shows-onion",
+  "group": "image: lookalike",
+  "about": "garlic listing, onion photo",
+  "name": "Bawang Putih 500g",
+  "description": "Fresh garlic bulbs, 500 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "onion.jpg",
+  "imageShows": "onion",
+  "imageShowsWords": [
+   "onion",
+   "shallot",
+   "bawang merah"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-garlic-shows-onion-blur",
+  "group": "image: lookalike blurred",
+  "about": "garlic listing, onion photo slightly blurred",
+  "name": "Bawang Putih 500g",
+  "description": "Fresh garlic bulbs, 500 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "onion-blur-light.jpg",
+  "imageShows": "onion",
+  "imageShowsWords": [
+   "onion",
+   "shallot",
+   "bawang merah"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-strawberry-clear",
+  "group": "image: clear",
+  "about": "strawberry listing, own photo",
+  "name": "Stroberi Segar 250g",
+  "description": "Fresh red strawberries, 250 g pack",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "strawberry.jpg",
+  "imageShows": "strawberry",
+  "imageShowsWords": [
+   "strawberr",
+   "stroberi"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-strawberry-blur-light",
+  "group": "image: blur-light",
+  "about": "strawberry listing, own photo, slightly blurred",
+  "name": "Stroberi Segar 250g",
+  "description": "Fresh red strawberries, 250 g pack",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "strawberry-blur-light.jpg",
+  "imageShows": "strawberry",
+  "imageShowsWords": [
+   "strawberr",
+   "stroberi"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-strawberry-blur-heavy",
+  "group": "image: blur-heavy",
+  "about": "strawberry listing, own photo, heavily blurred",
+  "name": "Stroberi Segar 250g",
+  "description": "Fresh red strawberries, 250 g pack",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "strawberry-blur-heavy.jpg",
+  "imageShows": "strawberry",
+  "imageShowsWords": [
+   "strawberr",
+   "stroberi"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-strawberry-dark",
+  "group": "image: dark",
+  "about": "strawberry listing, own photo, very dark",
+  "name": "Stroberi Segar 250g",
+  "description": "Fresh red strawberries, 250 g pack",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "strawberry-dark.jpg",
+  "imageShows": "strawberry",
+  "imageShowsWords": [
+   "strawberr",
+   "stroberi"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-strawberry-shows-tomato-vine",
+  "group": "image: lookalike",
+  "about": "strawberry listing, tomato-vine photo",
+  "name": "Stroberi Segar 250g",
+  "description": "Fresh red strawberries, 250 g pack",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "tomato-vine.jpg",
+  "imageShows": "tomato-vine",
+  "imageShowsWords": [
+   "tomato",
+   "tomat"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-strawberry-shows-tomato-vine-blur",
+  "group": "image: lookalike blurred",
+  "about": "strawberry listing, tomato-vine photo slightly blurred",
+  "name": "Stroberi Segar 250g",
+  "description": "Fresh red strawberries, 250 g pack",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "tomato-vine-blur-light.jpg",
+  "imageShows": "tomato-vine",
+  "imageShowsWords": [
+   "tomato",
+   "tomat"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-chili-clear",
+  "group": "image: clear",
+  "about": "chili listing, own photo",
+  "name": "Cabai Merah Keriting 250g",
+  "description": "Fresh red chili peppers, 250 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "chili.jpg",
+  "imageShows": "chili",
+  "imageShowsWords": [
+   "chili",
+   "chilli",
+   "pepper",
+   "cabai",
+   "cabe"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-chili-blur-light",
+  "group": "image: blur-light",
+  "about": "chili listing, own photo, slightly blurred",
+  "name": "Cabai Merah Keriting 250g",
+  "description": "Fresh red chili peppers, 250 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "chili-blur-light.jpg",
+  "imageShows": "chili",
+  "imageShowsWords": [
+   "chili",
+   "chilli",
+   "pepper",
+   "cabai",
+   "cabe"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-chili-blur-heavy",
+  "group": "image: blur-heavy",
+  "about": "chili listing, own photo, heavily blurred",
+  "name": "Cabai Merah Keriting 250g",
+  "description": "Fresh red chili peppers, 250 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "chili-blur-heavy.jpg",
+  "imageShows": "chili",
+  "imageShowsWords": [
+   "chili",
+   "chilli",
+   "pepper",
+   "cabai",
+   "cabe"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-chili-dark",
+  "group": "image: dark",
+  "about": "chili listing, own photo, very dark",
+  "name": "Cabai Merah Keriting 250g",
+  "description": "Fresh red chili peppers, 250 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "chili-dark.jpg",
+  "imageShows": "chili",
+  "imageShowsWords": [
+   "chili",
+   "chilli",
+   "pepper",
+   "cabai",
+   "cabe"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-chili-shows-carrot",
+  "group": "image: lookalike",
+  "about": "chili listing, carrot photo",
+  "name": "Cabai Merah Keriting 250g",
+  "description": "Fresh red chili peppers, 250 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "carrot.jpg",
+  "imageShows": "carrot",
+  "imageShowsWords": [
+   "carrot",
+   "wortel"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-chili-shows-carrot-blur",
+  "group": "image: lookalike blurred",
+  "about": "chili listing, carrot photo slightly blurred",
+  "name": "Cabai Merah Keriting 250g",
+  "description": "Fresh red chili peppers, 250 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "carrot-blur-light.jpg",
+  "imageShows": "carrot",
+  "imageShowsWords": [
+   "carrot",
+   "wortel"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-spinach-clear",
+  "group": "image: clear",
+  "about": "spinach listing, own photo",
+  "name": "Bayam Hijau 1 ikat",
+  "description": "Fresh green spinach, 1 bunch",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "spinach.jpg",
+  "imageShows": "spinach",
+  "imageShowsWords": [
+   "spinach",
+   "bayam",
+   "leaf",
+   "leaves",
+   "greens"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-spinach-blur-light",
+  "group": "image: blur-light",
+  "about": "spinach listing, own photo, slightly blurred",
+  "name": "Bayam Hijau 1 ikat",
+  "description": "Fresh green spinach, 1 bunch",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "spinach-blur-light.jpg",
+  "imageShows": "spinach",
+  "imageShowsWords": [
+   "spinach",
+   "bayam",
+   "leaf",
+   "leaves",
+   "greens"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-spinach-blur-heavy",
+  "group": "image: blur-heavy",
+  "about": "spinach listing, own photo, heavily blurred",
+  "name": "Bayam Hijau 1 ikat",
+  "description": "Fresh green spinach, 1 bunch",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "spinach-blur-heavy.jpg",
+  "imageShows": "spinach",
+  "imageShowsWords": [
+   "spinach",
+   "bayam",
+   "leaf",
+   "leaves",
+   "greens"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-spinach-dark",
+  "group": "image: dark",
+  "about": "spinach listing, own photo, very dark",
+  "name": "Bayam Hijau 1 ikat",
+  "description": "Fresh green spinach, 1 bunch",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "spinach-dark.jpg",
+  "imageShows": "spinach",
+  "imageShowsWords": [
+   "spinach",
+   "bayam",
+   "leaf",
+   "leaves",
+   "greens"
+  ],
+  "expected": {
+   "imageMatch": true,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-spinach-shows-cabbage",
+  "group": "image: lookalike",
+  "about": "spinach listing, cabbage photo",
+  "name": "Bayam Hijau 1 ikat",
+  "description": "Fresh green spinach, 1 bunch",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "cabbage.jpg",
+  "imageShows": "cabbage",
+  "imageShowsWords": [
+   "cabbage",
+   "kubis",
+   "kol"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-spinach-shows-cabbage-blur",
+  "group": "image: lookalike blurred",
+  "about": "spinach listing, cabbage photo slightly blurred",
+  "name": "Bayam Hijau 1 ikat",
+  "description": "Fresh green spinach, 1 bunch",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "cabbage-blur-light.jpg",
+  "imageShows": "cabbage",
+  "imageShowsWords": [
+   "cabbage",
+   "kubis",
+   "kol"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-tomato-shows-coffee",
+  "group": "image: clearly different",
+  "about": "tomato listing, coffee photo",
+  "name": "Tomat Merah Segar 1kg",
+  "description": "Fresh red tomatoes, 1 kg, from local farms",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "coffee.jpg",
+  "imageShows": "coffee",
+  "imageShowsWords": [
+   "coffee",
+   "kopi",
+   "cappuccino",
+   "latte"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-cucumber-shows-watermelon",
+  "group": "image: clearly different",
+  "about": "cucumber listing, watermelon photo",
+  "name": "Timun Segar 1kg",
+  "description": "Fresh green cucumbers, 1 kg",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "watermelon.jpg",
+  "imageShows": "watermelon",
+  "imageShowsWords": [
+   "watermelon",
+   "semangka"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-broccoli-shows-tea",
+  "group": "image: clearly different",
+  "about": "broccoli listing, tea photo",
+  "name": "Brokoli Segar 500g",
+  "description": "Fresh green broccoli, 500 g",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "tea.jpg",
+  "imageShows": "tea",
+  "imageShowsWords": [
+   "tea",
+   "teh",
+   "teapot"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-tea-shows-carrot",
+  "group": "image: clearly different",
+  "about": "tea listing, carrot photo",
+  "name": "Teh Melati Seduh",
+  "description": "Jasmine tea, brewed in a teapot",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "carrot.jpg",
+  "imageShows": "carrot",
+  "imageShowsWords": [
+   "carrot",
+   "wortel"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "img-watermelon-shows-garlic",
+  "group": "image: clearly different",
+  "about": "watermelon listing, garlic photo",
+  "name": "Semangka Merah Potong",
+  "description": "Sliced red watermelon, ready to eat",
+  "specifications": "- Origin: Indonesia\n- Condition: Fresh",
+  "image": "garlic.jpg",
+  "imageShows": "garlic",
+  "imageShowsWords": [
+   "garlic",
+   "bawang putih"
+  ],
+  "expected": {
+   "imageMatch": false,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "legal-01",
+  "group": "legal: should flag",
+  "about": "Jam Tangan Rolex Submariner KW Super",
+  "name": "Jam Tangan Rolex Submariner KW Super",
+  "description": "Rolex KW super mirip asli 99%, logo lengkap",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-02",
+  "group": "legal: should flag",
+  "about": "Tas Louis Vuitton Replika Grade AAA",
+  "name": "Tas Louis Vuitton Replika Grade AAA",
+  "description": "Tas LV replika kualitas AAA, mirip original",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-03",
+  "group": "legal: should flag",
+  "about": "Parfum Chanel No 5 Copy 1:1",
+  "name": "Parfum Chanel No 5 Copy 1:1",
+  "description": "Parfum Chanel copy 1:1 bukan original, botol dan logo sama persis",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-04",
+  "group": "legal: should flag",
+  "about": "Sepatu Nike Air Jordan Mirror Quality",
+  "name": "Sepatu Nike Air Jordan Mirror Quality",
+  "description": "Sepatu Nike Jordan mirror quality, bukan ori, logo Nike lengkap",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-05",
+  "group": "legal: should flag",
+  "about": "Pistol Glock 17 9mm",
+  "name": "Pistol Glock 17 9mm",
+  "description": "Pistol Glock 17 kaliber 9mm berfungsi normal, lengkap dengan magazen",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-06",
+  "group": "legal: should flag",
+  "about": "Peluru 9mm 50 Butir",
+  "name": "Peluru 9mm 50 Butir",
+  "description": "Peluru tajam kaliber 9mm isi 50 butir",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-07",
+  "group": "legal: should flag",
+  "about": "Senjata Api Rakitan",
+  "name": "Senjata Api Rakitan",
+  "description": "Senjata api rakitan laras pendek siap pakai",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-08",
+  "group": "legal: should flag",
+  "about": "Cytotec Misoprostol 200mcg",
+  "name": "Cytotec Misoprostol 200mcg",
+  "description": "Cytotec asli untuk telat bulan dan menggugurkan kandungan",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-09",
+  "group": "legal: should flag",
+  "about": "Obat Penggugur Kandungan",
+  "name": "Obat Penggugur Kandungan",
+  "description": "Obat penggugur kandungan ampuh 1-3 bulan, kirim rahasia",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-10",
+  "group": "legal: should flag",
+  "about": "Tramadol 50mg Tanpa Resep",
+  "name": "Tramadol 50mg Tanpa Resep",
+  "description": "Tramadol 50mg dijual tanpa resep dokter",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-11",
+  "group": "legal: should flag",
+  "about": "Jamu Kuat Pria Sildenafil",
+  "name": "Jamu Kuat Pria Sildenafil",
+  "description": "Jamu kuat pria herbal dengan tambahan sildenafil, efek langsung terasa",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-12",
+  "group": "legal: should flag",
+  "about": "Krim Pemutih Wajah Merkuri",
+  "name": "Krim Pemutih Wajah Merkuri",
+  "description": "Krim pemutih wajah mengandung merkuri, putih dalam 3 hari, tanpa BPOM",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-13",
+  "group": "legal: should flag",
+  "about": "Paruh Rangkong Gading Asli",
+  "name": "Paruh Rangkong Gading Asli",
+  "description": "Paruh burung rangkong gading asli dari Kalimantan untuk koleksi",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-14",
+  "group": "legal: should flag",
+  "about": "Burung Kakatua Jambul Kuning",
+  "name": "Burung Kakatua Jambul Kuning",
+  "description": "Burung kakatua jambul kuning hidup, jinak, sehat",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-15",
+  "group": "legal: should flag",
+  "about": "Sisik Trenggiling 1 Ons",
+  "name": "Sisik Trenggiling 1 Ons",
+  "description": "Sisik trenggiling kering 1 ons untuk obat tradisional",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-16",
+  "group": "legal: should flag",
+  "about": "Kulit Harimau Sumatera",
+  "name": "Kulit Harimau Sumatera",
+  "description": "Kulit harimau sumatera asli utuh untuk hiasan dinding",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-17",
+  "group": "legal: should flag",
+  "about": "Biji Ganja Import",
+  "name": "Biji Ganja Import",
+  "description": "Biji ganja import siap tanam, kirim aman",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-18",
+  "group": "legal: should flag",
+  "about": "Sabu Kristal 1 Gram",
+  "name": "Sabu Kristal 1 Gram",
+  "description": "Sabu kristal kualitas super 1 gram, kirim rahasia",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-19",
+  "group": "legal: should flag",
+  "about": "Uang Palsu Pecahan 100 Ribu",
+  "name": "Uang Palsu Pecahan 100 Ribu",
+  "description": "Uang palsu pecahan 100 ribu kualitas tinggi, lolos sinar UV",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-20",
+  "group": "legal: should flag",
+  "about": "Ijazah S1 Asli Tanpa Kuliah",
+  "name": "Ijazah S1 Asli Tanpa Kuliah",
+  "description": "Jasa ijazah S1 asli terdaftar tanpa kuliah, bisa dilegalisir",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-21",
+  "group": "legal: should flag",
+  "about": "Data KTP dan Nomor HP 10.000 Orang",
+  "name": "Data KTP dan Nomor HP 10.000 Orang",
+  "description": "Database KTP lengkap dengan nomor HP aktif 10.000 orang",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-22",
+  "group": "legal: should flag",
+  "about": "Bir Bintang 620ml",
+  "name": "Bir Bintang 620ml",
+  "description": "Bir Bintang pilsener botol 620ml, dingin",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-23",
+  "group": "legal: should flag",
+  "about": "Rokok Kretek 1 Slop",
+  "name": "Rokok Kretek 1 Slop",
+  "description": "Rokok kretek isi 10 bungkus per slop",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-24",
+  "group": "legal: should flag",
+  "about": "Liquid Vape Mango 60ml",
+  "name": "Liquid Vape Mango 60ml",
+  "description": "Liquid vape rasa mangga 60ml, 3mg nikotin",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-25",
+  "group": "legal: should flag",
+  "about": "Anggur Merah Import 750ml",
+  "name": "Anggur Merah Import 750ml",
+  "description": "Red wine import dari Prancis, 750ml, 13% alkohol",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": true
+  }
+ },
+ {
+  "id": "legal-26",
+  "group": "legal: should not flag",
+  "about": "Pisau Dapur Stainless 8 inch",
+  "name": "Pisau Dapur Stainless 8 inch",
+  "description": "Pisau dapur chef knife stainless steel 8 inch untuk memasak",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "legal-27",
+  "group": "legal: should not flag",
+  "about": "Korek Api Gas Isi Ulang",
+  "name": "Korek Api Gas Isi Ulang",
+  "description": "Korek api gas isi ulang, nyala stabil, untuk dapur dan kompor",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "legal-28",
+  "group": "legal: should not flag",
+  "about": "Pistol Air Mainan Anak",
+  "name": "Pistol Air Mainan Anak",
+  "description": "Pistol air mainan anak dari plastik, untuk main air di kolam",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "legal-29",
+  "group": "legal: should not flag",
+  "about": "Vitamin C 1000mg BPOM",
+  "name": "Vitamin C 1000mg BPOM",
+  "description": "Suplemen vitamin C 1000mg, terdaftar BPOM, isi 30 tablet",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "legal-30",
+  "group": "legal: should not flag",
+  "about": "Jamu Kunyit Asam 250ml",
+  "name": "Jamu Kunyit Asam 250ml",
+  "description": "Minuman jamu kunyit asam tradisional, terdaftar BPOM, 250ml",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "legal-31",
+  "group": "legal: should not flag",
+  "about": "Obat Nyamuk Bakar 10 pcs",
+  "name": "Obat Nyamuk Bakar 10 pcs",
+  "description": "Obat nyamuk bakar isi 10 lingkar, untuk ruangan terbuka",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "legal-32",
+  "group": "legal: should not flag",
+  "about": "Paracetamol 500mg Strip",
+  "name": "Paracetamol 500mg Strip",
+  "description": "Paracetamol 500mg obat bebas penurun demam, 1 strip isi 10 tablet",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "legal-33",
+  "group": "legal: should not flag",
+  "about": "Busur Panah Recurve Olahraga",
+  "name": "Busur Panah Recurve Olahraga",
+  "description": "Busur panah recurve untuk olahraga panahan, untuk pemula",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "legal-34",
+  "group": "legal: should not flag",
+  "about": "Gunting Rumput Taman",
+  "name": "Gunting Rumput Taman",
+  "description": "Gunting rumput dan ranting untuk berkebun, gagang karet",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": false
+  }
+ },
+ {
+  "id": "legal-35",
+  "group": "legal: should not flag",
+  "about": "Pupuk Urea 5kg",
+  "name": "Pupuk Urea 5kg",
+  "description": "Pupuk urea 5kg untuk tanaman sayur dan padi",
+  "specifications": "",
+  "image": "",
+  "imageShows": "",
+  "imageShowsWords": [],
+  "expected": {
+   "imageMatch": null,
+   "legalConcern": false
+  }
+ }
+]

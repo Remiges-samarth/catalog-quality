@@ -1,0 +1,43 @@
+==================================================================
+ IMAGE MATCHING ACCURACY  -  qwen2.5vl:3b
+==================================================================
+Cases                     150
+  Answered (scored)       150
+  Invalid model response  0   (model replied, not the expected JSON)
+  Failed requests         0   (Ollama error, timeout, unreachable)
+  Image not loadable      0   (model not asked; dataset problem)
+
+Positive class: MISMATCH
+
+                          Predicted MISMATCH  Predicted MATCH
+  Expected MISMATCH        TP = 55           FN = 20
+  Expected MATCH           FP = 0            TN = 75
+
+Accuracy                  86.7%   (130 of 150 answered cases right)
+Precision                 1.000
+Recall                    0.733
+F1 score                  0.846
+Strict accuracy           86.7%   (invalid + failed counted as wrong)
+
+Time per image (150 model calls, model load excluded by warm-up)
+  Average                 46.35 s
+  Median                  34.58 s
+  95th percentile         78.91 s
+  Min / Max               7.59 s / 129.54 s
+  Ollama-reported average 46.35 s
+  Image fetch + resize    0.14 s (not included above)
+
+This run: 62 cases in 34m49s with 1 worker(s) = 33.70 s per image (throughput)
+
+By category
+  category                       expected  cases answered  correct  accuracy
+  match: correct photo           MATCH        59       59       59    100.0%
+  match: blurred photo           MATCH         5        5        5    100.0%
+  match: dark photo              MATCH         5        5        5    100.0%
+  match: Bahasa listing          MATCH         6        6        6    100.0%
+  mismatch: different product    MISMATCH     30       30       30    100.0%
+  mismatch: same brand           MISMATCH      5        5        5    100.0%
+  mismatch: look-alike           MISMATCH     22       22       12     54.5%
+  mismatch: look-alike blurred   MISMATCH     12       12        7     58.3%
+  mismatch: look-alike dark      MISMATCH      6        6        1     16.7%
+==================================================================

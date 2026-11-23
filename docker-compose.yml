@@ -1,0 +1,51 @@
+name: catalog-quality
+
+services:
+  # Scores a catalog against the published Rego quality rules (POST /check)
+  # and publishes those rules (GET /rules) -- see README.md.
+  catalog-quality:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: catalog-quality
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    ports:
+      - "8088:8088"
+    environment:
+      PORT: "8088"
+      LOG_LEVEL: info
+      # Image checks: fetch each product image (reachable, corrupted,
+      # blurry, low resolution).
+      MEDIA_CHECKS: "true"
+      # Product judge: a vision model checks that the image matches the
+      # product, that specifications do not contradict the description,
+      # and flags legality concerns.
+      JUDGE_ENABLED: ${JUDGE_ENABLED:-true}
+      # ollama (default): a local open model in the ollama service below;
+      # free, no key, about 40 s per product on CPU. anthropic: Claude
+      # through the API; needs ANTHROPIC_API_KEY, paid per product, more
+      # accurate.
+      JUDGE_PROVIDER: ${JUDGE_PROVIDER:-ollama}
+      # One check stops judging at this deadline; products not reached
+      # report the judge checks as not run.
+      CHECK_TIMEOUT_SECONDS: ${CHECK_TIMEOUT_SECONDS:-600}
+      JUDGE_MODEL: ${JUDGE_MODEL:-}
+      JUDGE_MAX_PRODUCTS: ${JUDGE_MAX_PRODUCTS:-100}
+      OLLAMA_URL: http://ollama:11434
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+
+  # Local open models for the judge. Pull the model once:
+  #   docker-compose exec ollama ollama pull qwen2.5vl:3b
+  ollama:
+    image: ollama/ollama:0.11.10
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+
+volumes:
+  ollama-models:
