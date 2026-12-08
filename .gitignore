@@ -1,0 +1,7 @@
+# Local settings and secrets: copy .env.example to .env instead.
+.env
+**/.env
+
+# Python caches
+__pycache__/
+*.pyc

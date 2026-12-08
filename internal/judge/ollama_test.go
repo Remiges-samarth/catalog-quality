@@ -21,7 +21,8 @@ func TestOllamaJudge(t *testing.T) {
 			t.Error(err)
 		}
 		answer := `{"imageMatchesProduct": false, "imageReason": "The image shows an iPhone.",
-			"contradictions": [{"property": "storage", "specifications": "64GB", "description": "128GB"}], "legalConcern": ""}`
+			"contradictions": [{"property": "storage", "specifications": "64GB", "description": "128GB"}], "legalConcern": "",
+			"codeCheck": {"classification": "NORMAL", "detectedType": "None", "severity": "LOW", "confidence": 0.95, "reason": "Ordinary phone listing.", "evidence": []}}`
 		_ = json.NewEncoder(w).Encode(map[string]any{"model": "qwen2.5vl:3b", "message": map[string]any{"role": "assistant", "content": answer}})
 	}))
 	defer srv.Close()
@@ -34,7 +35,7 @@ func TestOllamaJudge(t *testing.T) {
 		t.Fatal(errs)
 	}
 	v := verdicts["s24"]
-	if !v.ImageChecked || v.ImageMatchesProduct || len(v.Contradictions) != 1 || v.Model != "ollama/qwen2.5vl:3b" {
+	if !v.ImageChecked || v.ImageMatchesProduct || len(v.Contradictions) != 1 || v.CodeCheck.Classification != CodeNormal || v.Model != "ollama/qwen2.5vl:3b" {
 		t.Errorf("verdict %+v", v)
 	}
 	if got.Model != "qwen2.5vl:3b" || got.Stream || got.Format == nil || len(got.Messages) != 2 ||
@@ -74,5 +75,40 @@ func TestOllamaReady(t *testing.T) {
 	srv.Close()
 	if err := NewOllama(srv.URL, "qwen2.5vl:3b", "ID", 1, time.Second).Ready(context.Background()); err == nil {
 		t.Error("server down: want an error")
+	}
+}
+
+func TestOllamaWithoutCodeCheck(t *testing.T) {
+	var got ollamaChatRequest
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewDecoder(r.Body).Decode(&got)
+		answer := `{"imageMatchesProduct": true, "imageReason": "no image", "contradictions": [], "legalConcern": ""}`
+		_ = json.NewEncoder(w).Encode(map[string]any{"model": "qwen2.5vl:3b", "message": map[string]any{"role": "assistant", "content": answer}})
+	}))
+	defer srv.Close()
+
+	o := NewOllama(srv.URL, "qwen2.5vl:3b", "Indonesia", 1, 5*time.Second).WithoutCodeCheck()
+	verdicts, errs := o.Judge(context.Background(), []Product{{Key: "k", Name: "Kopi"}})
+	if len(errs) != 0 {
+		t.Fatal(errs)
+	}
+	if c := verdicts["k"].CodeCheck; c.Classification != "" {
+		t.Errorf("code check %+v, want empty: the question was not asked", c)
+	}
+	if strings.Contains(got.Messages[0].Content, "codeCheck") {
+		t.Error("the prompt still asks the code question")
+	}
+	props := got.Format["properties"].(map[string]any)
+	if _, ok := props["codeCheck"]; ok {
+		t.Error("the answer schema still has codeCheck")
+	}
+	for _, r := range got.Format["required"].([]any) {
+		if r == "codeCheck" {
+			t.Error("codeCheck still required")
+		}
+	}
+	// The shared schema and prompt the other providers use are unchanged.
+	if _, ok := verdictSchema["properties"].(map[string]any)["codeCheck"]; !ok || !strings.Contains(systemPrompt("ID"), "codeCheck") {
+		t.Error("the default prompt and schema must still ask the code question")
 	}
 }

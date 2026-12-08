@@ -98,7 +98,7 @@ returns the file as plain text, with its version in `X-Rule-Set-Version`.
 
 ## Rules (v2.0.0)
 
-Only these eight checks are run, all on products (resources), in
+Only these checks are run, all on products (resources), in
 [`internal/rules/v1/content.rego`](internal/rules/v1/content.rego).
 [`quality.rego`](internal/rules/v1/quality.rego) holds what they share.
 
@@ -109,6 +109,7 @@ Only these eight checks are run, all on products (resources), in
 | 3 | Image integrity | `IMAGE_CORRUPTED` | The URL answers, but the bytes do not decode as JPEG, PNG, GIF or WebP (truncated file, an HTML page) |
 | 4 | Product image matching | `IMAGE_PRODUCT_MISMATCH` | Model judge: the image shows a different kind of product |
 | 5 | Special character usage | `TEXT_EXCESSIVE_SPECIAL_CHARACTERS` | Name or description has a run of 3+ symbols (`!!!@@@`), a run of 5+ separators (`-----`), or more than a quarter symbols |
+| 5 | Code or script in text | `TEXT_CODE_OR_SCRIPT` | Decision model (default; `CODE_CHECK_PROVIDER=judge` asks the model judge instead): the name or description is code, a script, an injection payload or encoded code (`CODE_OR_SCRIPT`, `OBFUSCATED_CODE`) or looks crafted to exploit a system (`SUSPICIOUS`); legitimate software listings that mention a language stay `NORMAL` |
 | 6 | Product legality | `PRODUCT_PROHIBITED` | Whole-word match on a published list of prohibited terms (narcotics, firearms, explosives, counterfeit, protected wildlife, abortion pills, prescription-only medicines), English and Bahasa Indonesia |
 | 6 | Product legality | `PRODUCT_RESTRICTED_NOT_AGE_GATED` | Alcohol, tobacco or vape terms while `resourceAttributes.ageRestricted` is not `true` |
 | 6 | Product legality | `PRODUCT_LEGALITY_CONCERN` | Model judge: may be prohibited or restricted in the market |
@@ -119,7 +120,21 @@ Only these eight checks are run, all on products (resources), in
 
 Rules never fetch anything. The service gathers facts first and passes
 them in `input.facts`: `media[<url>]` (reachable, status, decoded, width,
-height, sharpness, sha256, fetchedAt) and `judge[<resource id>]`. Anyone
+height, sharpness, sha256, fetchedAt), `code[<resource id>]` and
+`judge[<resource id>]`.
+
+The facts come from three branches that run **in parallel**, so a check
+takes about as long as the slowest one (the AI):
+
+| Branch | Checks | Engine |
+| --- | --- | --- |
+| Images | 1, 2, 3 | Rule-based: download each image, decode it, measure sharpness |
+| Code | 5 (`TEXT_CODE_OR_SCRIPT`) | Decision model, in process, under 1 ms per product |
+| AI judge | 4, 6 (`PRODUCT_LEGALITY_CONCERN`), 7 (`SPEC_DESCRIPTION_CONFLICT`) | Ollama with Qwen2.5-VL 3B (`JUDGE_PROVIDER=ollama`) |
+
+The AI judge does not wait for every image: each product goes to the
+model as soon as its own first image is downloaded, reusing that
+download. The remaining checks are plain Rego rules on the catalog text. Anyone
 holding the same facts gets the same findings, and the facts can be
 inspected. Image fetches refuse private and loopback addresses, so a
 catalog cannot make the service probe its own network.
@@ -151,14 +166,19 @@ docker-compose up -d --build catalog-quality     # http://localhost:8088
 | `MEDIA_CONCURRENCY` | `8` | |
 | `MEDIA_ALLOW_PRIVATE` | `false` | Allow image URLs on private or loopback addresses (local testing only) |
 | `JUDGE_ENABLED` | `false` (`true` in docker-compose) | Ask a vision model about each product: image match, contradictions, legality |
-| `JUDGE_PROVIDER` | `ollama` | `ollama`: a local open model, free, no key (pull it once: `docker-compose exec ollama ollama pull qwen2.5vl:3b`). `anthropic`: Claude through the API, paid per product |
+| `JUDGE_PROVIDER` | `ollama` | `ollama`: a local open model, free, no key (pull it once: `docker-compose exec ollama ollama pull qwen2.5vl:3b`). `anthropic`: Claude through the API, paid per product. `vllm`: a vLLM server through its OpenAI-compatible API, deployed separately ([deployment/vllm](deployment/vllm/README.md)) |
 | `JUDGE_MODEL` | `qwen2.5vl:3b` / `claude-opus-5-5` | Per provider |
 | `OLLAMA_URL` | `http://ollama:11434` | |
-| `JUDGE_IMAGE_SIDE` | `448` | Image size sent to the local model |
-| `JUDGE_TIMEOUT_SECONDS` | `180` | Per product, local model |
+| `VLLM_BASE_URL` | `http://vllm:8000/v1` (`http://host.docker.internal:8000/v1` in docker-compose) | Only for `JUDGE_PROVIDER=vllm` |
+| `VLLM_MODEL` | `JUDGE_MODEL`, else `Qwen/Qwen2.5-VL-3B-Instruct` | The served model name, as `GET /v1/models` lists it |
+| `VLLM_API_KEY` | | When the vLLM server runs with an API key |
+| `VLLM_MAX_TOKENS` | `1024` | Longest answer; a longer one is reported as not judged |
+| `JUDGE_IMAGE_SIDE` | `448` | Image size sent to Ollama or vLLM |
+| `JUDGE_TIMEOUT_SECONDS` | `180` | Per product, Ollama or vLLM |
 | `JUDGE_MARKET` | `Indonesia` | Where legality is judged |
 | `JUDGE_MAX_PRODUCTS` | `100` | Products judged per catalog; the rest report the judge checks as not run |
-| `JUDGE_CONCURRENCY` | `1` / `4` | Per provider |
+| `JUDGE_CONCURRENCY` | `1` (ollama) / `4` (vllm, anthropic) | Parallel model calls |
 | `ANTHROPIC_API_KEY` | | Only for `JUDGE_PROVIDER=anthropic` |
+| `CODE_CHECK_PROVIDER` | `decision` | Who answers the code-or-script check (`TEXT_CODE_OR_SCRIPT`). `decision` (default): the decision model built into the service (`internal/codecheck`), a character n-gram classifier that needs no AI model and works with `JUDGE_ENABLED=false`; the Ollama judge is then not asked the code question, so each product is faster. `judge`: the judge's AI model answers it. Accuracy: [eval/codecheck/report-decision.md](eval/codecheck/report-decision.md) |
 
 Tests: `go test ./...` (Go 1.25).

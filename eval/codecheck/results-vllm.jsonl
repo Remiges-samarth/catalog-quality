@@ -1,0 +1,5 @@
+{"seconds": 250.6, "codes": [], "notRun": ["IMAGE_BLURRY", "IMAGE_CORRUPTED", "IMAGE_PRODUCT_MISMATCH", "IMAGE_UNREACHABLE"], "detail": "", "id": "normal-02"}
+{"seconds": 250.9, "codes": [], "notRun": ["IMAGE_BLURRY", "IMAGE_CORRUPTED", "IMAGE_PRODUCT_MISMATCH", "IMAGE_UNREACHABLE"], "detail": "", "id": "normal-03"}
+{"seconds": 287.0, "codes": [], "notRun": ["IMAGE_BLURRY", "IMAGE_CORRUPTED", "IMAGE_PRODUCT_MISMATCH", "IMAGE_UNREACHABLE"], "detail": "", "id": "normal-04"}
+{"seconds": 307.0, "codes": [], "notRun": ["IMAGE_BLURRY", "IMAGE_CORRUPTED", "IMAGE_PRODUCT_MISMATCH", "IMAGE_UNREACHABLE"], "detail": "", "id": "normal-01"}
+{"seconds": 98.1, "codes": [], "notRun": ["IMAGE_BLURRY", "IMAGE_CORRUPTED", "IMAGE_PRODUCT_MISMATCH", "IMAGE_UNREACHABLE"], "detail": "", "id": "normal-08"}

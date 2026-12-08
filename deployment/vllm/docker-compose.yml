@@ -1,0 +1,94 @@
+# vLLM inference server for the catalog quality judge: a separate
+# deployment from the catalog-quality service and its Ollama server.
+# Serves Qwen2.5-VL-3B-Instruct through the OpenAI-compatible API on
+# port 8000 (GET /health, GET /v1/models, POST /v1/chat/completions).
+#
+# Pick one profile:
+#   gpu  NVIDIA GPU + NVIDIA Container Toolkit, official vLLM image
+#   cpu  x86 CPU, image built by scripts/build-cpu-image.sh (AVX2 or AVX-512)
+#
+#   cp .env.example .env
+#   docker-compose --profile gpu up -d     (or: scripts/start.sh gpu)
+#
+# Both profiles use the container name "vllm" and port 8000, so run one
+# at a time. Model weights are cached in the volume
+# catalog-quality-vllm-hf-cache and downloaded only once.
+name: catalog-quality-vllm
+
+x-vllm-common: &vllm-common
+  container_name: vllm
+  restart: unless-stopped
+  ports:
+    - "${VLLM_PORT:-8000}:8000"
+  volumes:
+    - hf-cache:/root/.cache/huggingface
+  healthcheck:
+    test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+    interval: 15s
+    timeout: 10s
+    retries: 5
+    # Loading the model takes minutes, longest on CPU.
+    start_period: 15m
+
+services:
+  vllm-gpu:
+    <<: *vllm-common
+    profiles: ["gpu"]
+    image: vllm/vllm-openai:v0.10.2
+    # PyTorch shares tensors between processes through shared memory.
+    ipc: host
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+      # Read by vLLM itself: when set, every request needs
+      # "Authorization: Bearer <key>".
+      VLLM_API_KEY: ${VLLM_API_KEY:-}
+    command:
+      - --model=${VLLM_MODEL:-Qwen/Qwen2.5-VL-3B-Instruct}
+      - --served-model-name=${VLLM_SERVED_MODEL_NAME:-Qwen/Qwen2.5-VL-3B-Instruct}
+      - --host=0.0.0.0
+      - --port=8000
+      - --dtype=${VLLM_DTYPE:-auto}
+      - --max-model-len=${VLLM_MAX_MODEL_LEN:-8192}
+      - --max-num-seqs=${VLLM_MAX_NUM_SEQS:-16}
+      - --gpu-memory-utilization=${VLLM_GPU_MEMORY_UTILIZATION:-0.85}
+      - --limit-mm-per-prompt={"image":1}
+      - --mm-processor-kwargs={"max_pixels":${VLLM_MAX_IMAGE_PIXELS:-1003520}}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: ${VLLM_GPU_COUNT:-1}
+              capabilities: [gpu]
+
+  vllm-cpu:
+    <<: *vllm-common
+    profiles: ["cpu"]
+    image: ${VLLM_CPU_IMAGE:-catalog-quality/vllm-cpu-avx2:v0.10.2}
+    # A hard cap so a large model cannot starve the other containers on
+    # the host; raise it together with VLLM_CPU_KVCACHE_SPACE.
+    mem_limit: ${VLLM_CPU_MEM_LIMIT:-12g}
+    shm_size: 4g
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+      VLLM_API_KEY: ${VLLM_API_KEY:-}
+      # GiB of RAM for the KV cache (the CPU equivalent of GPU memory
+      # utilization): bounds how many tokens can be in flight at once.
+      VLLM_CPU_KVCACHE_SPACE: ${VLLM_CPU_KVCACHE_SPACE:-2}
+      # auto binds one OpenMP thread per physical core.
+      VLLM_CPU_OMP_THREADS_BIND: ${VLLM_CPU_OMP_THREADS_BIND:-auto}
+      VLLM_CPU_NUM_OF_RESERVED_CPU: ${VLLM_CPU_NUM_OF_RESERVED_CPU:-1}
+    command:
+      - --model=${VLLM_MODEL:-Qwen/Qwen2.5-VL-3B-Instruct}
+      - --served-model-name=${VLLM_SERVED_MODEL_NAME:-Qwen/Qwen2.5-VL-3B-Instruct}
+      - --host=0.0.0.0
+      - --port=8000
+      - --dtype=${VLLM_CPU_DTYPE:-bfloat16}
+      - --max-model-len=${VLLM_MAX_MODEL_LEN:-8192}
+      - --max-num-seqs=${VLLM_MAX_NUM_SEQS:-16}
+      - --limit-mm-per-prompt={"image":1}
+      - --mm-processor-kwargs={"max_pixels":${VLLM_MAX_IMAGE_PIXELS:-1003520}}
+
+volumes:
+  hf-cache:
+    name: catalog-quality-vllm-hf-cache

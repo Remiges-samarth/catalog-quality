@@ -139,26 +139,36 @@ func internal(ip net.IP) bool {
 func (in *Inspector) Inspect(ctx context.Context, uris []string, keep map[string]bool) map[string]*Image {
 	out := make(map[string]*Image, len(uris))
 	var mu sync.Mutex
+	in.InspectEach(ctx, uris, keep, func(u string, img *Image) {
+		mu.Lock()
+		out[u] = img
+		mu.Unlock()
+	})
+	return out
+}
+
+// InspectEach is Inspect with a callback: done is called once per unique
+// URL as soon as that URL is inspected, from the fetching goroutine, so a
+// caller can use one image while others are still downloading. done must
+// be safe for concurrent use. InspectEach returns when every URL is done.
+func (in *Inspector) InspectEach(ctx context.Context, uris []string, keep map[string]bool, done func(string, *Image)) {
+	seen := make(map[string]bool, len(uris))
 	sem := make(chan struct{}, in.concurrency)
 	var wg sync.WaitGroup
 	for _, u := range uris {
-		if _, seen := out[u]; seen {
+		if seen[u] {
 			continue
 		}
-		out[u] = nil
+		seen[u] = true
 		wg.Add(1)
 		go func(u string) {
 			defer wg.Done()
 			sem <- struct{}{}
 			defer func() { <-sem }()
-			img := in.inspect(ctx, u, keep[u])
-			mu.Lock()
-			out[u] = img
-			mu.Unlock()
+			done(u, in.inspect(ctx, u, keep[u]))
 		}(u)
 	}
 	wg.Wait()
-	return out
 }
 
 func (in *Inspector) inspect(ctx context.Context, rawURL string, keepPreview bool) *Image {

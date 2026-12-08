@@ -26,7 +26,8 @@ services:
       # ollama (default): a local open model in the ollama service below;
       # free, no key, about 40 s per product on CPU. anthropic: Claude
       # through the API; needs ANTHROPIC_API_KEY, paid per product, more
-      # accurate.
+      # accurate. vllm: the separate vLLM server in deployment/vllm
+      # (OpenAI-compatible API), reached through the host's port 8000.
       JUDGE_PROVIDER: ${JUDGE_PROVIDER:-ollama}
       # One check stops judging at this deadline; products not reached
       # report the judge checks as not run.
@@ -34,7 +35,16 @@ services:
       JUDGE_MODEL: ${JUDGE_MODEL:-}
       JUDGE_MAX_PRODUCTS: ${JUDGE_MAX_PRODUCTS:-100}
       OLLAMA_URL: http://ollama:11434
+      VLLM_BASE_URL: ${VLLM_BASE_URL:-http://host.docker.internal:8000/v1}
+      VLLM_MODEL: ${VLLM_MODEL:-Qwen/Qwen2.5-VL-3B-Instruct}
+      VLLM_API_KEY: ${VLLM_API_KEY:-}
+      # judge (default): the judge's model answers the code-or-script
+      # check. decision: the built-in decision model does (no AI needed).
+      CODE_CHECK_PROVIDER: ${CODE_CHECK_PROVIDER:-decision}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    # Lets the container reach a vLLM server published on the host.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
   # Local open models for the judge. Pull the model once:
   #   docker-compose exec ollama ollama pull qwen2.5vl:3b

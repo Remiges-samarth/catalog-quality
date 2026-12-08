@@ -24,6 +24,9 @@ type Ollama struct {
 	market      string
 	concurrency int
 	client      *http.Client
+	// noCode leaves the code-or-script question out of the prompt, for
+	// when another component answers it (CODE_CHECK_PROVIDER=decision).
+	noCode bool
 }
 
 // NewOllama builds a judge for the Ollama server at baseURL (for example
@@ -37,6 +40,14 @@ func NewOllama(baseURL, model, market string, concurrency int, timeout time.Dura
 		concurrency: concurrency,
 		client:      &http.Client{Timeout: timeout},
 	}
+}
+
+// WithoutCodeCheck stops asking the model the code-or-script question.
+// The model then answers only the image, contradiction and legality
+// questions, which makes each product faster.
+func (o *Ollama) WithoutCodeCheck() *Ollama {
+	o.noCode = true
+	return o
 }
 
 // Judge asks about each product, at most concurrency at a time.
@@ -113,9 +124,9 @@ func (o *Ollama) judgeOne(ctx context.Context, p Product) (Verdict, error) {
 	}
 	body, err := json.Marshal(ollamaChatRequest{
 		Model:    o.model,
-		Messages: []ollamaMessage{{Role: "system", Content: systemPrompt(o.market)}, user},
+		Messages: []ollamaMessage{{Role: "system", Content: promptFor(o.market, !o.noCode)}, user},
 		Stream:   false,
-		Format:   verdictSchema,
+		Format:   schemaFor(!o.noCode),
 		// Temperature 0 so the same product gets the same answer.
 		Options: map[string]any{"temperature": 0, "seed": 1},
 	})
@@ -159,5 +170,10 @@ func (o *Ollama) judgeOne(ctx context.Context, p Product) (Verdict, error) {
 		"answerMs":     out.EvalDuration / 1e6,
 		"answer":       truncate(out.Message.Content, 2000),
 	})
-	return parseVerdict(out.Message.Content, p, "ollama/"+out.Model)
+	v, err := parseVerdict(out.Message.Content, p, "ollama/"+out.Model)
+	if err == nil && o.noCode {
+		// Not asked: leave it empty rather than a NORMAL nobody gave.
+		v.CodeCheck = CodeCheck{}
+	}
+	return v, err
 }

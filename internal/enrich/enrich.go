@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/ion/winroom/catalog-quality/internal/judge"
@@ -25,6 +26,16 @@ type Facts struct {
 	Media map[string]media.Facts `json:"media"`
 	// Judge is keyed by resource id, or "resources[i]" for one without.
 	Judge map[string]judge.Verdict `json:"judge"`
+	// Code is the code-or-script decision model's answer, keyed like
+	// Judge. When present it is what the code check reports, instead of
+	// the judge's codeCheck.
+	Code map[string]judge.CodeCheck `json:"code"`
+}
+
+// CodeClassifier answers the code-or-script check for one product without
+// a generative model (internal/codecheck).
+type CodeClassifier interface {
+	Classify(name, description string) judge.CodeCheck
 }
 
 // Enricher gathers facts. Either part may be nil to skip it.
@@ -33,6 +44,9 @@ type Enricher struct {
 	MaxImages int
 	Judge     judge.Judge
 	MaxJudged int
+	// Code, when set, answers the code check for every product; the
+	// judge's own codeCheck is then not used.
+	Code CodeClassifier
 }
 
 // Result is the gathered facts plus what went wrong while gathering them.
@@ -63,9 +77,10 @@ func (e *Enricher) Run(ctx context.Context, catalog map[string]any) Result {
 		defer cancel()
 	}
 	r := Result{Facts: Facts{
-		Capabilities: map[string]bool{"media": e.Media != nil, "judge": e.Judge != nil},
+		Capabilities: map[string]bool{"media": e.Media != nil, "judge": e.Judge != nil, "code": e.Code != nil},
 		Media:        map[string]media.Facts{},
 		Judge:        map[string]judge.Verdict{},
+		Code:         map[string]judge.CodeCheck{},
 	}}
 	logger := logctx.From(ctx)
 	resources := collect(catalog)
@@ -104,21 +119,82 @@ func (e *Enricher) Run(ctx context.Context, catalog map[string]any) Result {
 		})
 	}
 
-	var images map[string]*media.Image
+	// The three kinds of check gather their facts at the same time:
+	//   - images: download and measure every image (rule-based checks);
+	//   - code: the decision model reads each product's text;
+	//   - judge: the AI model. Each product starts as soon as its own first
+	//     image is downloaded, reusing that download.
+	// The judge takes by far the longest, so the response takes about as
+	// long as the judge alone.
+	start := time.Now()
+	var (
+		mu       sync.Mutex
+		images   = map[string]*media.Image{}
+		ready    = map[string]chan struct{}{} // closed when that URL is inspected
+		wg       sync.WaitGroup
+		mediaOut = map[string]media.Facts{}
+		codeOut  = map[string]judge.CodeCheck{}
+		judgeOut = map[string]judge.Verdict{}
+		judgeErr []error
+		branches []string // which of the three ran, for the log
+	)
+	for u := range keep {
+		ready[u] = make(chan struct{})
+	}
+
 	if e.Media != nil && len(uris) > 0 {
-		start := time.Now()
-		images = e.Media.Inspect(ctx, uris, keep)
-		outcomes := map[string]int{}
-		for u, img := range images {
-			if img != nil {
-				r.Facts.Media[u] = img.Facts
-				outcomes[media.Outcome(img.Facts)]++
-			}
+		branches = append(branches, "images")
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			start := time.Now()
+			outcomes := map[string]int{}
+			e.Media.InspectEach(ctx, uris, keep, func(u string, img *media.Image) {
+				mu.Lock()
+				images[u] = img
+				if img != nil {
+					mediaOut[u] = img.Facts
+					outcomes[media.Outcome(img.Facts)]++
+				}
+				mu.Unlock()
+				if ch, ok := ready[u]; ok {
+					close(ch)
+				}
+			})
+			logger.LogActivity("image checks finished", map[string]any{
+				"durationMs": logctx.Ms(start), "uniqueUrls": len(outcomes), "outcomes": outcomes,
+				"secondsLeft": logctx.Remaining(ctx),
+			})
+		}()
+	} else {
+		// No images will be fetched: nobody waits for one.
+		for _, ch := range ready {
+			close(ch)
 		}
-		logger.LogActivity("image checks finished", map[string]any{
-			"durationMs": logctx.Ms(start), "uniqueUrls": len(images), "outcomes": outcomes,
-			"secondsLeft": logctx.Remaining(ctx),
-		})
+	}
+
+	if e.Code != nil {
+		branches = append(branches, "code (decision model)")
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			start := time.Now()
+			answers := map[string]int{}
+			for _, res := range resources {
+				c := e.Code.Classify(res.name, res.desc)
+				codeOut[res.key] = c
+				answers[c.Classification]++
+				if c.Classification != judge.CodeNormal {
+					logger.LogActivity("code check flagged a product", map[string]any{
+						"product": res.key, "classification": c.Classification, "detectedType": c.DetectedType,
+						"confidence": c.Confidence, "evidence": c.Evidence,
+					})
+				}
+			}
+			logger.LogActivity("code check finished (decision model)", map[string]any{
+				"durationMs": logctx.Ms(start), "products": len(resources), "answers": answers,
+			})
+		}()
 	}
 
 	if e.Judge != nil {
@@ -136,8 +212,21 @@ func (e *Enricher) Run(ctx context.Context, catalog map[string]any) Result {
 			}
 			p := judge.Product{Key: res.key, Name: res.name, Description: res.desc, Specifications: res.specs}
 			if len(res.images) > 0 {
-				if img := images[res.images[0]]; img != nil {
-					p.Image = img.Preview
+				first := res.images[0]
+				if ch, ok := ready[first]; ok {
+					p.LoadImage = func(ctx context.Context) []byte {
+						select {
+						case <-ch:
+						case <-ctx.Done():
+							return nil
+						}
+						mu.Lock()
+						defer mu.Unlock()
+						if img := images[first]; img != nil {
+							return img.Preview
+						}
+						return nil
+					}
 				}
 			}
 			products = append(products, p)
@@ -147,20 +236,32 @@ func (e *Enricher) Run(ctx context.Context, catalog map[string]any) Result {
 				"limit": e.MaxJudged, "notJudged": overLimit, "setting": "JUDGE_MAX_PRODUCTS",
 			})
 		}
-		start := time.Now()
-		verdicts, errs := e.Judge.Judge(ctx, products)
-		r.Facts.Judge = verdicts
-		r.Errors = append(r.Errors, errs...)
-		fields := map[string]any{
-			"durationMs": logctx.Ms(start), "sent": len(products), "judged": len(verdicts),
-			"failed": len(errs), "skippedNoName": skippedNoName, "secondsLeft": logctx.Remaining(ctx),
-		}
-		if ctx.Err() != nil {
-			logger.Warn().LogActivity("judging stopped: time budget used up (raise CHECK_TIMEOUT_SECONDS or lower JUDGE_MAX_PRODUCTS)", fields)
-		} else {
-			logger.LogActivity("judging finished", fields)
-		}
+		branches = append(branches, "judge (AI)")
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			start := time.Now()
+			verdicts, errs := e.Judge.Judge(ctx, products)
+			judgeOut, judgeErr = verdicts, errs
+			fields := map[string]any{
+				"durationMs": logctx.Ms(start), "sent": len(products), "judged": len(verdicts),
+				"failed": len(errs), "skippedNoName": skippedNoName, "secondsLeft": logctx.Remaining(ctx),
+			}
+			if ctx.Err() != nil {
+				logger.Warn().LogActivity("judging stopped: time budget used up (raise CHECK_TIMEOUT_SECONDS or lower JUDGE_MAX_PRODUCTS)", fields)
+			} else {
+				logger.LogActivity("judging finished", fields)
+			}
+		}()
 	}
+
+	wg.Wait()
+	r.Facts.Media, r.Facts.Code, r.Facts.Judge = mediaOut, codeOut, judgeOut
+	r.Errors = append(r.Errors, judgeErr...)
+	logger.LogActivity("fact gathering finished", map[string]any{
+		"durationMs": logctx.Ms(start), "ranInParallel": branches,
+		"secondsLeft": logctx.Remaining(ctx),
+	})
 	return r
 }
 

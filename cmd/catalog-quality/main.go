@@ -19,6 +19,7 @@ import (
 
 	"github.com/remiges-tech/logharbour/logharbour"
 
+	"github.com/ion/winroom/catalog-quality/internal/codecheck"
 	"github.com/ion/winroom/catalog-quality/internal/enrich"
 	"github.com/ion/winroom/catalog-quality/internal/handlers"
 	"github.com/ion/winroom/catalog-quality/internal/judge"
@@ -202,14 +203,27 @@ func remoteIP(r *http.Request) string {
 //	MEDIA_ALLOW_PRIVATE   allow image URLs on private or loopback addresses
 //	                      (default false; for local testing only)
 //	JUDGE_ENABLED         ask a model about each product (default false)
-//	JUDGE_PROVIDER        ollama (local open model, default) or anthropic (Claude API)
+//	JUDGE_PROVIDER        ollama (local open model, default), vllm (vLLM server,
+//	                      OpenAI-compatible API) or anthropic (Claude API)
 //	JUDGE_MODEL           default qwen2.5vl:3b for ollama, claude-opus-5-5 for anthropic
 //	OLLAMA_URL            default http://ollama:11434
-//	JUDGE_TIMEOUT_SECONDS per-product timeout for ollama (default 180)
-//	JUDGE_IMAGE_SIDE      image size sent to ollama, longer side in px (default 448)
+//	VLLM_BASE_URL         default http://vllm:8000/v1
+//	VLLM_MODEL            served model name (default JUDGE_MODEL, else Qwen/Qwen2.5-VL-3B-Instruct)
+//	VLLM_API_KEY          bearer token, when the vLLM server runs with --api-key
+//	VLLM_MAX_TOKENS       longest answer (default 1024)
+//	JUDGE_TIMEOUT_SECONDS per-product timeout for ollama and vllm (default 180)
+//	JUDGE_IMAGE_SIDE      image size sent to ollama and vllm, longer side in px (default 448)
 //	JUDGE_MARKET          where legality is judged (default Indonesia)
 //	JUDGE_MAX_PRODUCTS    products judged per catalog (default 100)
 //	JUDGE_CONCURRENCY     parallel model calls (default 4)
+//	CODE_CHECK_PROVIDER   who answers the code-or-script check: decision (the
+//	                      built-in decision model, internal/codecheck; default;
+//	                      works with the judge disabled too) or judge (the
+//	                      judge's model)
+//
+// Image checks, the code check and the judge gather their facts in
+// parallel (internal/enrich). With CODE_CHECK_PROVIDER=decision the ollama
+// judge is not asked the code question, so each product is faster.
 func newEnricher(logger *logharbour.Logger) *enrich.Enricher {
 	e := &enrich.Enricher{}
 	if getEnvBool("MEDIA_CHECKS", true) {
@@ -229,6 +243,22 @@ func newEnricher(logger *logharbour.Logger) *enrich.Enricher {
 		})
 	} else {
 		logger.Warn().LogActivity("image checks disabled (MEDIA_CHECKS=false): image checks will be reported as not run", nil)
+	}
+	switch codeProvider := strings.ToLower(getEnv("CODE_CHECK_PROVIDER", "decision")); codeProvider {
+	case "judge":
+	case "decision":
+		m, err := codecheck.Load()
+		if err != nil {
+			logger.Crit().LogActivity("cannot load the code-check decision model", map[string]any{"error": err.Error()})
+			os.Exit(1)
+		}
+		e.Code = m
+		logger.LogActivity("code check: decision model", map[string]any{
+			"model": m.Version, "features": len(m.Vocab), "reviewThreshold": m.Review, "failThreshold": m.Fail,
+		})
+	default:
+		logger.Crit().LogActivity("unknown CODE_CHECK_PROVIDER (use judge or decision)", map[string]any{"provider": codeProvider})
+		os.Exit(1)
 	}
 	if getEnvBool("JUDGE_ENABLED", false) {
 		provider := strings.ToLower(getEnv("JUDGE_PROVIDER", "ollama"))
@@ -256,6 +286,11 @@ func newEnricher(logger *logharbour.Logger) *enrich.Enricher {
 			concurrency = int(getEnvInt64("JUDGE_CONCURRENCY", 1))
 			o := judge.NewOllama(ollamaURL, model, market, concurrency,
 				time.Duration(getEnvInt64("JUDGE_TIMEOUT_SECONDS", 180))*time.Second)
+			if e.Code != nil {
+				// The decision model answers the code check: do not ask
+				// the AI the same question.
+				o.WithoutCodeCheck()
+			}
 			e.Judge = o
 			// Say at startup, not on the first check, when the model
 			// server is down or the model was never pulled.
@@ -271,6 +306,29 @@ func newEnricher(logger *logharbour.Logger) *enrich.Enricher {
 				}
 				logger.LogActivity("ollama ready", map[string]any{"ollamaUrl": ollamaURL, "model": model})
 			}()
+		case "vllm":
+			model = getEnv("VLLM_MODEL", getEnv("JUDGE_MODEL", "Qwen/Qwen2.5-VL-3B-Instruct"))
+			if e.Media != nil {
+				e.Media.PreviewSide = int(getEnvInt64("JUDGE_IMAGE_SIDE", 448))
+			}
+			vllmURL := getEnv("VLLM_BASE_URL", "http://vllm:8000/v1")
+			concurrency = int(getEnvInt64("JUDGE_CONCURRENCY", 4))
+			v := judge.NewVLLM(vllmURL, model, market, os.Getenv("VLLM_API_KEY"),
+				int(getEnvInt64("VLLM_MAX_TOKENS", 1024)), concurrency,
+				time.Duration(getEnvInt64("JUDGE_TIMEOUT_SECONDS", 180))*time.Second)
+			e.Judge = v
+			go func() {
+				ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+				defer cancel()
+				if err := v.Ready(ctx); err != nil {
+					logger.Warn().LogActivity("vllm not ready: AI checks will fail until this is fixed", map[string]any{
+						"vllmUrl": vllmURL, "model": model, "error": err.Error(),
+						"fix": "start the vLLM server (deployment/vllm) and check VLLM_BASE_URL and VLLM_MODEL against GET /v1/models",
+					})
+					return
+				}
+				logger.LogActivity("vllm ready", map[string]any{"vllmUrl": vllmURL, "model": model})
+			}()
 		default:
 			logger.Crit().LogActivity("unknown JUDGE_PROVIDER", map[string]any{"provider": provider})
 			os.Exit(1)
@@ -278,10 +336,14 @@ func newEnricher(logger *logharbour.Logger) *enrich.Enricher {
 		e.MaxJudged = int(getEnvInt64("JUDGE_MAX_PRODUCTS", 100))
 		logger.LogActivity("product judge enabled", map[string]any{
 			"provider": provider, "model": model, "market": market, "maxProducts": e.MaxJudged,
-			"concurrency": concurrency,
+			"concurrency": concurrency, "asksCodeQuestion": e.Code == nil || provider != "ollama",
 		})
 	} else {
-		logger.Warn().LogActivity("product judge disabled (JUDGE_ENABLED=false): image match, AI legality and AI contradiction checks will be reported as not run", nil)
+		msg := "product judge disabled (JUDGE_ENABLED=false): image match, AI legality, AI contradiction and code-in-text checks will be reported as not run"
+		if e.Code != nil {
+			msg = "product judge disabled (JUDGE_ENABLED=false): image match, AI legality and AI contradiction checks will be reported as not run; the code check uses the decision model"
+		}
+		logger.Warn().LogActivity(msg, nil)
 	}
 	return e
 }

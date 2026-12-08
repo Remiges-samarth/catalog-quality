@@ -2,7 +2,8 @@
 #
 # These look past whether a field is present to whether its content is
 # usable: images that load, decode and are sharp enough to show the
-# product; names and descriptions free of symbol spam; products that may
+# product; names and descriptions free of symbol spam and of code or
+# scripts; products that may
 # not be legal to sell; specifications that contradict the description;
 # and the same product listed twice.
 #
@@ -15,7 +16,13 @@
 #   input.facts.judge[<resource id>]  an image-capable model's verdict
 #       {imageChecked, imageMatchesProduct, imageReason,
 #        contradictions: [{property, specifications, description}],
-#        legalConcern, model}
+#        legalConcern,
+#        codeCheck: {classification, detectedType, severity, confidence,
+#                    reason, evidence},
+#        model}
+#   input.facts.code[<resource id>]  a decision model's code check, same
+#       shape as codeCheck above; when present the code check uses it
+#       instead of the judge's codeCheck
 #
 # The rules only read those facts, so anyone holding the same facts gets
 # the same findings. A check whose facts are missing for an item is
@@ -33,6 +40,7 @@ content_rules := {
 
 	# Text
 	"TEXT_EXCESSIVE_SPECIAL_CHARACTERS": {"kind": "content", "appliesTo": "resource", "message": "The product name or description uses runs of symbols or an excessive share of special characters."},
+	"TEXT_CODE_OR_SCRIPT": {"kind": "content", "appliesTo": "resource", "needs": "code or judge", "message": "The product name or description contains programming code, a script, an injection payload or encoded code instead of product information."},
 
 	# Legality
 	"PRODUCT_PROHIBITED": {"kind": "content", "appliesTo": "resource", "message": "The listing names a product that is prohibited from sale."},
@@ -60,6 +68,8 @@ facts := object.get(input, "facts", {})
 media_facts := object.get(facts, "media", {})
 
 judge_facts := object.get(facts, "judge", {})
+
+code_facts := object.get(facts, "code", {})
 
 finding_detail(code, item_type, id, path, detail) := object.union(finding(code, item_type, id, path), {"detail": detail})
 
@@ -150,6 +160,30 @@ findings contains finding_detail("TEXT_EXCESSIVE_SPECIAL_CHARACTERS", "resource"
 	s := text(r, path)
 	excessive_special(s)
 }
+
+# Code or script in the name or description, as the decision model
+# (facts.code) or, without it, the judge's model answered. Any
+# classification other than NORMAL is reported (CODE_OR_SCRIPT,
+# OBFUSCATED_CODE, SUSPICIOUS); the detail says which, so a reviewer can
+# tell a clear payload from content flagged for review. A verdict without
+# codeCheck (an older fact) counts as NORMAL.
+code_check(id) := code_facts[id]
+
+code_check(id) := object.get(judge_facts, [id, "codeCheck"], {}) if not code_facts[id]
+
+findings contains finding_detail("TEXT_CODE_OR_SCRIPT", "resource", id, sprintf("resources[%d].descriptor", [i]), code_detail(c)) if {
+	some i, r in resources
+	id := item_id(r, "resources", i)
+	c := code_check(id)
+	object.get(c, "classification", "NORMAL") != "NORMAL"
+}
+
+code_detail(c) := sprintf("%s (%s, severity %s): %s", [
+	c.classification,
+	object.get(c, "detectedType", "Other"),
+	object.get(c, "severity", "MEDIUM"),
+	object.get(c, "reason", ""),
+])
 
 # Legality ------------------------------------------------------------------
 
@@ -330,6 +364,13 @@ not_run contains {"itemType": "resource", "itemId": id, "code": code} if {
 	id := item_id(r, "resources", i)
 	not judge_facts[id]
 	some code in codes_needing("judge")
+}
+
+not_run contains {"itemType": "resource", "itemId": id, "code": "TEXT_CODE_OR_SCRIPT"} if {
+	some i, r in resources
+	id := item_id(r, "resources", i)
+	not code_facts[id]
+	not judge_facts[id]
 }
 
 not_run contains {"itemType": "resource", "itemId": id, "code": "IMAGE_PRODUCT_MISMATCH"} if {
